@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "items": {
+    "8c641030-791d-5eed-ac82-5cbd0f0002e5": {
+      "created": [
+        1793007593,
+        1795950425202
+      ],
+      "modified": [
+        1795098589,
+        1795950425202
+      ],
+      "path": [
+        "Courses/数据挖掘/0 复习总览.md",
+        1795950425202
+      ]
+    },
+    "ed7e1419-cf87-5068-a51e-9145f2b01db1": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/project-deep-dive.md",
+        1795950425202
+      ]
+    }
+  }
+}

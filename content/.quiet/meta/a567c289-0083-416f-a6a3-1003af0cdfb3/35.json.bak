@@ -1,0 +1,131 @@
+{
+  "v": 1,
+  "items": {
+    "0568c2fb-6a23-5f6a-86d9-5e4dfd242083": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/official-guides.md",
+        1795950425202
+      ]
+    },
+    "14092f47-5833-58bc-b9b7-01576d0e4407": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/README.md",
+        1795950425202
+      ]
+    },
+    "26a068c2-c6c8-56ab-8664-ac054018da99": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/21-storytelling.md",
+        1795950425202
+      ]
+    },
+    "59be2e8a-f040-5c03-be73-0651f93ecab2": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/rag/papers/multimodal_rag/",
+        1795950425202
+      ]
+    },
+    "92961104-f909-5ac4-a314-839149e6173f": {
+      "created": [
+        1790138441,
+        1795950425202
+      ],
+      "modified": [
+        1794311320,
+        1795950425202
+      ],
+      "path": [
+        "Courses/语音信息处理/1 语音产生与感知机理.md",
+        1795950425202
+      ]
+    },
+    "9c8fe52b-4a3b-51f2-9186-bbc5c40342f8": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/papers/data_synthesis/",
+        1795950425202
+      ]
+    },
+    "a8a306b3-6afd-5acd-8925-38c4b670678c": {
+      "created": [
+        1792834897,
+        1795950425202
+      ],
+      "modified": [
+        1794287003,
+        1795950425202
+      ],
+      "path": [
+        "Knowledge/Personal Agent 架构拆解（Grok Bot）.md",
+        1795950425202
+      ]
+    },
+    "c98743f0-d2fd-511e-ace9-fbb9ac830445": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/figures/",
+        1795950425202
+      ]
+    },
+    "ee0558d0-f5d5-5e8e-8196-6131a001a237": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/14-context-engineering.md",
+        1795950425202
+      ]
+    }
+  }
+}

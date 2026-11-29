@@ -1,0 +1,131 @@
+{
+  "v": 1,
+  "items": {
+    "1da0e5d0-8404-5a62-8a47-af6e349c1853": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/rag/",
+        1795950425202
+      ]
+    },
+    "2457cb9d-ebb4-53d0-aad7-bb536ef124bf": {
+      "created": [
+        1795425844,
+        1795950425202
+      ],
+      "modified": [
+        1795426067,
+        1795950425202
+      ],
+      "path": [
+        "Clippings/Scaling Managed Agents with stable interfaces.md",
+        1795950425202
+      ]
+    },
+    "5585a72f-550e-52b9-a201-0cea70c69e2f": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 01 - Overview & Tokenization.md",
+        1795950425202
+      ]
+    },
+    "878d688a-2ada-59d0-a0d9-dbbcacde57c2": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/02-面向大语言模型的强化学习方法/第08章-偏好优化变体.md",
+        1795950425202
+      ]
+    },
+    "9a6cbfdd-e028-5302-8b6a-a7e65a20c247": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/papers/README.md",
+        1795950425202
+      ]
+    },
+    "a0ca817f-03c1-56e8-8ec5-d8cc1cda4e95": {
+      "created": [
+        1789048079,
+        1795950425202
+      ],
+      "modified": [
+        1789048079,
+        1795950425202
+      ],
+      "path": [
+        "Courses/人工智能数学基础/计算理论/复习资料04-可判定性.md",
+        1795950425202
+      ]
+    },
+    "b392eb60-a0d2-5ec8-9d85-5b1b63c054bc": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/05-智能体AI/第17章-智能体记忆系统.md",
+        1795950425202
+      ]
+    },
+    "ea1d5b05-c540-5405-abb7-ac7204dc1aed": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/README.md",
+        1795950425202
+      ]
+    },
+    "f3df5f22-67af-50f1-9cde-f7186e092614": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/03-practice/",
+        1795950425202
+      ]
+    }
+  }
+}

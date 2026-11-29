@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "items": {
+    "3bf15c1c-70f7-5427-9204-4a037cdd84cc": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/12-company-interview-cases.md",
+        1795950425202
+      ]
+    },
+    "3e8d407c-f0c0-56c2-8c82-389a8d566f36": {
+      "created": [
+        1790067950,
+        1795950425202
+      ],
+      "modified": [
+        1790067950,
+        1795950425202
+      ],
+      "path": [
+        "Courses/计算机网络/raw/",
+        1795950425202
+      ]
+    },
+    "7e8308ef-ffac-5fcd-b2f2-7094d3149341": {
+      "created": [
+        1794377288,
+        1795950425202
+      ],
+      "modified": [
+        1794379325,
+        1795950425202
+      ],
+      "path": [
+        "Courses/语音信息处理/期末复习.md",
+        1795950425202
+      ]
+    },
+    "94625f7c-9092-5bc6-b2cf-96aec2e3b28a": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/01-theory/11-llama-series.md",
+        1795950425202
+      ]
+    },
+    "cbd76967-308a-5608-9824-047f233bfe4a": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 08 - Distributed Parallelism & ZeRO.md",
+        1795950425202
+      ]
+    }
+  }
+}

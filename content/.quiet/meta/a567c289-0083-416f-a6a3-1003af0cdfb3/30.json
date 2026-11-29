@@ -1,0 +1,131 @@
+{
+  "v": 1,
+  "items": {
+    "1f2809f3-2fbc-5464-b84a-e8947fc266e8": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/project-catalogs/agent-workflows.md",
+        1795950425202
+      ]
+    },
+    "3f96a17c-4b37-5055-a971-d77fe39e4bd4": {
+      "created": [
+        1790079357,
+        1795950425202
+      ],
+      "modified": [
+        1790079357,
+        1795950425202
+      ],
+      "order": [
+        "a2",
+        1795950425408
+      ],
+      "path": [
+        "Courses/计算机网络/review-guide/05-链路层与局域网.md",
+        1795950425202
+      ]
+    },
+    "944675e7-11ed-549e-82b0-917e1edb1fae": {
+      "created": [
+        1790079241,
+        1795950425202
+      ],
+      "modified": [
+        1790079241,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Courses/计算机网络/raw/output/",
+        1795950425202
+      ]
+    },
+    "ba3112e2-4175-5e44-b19d-e223e9f6d871": {
+      "created": [
+        1789048067,
+        1795950425202
+      ],
+      "modified": [
+        1789048067,
+        1795950425202
+      ],
+      "order": [
+        "aF",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 18 - Alignment Practice (Instruction Tuning, DPO & Safety).md",
+        1795950425202
+      ]
+    },
+    "bd7b3f13-905d-50c3-aeaf-3afc1d507945": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a2",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/projects/03-web-agent/",
+        1795950425202
+      ]
+    },
+    "f3d496ec-e9c0-5c89-b9c4-579f3ef35ad9": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "aM",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/02-rag-questions.md",
+        1795950425202
+      ]
+    },
+    "ffd7275e-b3f7-554d-b74c-6e13f52ba7e3": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "aA",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/openclaw-source-playbook.md",
+        1795950425202
+      ]
+    }
+  }
+}

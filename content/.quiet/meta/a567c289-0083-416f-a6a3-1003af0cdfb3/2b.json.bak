@@ -1,0 +1,89 @@
+{
+  "v": 1,
+  "items": {
+    "150467a1-1595-5a07-b5c0-2ddf13656bd1": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/",
+        1795950425202
+      ]
+    },
+    "3e900871-8743-5e0b-b914-7f362dc8365e": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/11-context-engineering-practices.md",
+        1795950425202
+      ]
+    },
+    "58f36426-e288-538f-ae5b-dd2067dacbf3": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/24-agent-sandbox-guide.md",
+        1795950425202
+      ]
+    },
+    "5e3492da-d4cb-5fbe-8e55-e6a48064fc4b": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/01-theory/01-what-is-agent.md",
+        1795950425202
+      ]
+    },
+    "7a604ffb-671b-5ace-8688-d8e646a5d2f7": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/06-multi-agent-frameworks.md",
+        1795950425202
+      ]
+    },
+    "830ed11f-7a63-5f3d-b279-a3883ac32bda": {
+      "created": [
+        1795426285,
+        1795950425202
+      ],
+      "modified": [
+        1795426285,
+        1795950425202
+      ],
+      "path": [
+        "Clippings/",
+        1795950425202
+      ]
+    }
+  }
+}

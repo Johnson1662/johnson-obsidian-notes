@@ -1,0 +1,113 @@
+{
+  "v": 1,
+  "items": {
+    "4161905d-ddf2-5315-8037-9ea6be826e76": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "order": [
+        "a2",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/05-智能体AI/第20章-Agent设计模式.md",
+        1795950425202
+      ]
+    },
+    "5dea2b19-a02c-5526-9343-f62d6b0f5cc0": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a7",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/01-theory/08-agent-bench.md",
+        1795950425202
+      ]
+    },
+    "d91e48d5-577c-5935-8bd5-2e0191f50a95": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "aM",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/15-agent-memory.md",
+        1795950425202
+      ]
+    },
+    "e93cbb7e-1542-5142-9718-a18c8aeef38d": {
+      "created": [
+        1795424397,
+        1795950425202
+      ],
+      "modified": [
+        1795424397,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/apps/InterviewGuide/tests/fixtures/knowledge_sample.md",
+        1795950425202
+      ]
+    },
+    "eeec0721-eed2-598a-8373-9bbe087b6c14": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "order": [
+        "aD",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/05-智能体AI/第15章-智能体AI简介.md",
+        1795950425202
+      ]
+    },
+    "f374f72e-91bc-51a9-b9f1-7bb7e3fa7def": {
+      "created": [
+        1795424397,
+        1795950425202
+      ],
+      "modified": [
+        1795424397,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/apps/InterviewGuide/plans/2026-02-26-interviewguide-v1-implementation-plan.md",
+        1795950425202
+      ]
+    }
+  }
+}

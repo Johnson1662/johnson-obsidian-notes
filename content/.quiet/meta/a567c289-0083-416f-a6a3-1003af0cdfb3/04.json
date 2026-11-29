@@ -1,0 +1,95 @@
+{
+  "v": 1,
+  "items": {
+    "57509480-55bd-5b19-b5df-f7036b17dfee": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a6",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/agent-memory-playbook.md",
+        1795950425202
+      ]
+    },
+    "929202ff-eab6-54e3-b71f-928412f37189": {
+      "created": [
+        1787385000,
+        1795950425202
+      ],
+      "modified": [
+        1787385000,
+        1795950425202
+      ],
+      "order": [
+        "a5",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/",
+        1795950425202
+      ]
+    },
+    "996f99c0-5cc0-5e07-9cf7-e2f857257565": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a8",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/README.md",
+        1795950425202
+      ]
+    },
+    "bc34d7f9-b2b9-5673-9dd6-a136bdfa22a8": {
+      "created": [
+        1789048067,
+        1795950425202
+      ],
+      "modified": [
+        1789048067,
+        1795950425202
+      ],
+      "order": [
+        "aG",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 04 - Attention Alternatives & Mixture of Experts (MoE).md",
+        1795950425202
+      ]
+    },
+    "e889722d-3462-5b0c-b881-e56e13dd1a92": {
+      "created": [
+        1789048067,
+        1795950425202
+      ],
+      "modified": [
+        1789048067,
+        1795950425202
+      ],
+      "order": [
+        "aH",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 11 - Scaling Laws (Part 2) & Test-Time Compute.md",
+        1795950425202
+      ]
+    }
+  }
+}

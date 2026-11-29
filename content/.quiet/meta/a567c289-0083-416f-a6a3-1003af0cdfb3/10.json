@@ -1,0 +1,95 @@
+{
+  "v": 1,
+  "items": {
+    "48e42e21-7aa9-588b-910f-12606fc32200": {
+      "created": [
+        1793007270,
+        1795950425202
+      ],
+      "modified": [
+        1795159507,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Courses/数据挖掘/5 分类.md",
+        1795950425202
+      ]
+    },
+    "59d2cbe0-a0b0-5c8e-926d-5cbaa9ee36d2": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/rag/papers/",
+        1795950425202
+      ]
+    },
+    "5b4f1929-1bb5-5b4f-871e-ac29d0ce3348": {
+      "created": [
+        1789872172,
+        1795950425202
+      ],
+      "modified": [
+        1789872172,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 09 - Scaling Laws (Part 1).md",
+        1795950425202
+      ]
+    },
+    "70d355d0-4e1e-5d4f-b8aa-46268d4d665b": {
+      "created": [
+        1795424397,
+        1795950425202
+      ],
+      "modified": [
+        1795424397,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/apps/InterviewGuide/plans/2026-02-26-interviewguide-v1-design.md",
+        1795950425202
+      ]
+    },
+    "b950f6b9-4a80-518c-b3b4-1aac6efbbe00": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "order": [
+        "aB",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/05-智能体AI/第26章-Agent开发框架.md",
+        1795950425202
+      ]
+    }
+  }
+}

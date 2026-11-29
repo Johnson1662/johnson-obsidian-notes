@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "items": {
+    "6798df0e-c83c-5197-9288-10b11ae2be76": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/17-coding-exercises.md",
+        1795950425202
+      ]
+    },
+    "8aef0c94-4c87-5429-82bf-28f2aa32695a": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/01-基础/第03章-强化学习导论.md",
+        1795950425202
+      ]
+    },
+    "a168e96a-ccbe-5e83-829d-1d064988d3fa": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/31篇LLM的经典论文速读版清单.md",
+        1795950425202
+      ]
+    },
+    "ed56a86e-ca7a-5a3f-8f5a-fe2a6afa9ccb": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/00-getting-started/",
+        1795950425202
+      ]
+    }
+  }
+}

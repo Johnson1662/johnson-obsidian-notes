@@ -1,0 +1,149 @@
+{
+  "v": 1,
+  "items": {
+    "00c4179d-7d81-503e-b367-c9acbea06a41": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/apps/ai-research-ebook/",
+        1795950425202
+      ]
+    },
+    "1e79da74-4fba-5d11-b646-04eb6d5016c8": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/22-algorithm-ai-coding-question-bank.md",
+        1795950425202
+      ]
+    },
+    "2bb27351-c205-5a7f-890e-5f782fdc2464": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/papers/agent_memory/README.md",
+        1795950425202
+      ]
+    },
+    "34a3462c-2faf-5958-93fd-43ab9f7755b2": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/archive/",
+        1795950425202
+      ]
+    },
+    "62ed4ad8-4c1d-52aa-aade-5e9b984dfe9d": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/README.md",
+        1795950425202
+      ]
+    },
+    "6bd62563-7bac-5690-9928-cb07903c2e65": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "order": [
+        "a4",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/04-评估/",
+        1795950425202
+      ]
+    },
+    "7c442a91-9fa7-5d33-8169-6f9cc1f07992": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/06-research-frontiers/02-recursive-self-improvement-landscape.md",
+        1795950425202
+      ]
+    },
+    "c29c2db2-5186-5b74-ac55-853e8b75f1d9": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/06-自测与参考/第29章-速查手册.md",
+        1795950425202
+      ]
+    }
+  }
+}

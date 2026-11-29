@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "items": {
+    "49ba6115-9972-5460-87d1-5e0b19f5c08d": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/14-llm-future-trends.md",
+        1795950425202
+      ]
+    },
+    "611a8883-bd85-5a30-80e1-f5b185471568": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/learning-resources.md",
+        1795950425202
+      ]
+    },
+    "f0221a69-809b-5e9d-a8e8-b86decf3e3a9": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/面试准备计划.md",
+        1795950425202
+      ]
+    },
+    "f871460b-fd3a-52b5-a4da-553ce179dabe": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/17-claude-code-best-practices.md",
+        1795950425202
+      ]
+    }
+  }
+}

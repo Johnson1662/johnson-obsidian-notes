@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "items": {
+    "25f9dad5-a2e8-5a3d-ad28-d9febbe76b73": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/",
+        1795950425202
+      ]
+    },
+    "6d05deda-fa1a-5661-bfa3-d1bfbb5ffb03": {
+      "created": [
+        1789048078,
+        1795950425202
+      ],
+      "modified": [
+        1789048078,
+        1795950425202
+      ],
+      "path": [
+        "Courses/人工智能数学基础/计算理论/复习资料01-引言与数学基础.md",
+        1795950425202
+      ]
+    },
+    "8561c9ea-9c52-5c10-9236-d884faba6dee": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/11-mindset.md",
+        1795950425202
+      ]
+    },
+    "ee397e96-a75f-5b66-82eb-ea2b354306a8": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/project-catalogs/README.md",
+        1795950425202
+      ]
+    }
+  }
+}

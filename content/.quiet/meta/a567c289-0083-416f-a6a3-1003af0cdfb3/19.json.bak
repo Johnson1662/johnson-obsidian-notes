@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "items": {
+    "14377f33-889b-5d4c-b3bf-b21fc269ff25": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/03-practice/06-agent-production-challenges.md",
+        1795950425202
+      ]
+    },
+    "3a1acbd5-7f8d-5fd0-8b31-3e2b2aa36336": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/data-synthesis-playbook.md",
+        1795950425202
+      ]
+    },
+    "43bd1bd9-5bcd-5409-b5fc-6c439cfb93af": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/rag/papers/README.md",
+        1795950425202
+      ]
+    },
+    "6b3b2abc-93f3-56c1-aeee-058fd14c8aa2": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/archive/2.md",
+        1795950425202
+      ]
+    }
+  }
+}

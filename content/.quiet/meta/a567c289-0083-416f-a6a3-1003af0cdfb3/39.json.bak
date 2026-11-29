@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "items": {
+    "07a1a73c-e737-5361-9cdf-0e8b5498e82c": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/00-getting-started/01-agent-map.md",
+        1795950425202
+      ]
+    },
+    "20d1ef75-5607-53a1-b90b-0bdbab232fbe": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/00-getting-started/02-first-7-days.md",
+        1795950425202
+      ]
+    },
+    "46f8cd0e-df9c-54c4-b145-ddde13dd87d5": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/agentic-rl.md",
+        1795950425202
+      ]
+    },
+    "491cd019-702f-55e9-94d5-cc1946b0e653": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/05-roadmaps/agent-job-ready-roadmap-2026.md",
+        1795950425202
+      ]
+    },
+    "74deb046-c977-55df-a65f-b648723c7965": {
+      "created": [
+        1790084156,
+        1795950425202
+      ],
+      "modified": [
+        1790084156,
+        1795950425202
+      ],
+      "path": [
+        "Courses/计算机网络/1 计算机网络和因特网.md",
+        1795950425202
+      ]
+    }
+  }
+}

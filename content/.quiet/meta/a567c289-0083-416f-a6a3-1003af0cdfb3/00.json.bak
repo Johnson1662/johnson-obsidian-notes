@@ -1,0 +1,89 @@
+{
+  "v": 1,
+  "items": {
+    "1d4c0bdc-6a17-56f5-b71e-219b6807d179": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/project-catalogs/agent-harness-projects.md",
+        1795950425202
+      ]
+    },
+    "7391ab6c-6b2a-5d13-8832-edf8f007521c": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/projects/01-paper-agent/",
+        1795950425202
+      ]
+    },
+    "841068f0-d412-5dbe-8e9d-56500dc4853c": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 05 - Hardware (GPUs & TPUs).md",
+        1795950425202
+      ]
+    },
+    "9423f5d0-b18e-50ac-8433-94d16a035367": {
+      "created": [
+        1790079357,
+        1795950425202
+      ],
+      "modified": [
+        1790079357,
+        1795950425202
+      ],
+      "path": [
+        "Courses/计算机网络/review-guide/02-应用层.md",
+        1795950425202
+      ]
+    },
+    "d73c1821-5eaf-5679-857a-c0d20d072046": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/03-agent-questions.md",
+        1795950425202
+      ]
+    },
+    "dc0a8967-b09e-54e6-9bcf-3811ed983074": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/02-面向大语言模型的强化学习方法/第10章-SFT最佳实践与技巧.md",
+        1795950425202
+      ]
+    }
+  }
+}

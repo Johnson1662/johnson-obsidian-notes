@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "items": {
+    "37c8ef50-0892-5494-8484-dc07a6c3bbf8": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 17 - Alignment & Multimodal LMs.md",
+        1795950425202
+      ]
+    },
+    "5685d819-b6bd-5e5b-b30b-330c67a59d81": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/01-基础/",
+        1795950425202
+      ]
+    },
+    "94ff8541-8831-5c74-bf66-db530aa73a97": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/06-research-frontiers/README.md",
+        1795950425202
+      ]
+    },
+    "e14b3989-546e-505e-8cb2-6cff04579ddd": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/10-mcp-protocol.md",
+        1795950425202
+      ]
+    }
+  }
+}

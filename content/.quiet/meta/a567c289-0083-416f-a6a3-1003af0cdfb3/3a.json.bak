@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "items": {
+    "6f607b8a-b908-5a73-a357-1362a1cfe28a": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/08-vector-db-basics.md",
+        1795950425202
+      ]
+    },
+    "cbb45d0a-3e6d-5653-b3b5-6fd51a11cfc8": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/25-post-training-complete-guide.md",
+        1795950425202
+      ]
+    },
+    "dd9be976-50d2-5cbb-a9af-f2a7b0135a56": {
+      "created": [
+        1795424397,
+        1795950425202
+      ],
+      "modified": [
+        1795424397,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/apps/InterviewGuide/README.md",
+        1795950425202
+      ]
+    }
+  }
+}

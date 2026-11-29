@@ -1,0 +1,145 @@
+{
+  "v": 1,
+  "items": {
+    "1e0823ca-391b-5d40-8f07-2c893206e0bd": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/28-multimodal-rag-pipeline.md",
+        1795950425202
+      ]
+    },
+    "2345d473-77e5-5597-9d67-a58992a8c260": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/project-catalogs/",
+        1795950425202
+      ]
+    },
+    "549cc3bb-9b81-51e0-b7ef-2504097e34e0": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/star-storytelling-playbook.md",
+        1795950425202
+      ]
+    },
+    "5615c1df-8186-5124-b9cf-77d354827a36": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/project-catalogs/end-to-end-agent-projects.md",
+        1795950425202
+      ]
+    },
+    "79abb2db-1876-59c6-9bea-7099b0890eb0": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/",
+        1795950425202
+      ]
+    },
+    "a7121778-4485-571b-9ce4-775ef48eb7bf": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 10 - Inference & Decoding.md",
+        1795950425202
+      ]
+    },
+    "bf52ae40-d228-539a-9e5f-ed56b15ae3a4": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/agent-evaluation-complete-guide.md",
+        1795950425202
+      ]
+    },
+    "cb46e5a8-b30f-52ed-b0b5-d2d1adac5366": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/rag/projects.md",
+        1795950425202
+      ]
+    },
+    "d596fcc6-faa0-59ed-ba4f-798b786c03ac": {
+      "created": [
+        1789193234,
+        1795950425202
+      ],
+      "modified": [
+        1789193234,
+        1795950425202
+      ],
+      "path": [
+        "Courses/计算机网络/review-guide/",
+        1795950425202
+      ]
+    },
+    "d8308a78-100b-5fa4-88bd-d1ba58fa0e4d": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/examples/minimal-agent-loop.md",
+        1795950425202
+      ]
+    }
+  }
+}

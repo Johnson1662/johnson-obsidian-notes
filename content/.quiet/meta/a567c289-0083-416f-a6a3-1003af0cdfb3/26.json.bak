@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "items": {
+    "5fe816ca-71bd-504e-be29-94981f682b18": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/memory.md",
+        1795950425202
+      ]
+    },
+    "60efd775-4641-5a10-aa14-ed86300b51b7": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/19-context-engineering-tutorial-outline.md",
+        1795950425202
+      ]
+    },
+    "8b3affad-13cd-5752-9316-57b2dfc0a931": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/CONTRIBUTING.md",
+        1795950425202
+      ]
+    },
+    "ddd5c1bd-488e-5ecf-969d-b9d5845ba30b": {
+      "created": [
+        1789872172,
+        1795950425202
+      ],
+      "modified": [
+        1789872172,
+        1795950425202
+      ],
+      "path": [
+        "Courses/人工智能数学基础/计算理论/复习资料05-计算复杂性.md",
+        1795950425202
+      ]
+    },
+    "f88773ce-1a60-5701-8047-f61223e1370d": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/03-practice/README.md",
+        1795950425202
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "v": 1,
+  "items": {
+    "bc098d82-0a61-5704-a8bb-c25ff2a20d1d": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/05-roadmaps/AgentGuide开源学习路线（简易版本）.md",
+        1795950425202
+      ]
+    },
+    "c05b4185-27e6-54ec-acbf-ebdb03ab41bf": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/15-open-discussion.md",
+        1795950425202
+      ]
+    },
+    "d35ddf03-ab7c-5b9d-ab77-612483000440": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/ai-infra.md",
+        1795950425202
+      ]
+    },
+    "dfb8f021-6a8d-57e7-863b-81862bd34c02": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/02-面向大语言模型的强化学习方法/",
+        1795950425202
+      ]
+    },
+    "e565212e-cf41-56db-a8b7-8c303f920818": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/简历.md",
+        1795950425202
+      ]
+    },
+    "f5f2b6dc-b51f-5bc7-aa7a-30b1295305af": {
+      "created": [
+        1791434871,
+        1795950425202
+      ],
+      "modified": [
+        1794301789,
+        1795950425202
+      ],
+      "path": [
+        "Courses/语音信息处理/2 语音信号处理的基础.md",
+        1795950425202
+      ]
+    }
+  }
+}

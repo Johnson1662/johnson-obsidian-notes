@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "items": {
+    "12a5dd01-be01-5b06-a67c-252d07404e6a": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/05-智能体AI/index.md",
+        1795950425202
+      ]
+    },
+    "5fd008fa-6413-5b72-8520-9fdc2030c8c8": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/20-resume-guide.md",
+        1795950425202
+      ]
+    },
+    "67fe8fcb-6f69-5cf8-abaf-68e108bf10ca": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/01-theory/10-deepseek-series.md",
+        1795950425202
+      ]
+    },
+    "b51c1779-8076-5ec7-aa04-2aca8baa3acb": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/12-factor-agent-architecture.md",
+        1795950425202
+      ]
+    }
+  }
+}

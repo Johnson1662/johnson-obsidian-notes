@@ -1,0 +1,103 @@
+{
+  "v": 1,
+  "items": {
+    "05beccf7-f95f-5213-9cfe-7e71d16fe571": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/coding-agent.md",
+        1795950425202
+      ]
+    },
+    "7eaff31e-b296-55ef-9bc0-32a353ab4927": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/03-practice/05-ship-agent-project.md",
+        1795950425202
+      ]
+    },
+    "842d2ba9-56b1-5994-ac98-4a2324a1f84a": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/image-generation.md",
+        1795950425202
+      ]
+    },
+    "94a8210d-8221-52c6-9ffb-830baff5d607": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/multimodal/README.md",
+        1795950425202
+      ]
+    },
+    "aad50953-f9aa-5c83-b9d2-2d193e0791bc": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/05-智能体AI/第25章-多智能体系统Multi-AgentSystems.md",
+        1795950425202
+      ]
+    },
+    "c5e99455-2a95-551f-9407-b9c5657bcaee": {
+      "created": [
+        1795013672,
+        1795950425202
+      ],
+      "modified": [
+        1795013694,
+        1795950425202
+      ],
+      "path": [
+        "Courses/数据挖掘/1 概述.md",
+        1795950425202
+      ]
+    },
+    "f04c8be9-2d9b-5a84-b7c9-5186df765859": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795585764,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/papers/agent_rl/README.md",
+        1795950425202
+      ]
+    }
+  }
+}

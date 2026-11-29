@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "items": {
+    "053f000f-f071-5c86-b6e4-6ca671e58ca8": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/03-practice/07-multimodal-rag-evaluation-checklist.md",
+        1795950425202
+      ]
+    },
+    "3ed05aee-4363-5f12-8312-a5c6b99f01bb": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/07-agentscope.md",
+        1795950425202
+      ]
+    },
+    "acbde4b7-2e49-5872-9997-cb9592fabc7c": {
+      "created": [
+        1789193237,
+        1795950425202
+      ],
+      "modified": [
+        1789193237,
+        1795950425202
+      ],
+      "path": [
+        "Courses/计算机网络/raw/output/2021年期末试卷.md",
+        1795950425202
+      ]
+    }
+  }
+}

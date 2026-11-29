@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "items": {
+    "298a0b0f-d56f-58c1-aa52-db9f9d2da765": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "aB",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/FAQ.md",
+        1795950425202
+      ]
+    },
+    "b6f4bd03-82ec-5055-9b90-9de674c5472a": {
+      "created": [
+        1794378529,
+        1795950425202
+      ],
+      "modified": [
+        1794378529,
+        1795950425202
+      ],
+      "order": [
+        "a2",
+        1795950425408
+      ],
+      "path": [
+        "Courses/语音信息处理/",
+        1795950425202
+      ]
+    },
+    "ff7be062-663b-5034-b0e1-6c7de143fb43": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "order": [
+        "aB",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 03 - Architectures & Hyperparameters.md",
+        1795950425202
+      ]
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "v": 1,
+  "items": {
+    "299ab55b-7f98-568c-8bed-de15a2e7750c": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a6",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/",
+        1795950425202
+      ]
+    },
+    "5b6598b1-02b7-5a51-b047-4f7d206f1559": {
+      "created": [
+        1789911468,
+        1795950425202
+      ],
+      "modified": [
+        1789911468,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Courses/计算机网络/ai笔记/01-概述.md",
+        1795950425202
+      ]
+    },
+    "704d0c15-f013-5ddc-b75e-df0f839e0a06": {
+      "created": [
+        1789048067,
+        1795950425202
+      ],
+      "modified": [
+        1789048067,
+        1795950425202
+      ],
+      "order": [
+        "aE",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 14 - Pretraining Data (Filtering, Deduplication & Synthetic Data).md",
+        1795950425202
+      ]
+    },
+    "8efbf1a0-f9e1-57f2-bf24-b26d773d8760": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/README.md",
+        1795950425202
+      ]
+    },
+    "ce23e698-844c-5b00-ac2d-cd5278cf0fe3": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/projects/02-travel-agent/",
+        1795950425202
+      ]
+    },
+    "e0a713a1-440a-5e30-a77c-2b85c88b5909": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/examples/tool-card-template.md",
+        1795950425202
+      ]
+    }
+  }
+}

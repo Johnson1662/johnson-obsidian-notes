@@ -1,0 +1,149 @@
+{
+  "v": 1,
+  "items": {
+    "0388951a-4a35-537a-bd00-4d0a6c6655bd": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/05-roadmaps/algorithm-complete-learning-guide.md",
+        1795950425202
+      ]
+    },
+    "13c971d3-f29f-5ecc-91ae-0e1b44fe8465": {
+      "created": [
+        1795585858,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/文献索引.md",
+        1795950425202
+      ]
+    },
+    "431ff123-c4f6-5200-b804-8591f62cdbe2": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "aF",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/29-vector-database-selection.md",
+        1795950425202
+      ]
+    },
+    "531ad8c9-b650-57fb-a0d5-8284c59cefc6": {
+      "created": [
+        1792834925,
+        1795950425202
+      ],
+      "modified": [
+        1792834925,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Knowledge/README.md",
+        1795950425202
+      ]
+    },
+    "7f58bd18-abc8-52be-ac82-5e7a7aea2987": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "order": [
+        "a7",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/05-智能体AI/第22章-模型上下文协议ModelContextProtocolM.md",
+        1795950425202
+      ]
+    },
+    "cd6e028c-6eb0-59c9-86d1-ca8e8acdadbe": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "aL",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/21-agent-reinforcement-learning.md",
+        1795950425202
+      ]
+    },
+    "ce2d7073-adb3-5b6e-96bd-7348b55916f0": {
+      "created": [
+        1793007291,
+        1795950425202
+      ],
+      "modified": [
+        1795013810,
+        1795950425202
+      ],
+      "order": [
+        "a7",
+        1795950425408
+      ],
+      "path": [
+        "Courses/数据挖掘/6 聚类.md",
+        1795950425202
+      ]
+    },
+    "fee89804-e228-55f9-b7bc-23f9cf4fa722": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/04-评估/index.md",
+        1795950425202
+      ]
+    }
+  }
+}

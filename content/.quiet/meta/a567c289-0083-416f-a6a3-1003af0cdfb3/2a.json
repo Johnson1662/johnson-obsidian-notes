@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "items": {
+    "049b4a74-cffc-5b3b-97d2-d81331164ecd": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/",
+        1795950425202
+      ]
+    },
+    "1febb3ad-59ef-5da0-bd2c-e1d993a8bc6d": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/26-agent-evaluation-harness-guide.md",
+        1795950425202
+      ]
+    },
+    "24efebfa-8c06-5c9b-876d-99311f1bc2e9": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/README.md",
+        1795950425202
+      ]
+    },
+    "c39230db-b16f-55aa-be0a-3641f1d97666": {
+      "created": [
+        1791551794,
+        1795950425202
+      ],
+      "modified": [
+        1795681242,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Courses/形式语言与自动机/2 形式语言.md",
+        1795950425202
+      ]
+    }
+  }
+}

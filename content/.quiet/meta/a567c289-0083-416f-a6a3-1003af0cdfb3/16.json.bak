@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "items": {
+    "d683ea95-5c3d-5c25-821c-07c9c875883c": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/claude-code-source-playbook.md",
+        1795950425202
+      ]
+    },
+    "f74b33fc-8663-58af-a4b6-b2ba99e94dda": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/27-agent-harness-engineering.md",
+        1795950425202
+      ]
+    }
+  }
+}

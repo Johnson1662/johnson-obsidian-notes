@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "items": {
+    "32c9488b-6450-5909-a549-b78be3611ab1": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/agent-skills-procedural-memory-playbook.md",
+        1795950425202
+      ]
+    },
+    "9b0d369e-bba3-57bb-9287-db3fce58f9a6": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/22-parlant-agent-compliance-deep-dive.md",
+        1795950425202
+      ]
+    },
+    "b22a6edb-8353-57e5-8abb-6239e7c6fac6": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/06-research-frontiers/01-ai-research-directions-expanded.md",
+        1795950425202
+      ]
+    },
+    "ce91f414-8b2a-5d42-b981-1710af2d0cdb": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 07 - Parallelism Basics.md",
+        1795950425202
+      ]
+    },
+    "d3e7b914-b2e9-5540-868d-ec94e0a8a064": {
+      "created": [
+        1795424397,
+        1795950425202
+      ],
+      "modified": [
+        1795424397,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/apps/InterviewGuide/",
+        1795950425202
+      ]
+    }
+  }
+}

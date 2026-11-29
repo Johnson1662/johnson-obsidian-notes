@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "items": {
+    "87326648-8a5b-5dd4-9b4b-0bab62852223": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/02-面向大语言模型的强化学习方法/第04章-大语言模型的强化学习基础.md",
+        1795950425202
+      ]
+    },
+    "93e176fb-2168-567d-b45d-22de7e4b6fe5": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/projects/01-paper-agent/README.md",
+        1795950425202
+      ]
+    },
+    "9e1bba7a-486b-531f-a781-bfa4d89ac295": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/18-agent-interview-playbooks/agent-evaluation-playbook.md",
+        1795950425202
+      ]
+    },
+    "cb04be4a-6539-5950-96e9-deeb7c6892d9": {
+      "created": [
+        1790079357,
+        1795950425202
+      ],
+      "modified": [
+        1790079357,
+        1795950425202
+      ],
+      "path": [
+        "Courses/计算机网络/review-guide/03-传输层.md",
+        1795950425202
+      ]
+    }
+  }
+}

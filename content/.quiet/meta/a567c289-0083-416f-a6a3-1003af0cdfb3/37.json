@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "items": {
+    "3ee711e9-b388-5e6a-8d17-02bb4ed3bb6b": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a2",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/00-getting-started/03-resource-quality-checklist.md",
+        1795950425202
+      ]
+    },
+    "5a797f26-80f7-5c98-a5ed-8bba31da2aa4": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "aA",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/04-coding-questions.md",
+        1795950425202
+      ]
+    },
+    "725ba190-0ab3-589d-8421-25ae8a44ca82": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a4",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/data-and-evaluation.md",
+        1795950425202
+      ]
+    }
+  }
+}

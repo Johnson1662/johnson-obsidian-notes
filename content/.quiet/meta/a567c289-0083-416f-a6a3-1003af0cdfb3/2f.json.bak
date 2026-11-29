@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "items": {
+    "523a5426-98fb-5b83-9ba7-85f2a5e61abf": {
+      "created": [
+        1789048070,
+        1795950425202
+      ],
+      "modified": [
+        1789048070,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 16 - Post-Training (RLVR & Reasoning Models).md",
+        1795950425202
+      ]
+    },
+    "8de66b60-2f0f-5101-bf2a-598d9a88c954": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/23-frontier-interview-guides/world-models.md",
+        1795950425202
+      ]
+    },
+    "c1b40502-ee2b-58c7-b0b6-103fa657d985": {
+      "created": [
+        1789911468,
+        1795950425202
+      ],
+      "modified": [
+        1789911468,
+        1795950425202
+      ],
+      "path": [
+        "Courses/计算机网络/ai笔记/04-网络层与链路层.md",
+        1795950425202
+      ]
+    }
+  }
+}

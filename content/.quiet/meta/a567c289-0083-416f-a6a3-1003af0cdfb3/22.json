@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "items": {
+    "5ce8310f-3826-54f8-8ddc-d25641c59501": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795585763,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/23-lessons-learned.md",
+        1795950425202
+      ]
+    },
+    "e15a6c8c-83dc-57ec-8a48-863ce6de82d2": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/rag/README.md",
+        1795950425202
+      ]
+    }
+  }
+}

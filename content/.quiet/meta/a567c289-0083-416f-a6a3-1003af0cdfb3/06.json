@@ -1,0 +1,95 @@
+{
+  "v": 1,
+  "items": {
+    "0345825d-668f-5396-b15e-333df00f0cdf": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/01-theory/05-cot-and-planning.md",
+        1795950425202
+      ]
+    },
+    "1f948eae-92dd-5a68-b71f-f22d5411cfa3": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/",
+        1795950425202
+      ]
+    },
+    "2f7d25d6-0a0c-5b29-bb20-cda76ddc9751": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/简历项目与学习路线.md",
+        1795950425202
+      ]
+    },
+    "3732f672-816e-56af-bca3-aa86ede7155b": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 06 - Kernels & Triton.md",
+        1795950425202
+      ]
+    },
+    "978d4552-5270-501a-b83f-7e732fea9a8f": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "order": [
+        "a6",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 15 - Post-Training (SFT & RLHF, DPO).md",
+        1795950425202
+      ]
+    }
+  }
+}

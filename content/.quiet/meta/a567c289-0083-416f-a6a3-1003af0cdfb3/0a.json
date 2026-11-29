@@ -1,0 +1,149 @@
+{
+  "v": 1,
+  "items": {
+    "01e43905-8c5a-542b-ac4d-02bc83e9dd32": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a9",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/02-tech-stack/20-rag-full-pipeline.md",
+        1795950425202
+      ]
+    },
+    "248ffb24-d5c4-5948-877e-f233c5d32e28": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795504318,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/01-theory-questions.md",
+        1795950425202
+      ]
+    },
+    "4b9aa607-e510-5bd8-a722-5c0321abd3d3": {
+      "created": [
+        1789193237,
+        1795950425202
+      ],
+      "modified": [
+        1789193237,
+        1795950425202
+      ],
+      "order": [
+        "a2",
+        1795950425408
+      ],
+      "path": [
+        "Courses/计算机网络/raw/output/question-bank.md",
+        1795950425202
+      ]
+    },
+    "4ea18146-21b5-5f61-81d7-c0d4ee6a10e4": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/examples/project-readme-template.md",
+        1795950425202
+      ]
+    },
+    "4f08b4fd-1471-5995-861a-3f5558dd57f1": {
+      "created": [
+        1795526933,
+        1795950425202
+      ],
+      "modified": [
+        1795526933,
+        1795950425202
+      ],
+      "order": [
+        "a9",
+        1795950425408
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/00-前置内容/",
+        1795950425202
+      ]
+    },
+    "5b14cdc7-6546-5a16-bf06-45109d8c5b5a": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/agent/papers/agent_memory/",
+        1795950425202
+      ]
+    },
+    "8ad6e5dd-5b16-569f-88d1-62b3810b403d": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a5",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/01-theory/",
+        1795950425202
+      ]
+    },
+    "f0ee3155-aee4-59ac-ba7b-2a9fb2fd6597": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a0",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/projects/03-web-agent/README.md",
+        1795950425202
+      ]
+    }
+  }
+}

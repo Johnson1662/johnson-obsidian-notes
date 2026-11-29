@@ -1,0 +1,149 @@
+{
+  "v": 1,
+  "items": {
+    "06690a5e-49c1-52c6-a999-496bc739269e": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "aA",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/examples/",
+        1795950425202
+      ]
+    },
+    "21fd5d92-58b8-5590-b9c2-a0e6beb907cb": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a5",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/01-theory/02-agent-history.md",
+        1795950425202
+      ]
+    },
+    "434e814f-c860-5c87-85d5-2dd05792de10": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "order": [
+        "a2",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/project-catalogs/agent-project-collections.md",
+        1795950425202
+      ]
+    },
+    "5fc56b1b-6131-524a-9b9e-d3959cc456ee": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "a3",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/00-getting-started/README.md",
+        1795950425202
+      ]
+    },
+    "776aeaec-897b-5670-8b7d-3e77b07a71eb": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "aE",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/13-model-evaluation.md",
+        1795950425202
+      ]
+    },
+    "b60edf93-7317-5001-8c31-1373b6ea301f": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795585764,
+        1795950425202
+      ],
+      "order": [
+        "a1",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/resources/rag/papers/agentic_rag/agentic_rag.md",
+        1795950425202
+      ]
+    },
+    "c92035ca-c82b-54c4-b219-d1ef6548e720": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "order": [
+        "a8",
+        1795950425408
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 12 - Evaluation & Benchmarking.md",
+        1795950425202
+      ]
+    },
+    "eda0670d-ce1c-5b0a-82c5-df72f19350f0": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "order": [
+        "aL",
+        1795950425408
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/05-algorithm-specialized.md",
+        1795950425202
+      ]
+    }
+  }
+}

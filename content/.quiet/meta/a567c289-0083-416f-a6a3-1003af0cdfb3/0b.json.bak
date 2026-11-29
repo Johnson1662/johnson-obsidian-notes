@@ -1,0 +1,145 @@
+{
+  "v": 1,
+  "items": {
+    "06899e14-ca83-5361-be9a-5bd628116f9d": {
+      "created": [
+        1789048070,
+        1795950425202
+      ],
+      "modified": [
+        1789048070,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 13 - Pretraining Data (Sources & Datasets).md",
+        1795950425202
+      ]
+    },
+    "15f82a36-9a2a-5acc-8bfd-14262e09e4f3": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/05-roadmaps/learning-roadmap-development.md",
+        1795950425202
+      ]
+    },
+    "36571363-4d82-5e19-8b2d-79b628e28425": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/05-roadmaps/learning-roadmap-algorithm.md",
+        1795950425202
+      ]
+    },
+    "462c6c3b-faa7-59aa-bf25-5f0437611dd3": {
+      "created": [
+        1789048072,
+        1795950425202
+      ],
+      "modified": [
+        1789048072,
+        1795950425202
+      ],
+      "path": [
+        "Courses/CS336 Language Models from Scratch/Lecture 02 - PyTorch & Resource Accounting.md",
+        1795950425202
+      ]
+    },
+    "835193f5-6ee6-55f4-88bb-424f5af986d0": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/01-基础/index.md",
+        1795950425202
+      ]
+    },
+    "84c3df45-7e87-52d9-ab63-aab98306e849": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/05-智能体AI/第21章-Agent环境与基准.md",
+        1795950425202
+      ]
+    },
+    "898eb0bb-1abf-5514-b227-f6f627f9dd0a": {
+      "created": [
+        1795424395,
+        1795950425202
+      ],
+      "modified": [
+        1795424395,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/resources/rag/papers/graphrag/",
+        1795950425202
+      ]
+    },
+    "c5aae480-5090-57a1-8a85-8305eaeec9de": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/04-interview/06-development-specialized.md",
+        1795950425202
+      ]
+    },
+    "d7d667b8-9dfa-55a1-95f4-6829314b658c": {
+      "created": [
+        1795424396,
+        1795950425202
+      ],
+      "modified": [
+        1795424396,
+        1795950425202
+      ],
+      "path": [
+        "Work/AgentGuide/docs/01-theory/04-react-framework.md",
+        1795950425202
+      ]
+    },
+    "df0f999f-bcd2-5fe5-9227-75a5a3b24e8d": {
+      "created": [
+        1795588789,
+        1795950425202
+      ],
+      "modified": [
+        1795588789,
+        1795950425202
+      ],
+      "path": [
+        "Work/agentic-ai-guide-zh/03-推理/第13章-面向大型推理模型的强化学习.md",
+        1795950425202
+      ]
+    }
+  }
+}
