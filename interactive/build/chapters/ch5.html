@@ -1,0 +1,484 @@
+<section class="hero" data-hero>
+  <div class="hero-copy">
+    <div class="kicker">SHEET 05 / 05 · 邱奇-图灵论题</div>
+    <h1>把记忆摊在纸带上</h1>
+    <p class="lede">DFA 没有草稿纸，PDA 只有一张栈。图灵机把记忆摊成一条<strong>无限长、可读可写、能左右走</strong>的纸带；于是「算一步」变成格局串的一次改写，「算下去」变成一条配置链，结局只剩 accept / reject / loop。<sup class="cite" data-cite="tape"></sup></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#scene2">走一步看看</a>
+      <a class="btn" href="#scene3">看 M1 锯齿扫</a>
+    </div>
+    <div class="quickfacts">
+      <span class="qf"><b>7</b> 元组</span>
+      <span class="qf"><b>∞</b> 长纸带</span>
+      <span class="qf"><b>3</b> 种结局</span>
+      <span class="qf"><b>2</b> 档语言</span>
+    </div>
+  </div>
+  <figure data-figure class="hero-fig">
+    <svg viewBox="0 0 560 300" role="img" aria-labelledby="ch5heroT ch5heroD">
+      <title id="ch5heroT">图灵机的纸带与读写头</title>
+      <desc id="ch5heroD">一条无限长的纸带上写着 011000#011000，读写头停在最左格，状态是 q0。下方是核对后的纸带，已经划掉的格子写成 x。</desc>
+      <rect class="frame" x="1" y="1" width="558" height="298" rx="10"/>
+      <text class="svg-micro" x="84" y="18">TAPE · 纸带 + 读写头</text>
+      <text class="svg-micro" x="546" y="18" text-anchor="end">无限长 →</text>
+
+      <text class="svg-sub" x="84" y="40">初始：只有输入串，其余全空白</text>
+      <g id="heroTapeTop"></g>
+      <path class="arrow-line" d="M46 52 V44" marker-end="url(#ch5ah)"/>
+      <rect class="flow-node hot" x="18" y="18" width="54" height="24" rx="12"/>
+      <text class="svg-label" x="45" y="30" text-anchor="middle" style="font-size:11px">q₀</text>
+
+      <text class="svg-sub" x="28" y="170">核对后：划掉的格子记成 x</text>
+      <g id="heroTapeBottom"></g>
+
+      <path class="tree-edge" d="M46 92 V172" marker-end="url(#ch5ah2)"/>
+      <text class="svg-sub" x="56" y="136">逐对核对</text>
+      <text class="svg-sub" x="28" y="250">头下这一格：可读、可写；写完可以左移或右移</text>
+      <text class="svg-label" x="500" y="250" text-anchor="end" style="font-size:11px">⊔ ⊔ ⊔ …</text>
+      <defs>
+        <marker id="ch5ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+        <marker id="ch5ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+      </defs>
+    </svg>
+    <figcaption>M1 在 <code>011000#011000</code> 上的纸带（示意）。读写头一次只看一格，划掉就是「这一对已经核对过」的记号。<sup class="cite" data-cite="m1snap"></sup></figcaption>
+  </figure>
+</section>
+
+<nav class="scene-nav" aria-label="本章场景">
+  <a href="#scene1"><b>01</b> 七行登记表</a>
+  <a href="#scene2"><b>02</b> 格局与一步</a>
+  <a href="#scene3"><b>03</b> M1 锯齿扫</a>
+  <a href="#scene4"><b>04</b> 三种结局</a>
+  <a href="#scene5"><b>05</b> 变形实验</a>
+  <a href="#scene6"><b>06</b> 论题与自测</a>
+</nav>
+
+<section class="scene" data-scene="1" id="scene1">
+  <div class="scene-head">
+    <span class="num">01</span>
+    <div>
+      <h2>七行登记表</h2>
+      <p class="point">一台图灵机由 7 个成分完全确定。最该背的是 $\delta$：读一个纸带符号，回<strong>三件事</strong>——新状态、往这格写什么、头往左还是往右。<sup class="cite" data-cite="tm7"></sup></p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>图灵机的 $\delta(q,b)$ 一次返回几件东西？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">2 件：新状态 + 方向</button>
+      <button class="chip" data-ans="correct">3 件：新状态 + 写什么 + 方向</button>
+      <button class="chip" data-ans="wrong">4 件：状态 + 写什么 + 方向 + 纸带长度</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="g7" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="g7" hidden>正解：<strong>3 件</strong>。$\delta:Q\times\Gamma\to Q\times\Gamma\times\{\mathrm L,\mathrm R\}$。少写「写什么」是和 DFA 最容易被忽略的差别。<sup class="cite" data-cite="tmDelta"></sup></p>
+  </div>
+
+  <div class="seven">
+    <div class="cell"><span class="k">Q</span><span class="n">状态集</span></div>
+    <div class="cell"><span class="k">Σ</span><span class="n">输入字母表，<b>不含</b>空白 ⊔</span></div>
+    <div class="cell"><span class="k">Γ</span><span class="n">纸带字母表，⊔ ∈ Γ 且 Σ ⊆ Γ</span></div>
+    <div class="cell hot"><span class="k">δ</span><span class="n">Q × Γ → Q × Γ × {L, R}</span></div>
+    <div class="cell"><span class="k">q₀</span><span class="n">起始状态</span></div>
+    <div class="cell"><span class="k">q<sub>accept</sub></span><span class="n">接受状态</span></div>
+    <div class="cell"><span class="k">q<sub>reject</sub></span><span class="n">拒绝状态，且 ≠ q<sub>accept</sub></span></div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="callout warn"><b>最容易丢分：</b>$\delta$ 的定义域是 $Q\times\Gamma$，不是 $Q\times\Sigma$。读写头可能停在空白 ⊔ 上，机器必须知道那时怎么走。<sup class="cite" data-cite="tmDelta"></sup></div>
+    <div class="callout good"><b>两套字母表：</b>$\Sigma$ 管「输入能长什么样」，$\Gamma$ 管「纸带上能写什么」。纸带比输入多出空白 ⊔ 和机器自己的辅助记号。<sup class="cite" data-cite="tmGamma"></sup></div>
+  </div>
+
+  <h4 class="mini-h">和有限自动机的四条差别</h4>
+  <ol class="diff-list">
+    <li>图灵机既能<strong>写</strong>纸带，也能从纸带<strong>读</strong>；FA 只能读。</li>
+    <li>读写头可以<strong>向左，也可以向右</strong>；FA 的头只朝一个方向走。</li>
+    <li>纸带<strong>无限长</strong>；FA 只在事先给定的有限输入上走一遍。</li>
+    <li>接受态与拒绝态<strong>一进入就立即生效</strong>，机器当场停机。<sup class="cite" data-cite="differences"></sup></li>
+  </ol>
+
+  <details class="source">
+    <summary>展开：7 元组原文、Σ 与 Γ 的分工、四条差别</summary>
+    <div class="source-body">
+      <p>图灵机是 7 元组 $(Q,\Sigma,\Gamma,\delta,q_0,q_{accept},q_{reject})$：$Q$ 状态集；$\Sigma$ 输入字母表，不含空白 ⊔；$\Gamma$ 纸带字母表，⊔ ∈ Γ 且 Σ ⊆ Γ；$\delta:Q\times\Gamma\to Q\times\Gamma\times\{\mathrm L,\mathrm R\}$；$q_0$ 起始；$q_{accept}$ 接受；$q_{reject}$ 拒绝，且 $q_{accept}\ne q_{reject}$。<sup class="cite" data-cite="tm7"></sup></p>
+      <p>为什么 $\sqcup\notin\Sigma$？空白是纸带的出厂状态，不是输入的组成部分。$\Sigma$ 规定输入能长什么样，$\Gamma$ 规定纸带上能写什么；后者多出 ⊔（空白）与辅助记号（比如「已核对」的 x）。<sup class="cite" data-cite="tmGamma"></sup></p>
+      <p>四条差别：① 能写也能读；② 头可左可右；③ 纸带无限；④ 接受/拒绝状态立即生效。<sup class="cite" data-cite="differences"></sup></p>
+      <p>图灵机由 Alan Turing 在 1936 年提出，比 DFA/NFA/PDA 强得多，有无限且不受限制的记忆，是通用计算机的准确模型；但即使是图灵机，也有解不了的问题，这些问题超出计算的理论极限。<sup class="cite" data-cite="turingIntro"></sup><sup class="cite" data-cite="turingLimit"></sup></p>
+      <div class="callout warn"><b>易错：</b>$\delta$ 的输出不是「新状态 + 方向」两件套；中间那件「往头下这一格写什么」不能省。$q_{accept}$ 与 $q_{reject}$ 也必须是两个不同状态。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="2" id="scene2">
+  <div class="scene-head">
+    <span class="num">02</span>
+    <div>
+      <h2>格局：把现场压成一个串</h2>
+      <p class="point">状态、纸带内容、头的位置同时在变。格局写成 <strong>$uqv$</strong>：状态是 $q$，纸带是 $uv$，头在 $v$ 的第一格。走一步，就是把这个串改写成下一个串。<sup class="cite" data-cite="config"></sup></p>
+    </div>
+  </div>
+
+  <figure data-figure class="yield-fig">
+    <svg viewBox="0 0 560 240" role="img" aria-labelledby="yieldT yieldD">
+      <title id="yieldT">一步转移：左移与右移的写法</title>
+      <desc id="yieldD">格局 u a q_i b v 在左移时变成 u q_j a c v；在右移时变成 u a c q_j v。q 只是插在头下这一格前的标记，不属于纸带。</desc>
+      <rect class="frame" x="1" y="1" width="558" height="238" rx="10"/>
+      <text class="svg-micro" x="14" y="18">YIELD · 一步改写</text>
+
+      <text class="svg-sub" x="24" y="46">左移 δ(qᵢ, b) = (qⱼ, c, L)</text>
+      <text class="yield-line" x="24" y="82">u a <tspan class="yq">qᵢ</tspan> b v</text>
+      <text class="yield-arrow" x="216" y="82">⇒</text>
+      <text class="yield-line" x="254" y="82">u <tspan class="yq">qⱼ</tspan> a c v</text>
+
+      <text class="svg-sub" x="24" y="126">右移 δ(qᵢ, b) = (qⱼ, c, R)</text>
+      <text class="yield-line" x="24" y="162">u a <tspan class="yq">qᵢ</tspan> b v</text>
+      <text class="yield-arrow" x="216" y="162">⇒</text>
+      <text class="yield-line" x="254" y="162">u a c <tspan class="yq">qⱼ</tspan> v</text>
+
+      <text class="svg-sub" x="24" y="208">q 插在头下这一格 b 的前面，不是纸带字符；b 被改写成 c，留在原位。</text>
+      <text class="svg-sub" x="24" y="226">头贴左端再左移：原地不动；头贴右端：等价于右边补一个空白 ⊔。</text>
+    </svg>
+    <figcaption>一步只做三件事：改写头下这一格、换状态、移动头。左移与右移的写法只差 $q_j$ 落在 $a$ 的左还是右。<sup class="cite" data-cite="yield"></sup></figcaption>
+  </figure>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">格局步进器 · 自己走一步</span></div>
+    <div class="lab-body">
+      <p class="small muted">这台小机器只演示「一步」：$\delta(q_2,1)=(q_3,0,\mathrm L)$，$\delta(q_3,0)=(q_4,1,\mathrm R)$，另有两条回环规则。点「单步」看 $uqv$ 怎么变。</p>
+      <div class="chiprow" id="ytmPresets">
+        <button class="chip on" data-y="basic">基本两步 · 00110</button>
+        <button class="chip" data-y="left">左端 · 10</button>
+        <button class="chip" data-y="right">右端 · 1</button>
+      </div>
+      <div class="tm-board">
+        <div class="tm-headrow" id="ytmHeadRow" aria-hidden="true"></div>
+        <div class="tm-cells" id="ytmCells" aria-live="polite"></div>
+        <div class="tm-config" id="ytmConfig"></div>
+      </div>
+      <div class="lab-actions">
+        <button class="btn btn-sm btn-primary" id="ytmStep">单步</button>
+        <button class="btn btn-sm" id="ytmRun">自动走</button>
+        <button class="btn btn-sm" id="ytmReset">重置</button>
+      </div>
+      <div class="readout" id="ytmStatus" style="margin-top:10px"></div>
+      <div class="tm-log" id="ytmLog" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：格局定义、1011q01111 的例子、端点特例与接受的定义</summary>
+    <div class="source-body">
+      <p>格局 $uqv$：当前状态是 $q$；纸带内容是 $uv$；头的位置是 $v$ 的第一个符号；$v$ 最后一个符号之后全是空白。例：$1011q01111$ 的状态是 $q$，纸带是 $101101111$，头在第 5 格那个 0 上。<sup class="cite" data-cite="config"></sup></p>
+      <p>若 $\delta(q_i,b)=(q_j,c,\mathrm L)$，则 $uaq_ibv$ 产生 $uq_jacv$；若 $\delta(q_i,b)=(q_j,c,\mathrm R)$，则 $uaq_ibv$ 产生 $uacq_jv$。<sup class="cite" data-cite="yield"></sup></p>
+      <p>端点特例：头在左端时，左移为 $q_ibv$ 产生 $q_jcv$（头原地不动），右移为 $q_ibv$ 产生 $cq_jv$；头在右端时，$uaq_i$ 等价于 $uaq_i\sqcup$。<sup class="cite" data-cite="ends"></sup></p>
+      <p>起始配置是 $q_0w$；接受配置含 $q_{accept}$；拒绝配置含 $q_{reject}$。两者都是停机配置，不再产生新配置。<sup class="cite" data-cite="halting"></sup></p>
+      <p>$M$ 接受 $w$：存在配置序列 $C_1,\dots,C_k$，$C_1$ 是起始配置，每个 $C_i$ 产生 $C_{i+1}$，$C_k$ 是接受配置。$M$ 接受的全部串组成 $L(M)$。<sup class="cite" data-cite="acceptDef"></sup></p>
+      <div class="callout warn"><b>易错：</b>格局串里的 $q$ 不在纸带上，只是插在头下这一格前面的标记；算纸带内容时要把 $u$ 和 $v$ 接起来，不能把 $q$ 当字符。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="3" id="scene3">
+  <div class="scene-head">
+    <span class="num">03</span>
+    <div>
+      <h2>M1：锯齿扫两侧</h2>
+      <p class="point">$B=\{w\#w\mid w\in\{0,1\}^*\}$。M1 从 $\#$ 两侧各取一个未核对的符号比对，相同就<strong>划掉</strong>；左边划完、右边也正好没剩，才接受。<sup class="cite" data-cite="m1def"></sup></p>
+    </div>
+  </div>
+
+  <figure data-figure class="m1-fig">
+    <svg viewBox="0 0 560 220" role="img" aria-labelledby="m1T m1D">
+      <title id="m1T">M1 的锯齿扫描</title>
+      <desc id="m1D">纸带上写着 011000#011000。M1 从左段最左一个未核对符号走到右段对应的符号，比对后把两格都划掉。</desc>
+      <rect class="frame" x="1" y="1" width="558" height="218" rx="10"/>
+      <text class="svg-micro" x="14" y="18">M1 · 锯齿（zig-zag）核对</text>
+      <g id="m1FigCells"></g>
+      <path class="tree-edge" d="M56 72 C56 32 294 32 294 72" marker-end="url(#m1ah)"/>
+      <path class="tree-edge" d="M90 110 C90 142 328 142 328 110" marker-end="url(#m1ah)"/>
+      <text class="svg-sub" x="150" y="24">第 1 对：左 0 ↔ 右 0</text>
+      <text class="svg-sub" x="160" y="160">第 2 对：左 1 ↔ 右 1</text>
+      <text class="svg-sub" x="14" y="188">划掉（记成 x）= 这一对已经核对过；没找到 #，或两边对不上，就拒绝。</text>
+      <text class="svg-sub" x="14" y="206">左边全部划完，再检查右边有没有剩余：有剩余也拒绝。</text>
+      <defs><marker id="m1ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs>
+    </svg>
+    <figcaption>M1 的锯齿路线（示意）。两段都从外向内逐格划掉；$\#$ 不划。<sup class="cite" data-cite="m1algo"></sup></figcaption>
+  </figure>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">M1 核对器 · 逐对比对</span></div>
+    <div class="lab-body">
+      <div class="chiprow" id="m1Presets">
+        <button class="chip on" data-m1="01#01">01#01 · 接受</button>
+        <button class="chip" data-m1="01#00">01#00 · 拒绝</button>
+        <button class="chip" data-m1="011000#011000">011000#011000 · 接受</button>
+        <button class="chip" data-m1="0101">0101 · 没有 #</button>
+      </div>
+      <div class="field">输入串 <input id="m1Input" value="01#01" spellcheck="false" maxlength="16" aria-label="M1 输入串"> <span class="small muted">只含 0/1/#，最多 16 位</span></div>
+      <div class="m1-strip" id="m1Strip" aria-live="polite"></div>
+      <div class="m1-meta" id="m1Meta"></div>
+      <div class="lab-actions">
+        <button class="btn btn-sm btn-primary" id="m1Step">下一对</button>
+        <button class="btn btn-sm" id="m1Run">自动核对</button>
+        <button class="btn btn-sm" id="m1Reset">重置</button>
+      </div>
+      <div class="readout" id="m1Status" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：M1 的两步算法、六幅纸带快照、为什么要划掉</summary>
+    <div class="source-body">
+      <p>$M_1$ 判定 $B=\{w\#w\mid w\in\{0,1\}^*\}$：输入属于 $B$ 就接受，否则拒绝。<sup class="cite" data-cite="m1def"></sup></p>
+      <p>① 在纸带上锯齿状行走，走到 $\#$ 两侧互相对应的位置，核对两格是否同一个符号；不同，或者根本没找到 $\#$，就拒绝。核过的符号要划掉，用来记录哪些已经比过。② 当 $\#$ 左边所有符号都被划掉后，检查 $\#$ 右边还有没有剩余：有就拒绝，没有就接受。<sup class="cite" data-cite="m1algo"></sup></p>
+      <p>课件在输入 $011000\#011000$ 上给了 6 幅不连续快照：从两段都没划，到逐对划掉，最后 $xxxxxx\#xxxxxx$，接受。<sup class="cite" data-cite="m1snap"></sup></p>
+      <p>为什么要划掉？图灵机没有别的记事本，必须把「已经核对过」写在纸带上，否则下一轮会重复核对同一格。为什么要检查右边剩余？只核对「左边每个都有右边对应」还不够；左边划完、右边还多，说明两段长度不同，必须拒绝。</p>
+      <div class="callout warn"><b>易错：</b>「没找到 #」也是拒绝，不是接受；「左边划完」不等于「右边也刚好没剩」，最后一个检查不能省。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="4" id="scene4">
+  <div class="scene-head">
+    <span class="num">04</span>
+    <div>
+      <h2>三种结局，两个档次</h2>
+      <p class="point">给图灵机一个输入，只有三条路：<strong>accept / reject / loop</strong>。对<strong>所有</strong>输入都停机的机器叫 decider；它决定的语言叫可判定。可判定一定可识别，反过来不一定。<sup class="cite" data-cite="decidableDef"></sup></p>
+    </div>
+  </div>
+
+  <figure data-figure class="ladder-fig">
+    <svg viewBox="0 0 560 290" role="img" aria-labelledby="ladderT ladderD">
+      <title id="ladderT">语言类之间的包含关系</title>
+      <desc id="ladderD">从内到外：正则语言包含于上下文无关语言，包含于可判定语言，包含于图灵可识别语言，最外层是全部语言。</desc>
+      <rect class="frame" x="1" y="1" width="558" height="288" rx="10"/>
+      <text class="svg-micro" x="14" y="18">LANGUAGE CLASSES · 从内到外变宽</text>
+
+      <rect class="ladder-band b5" x="34" y="34" width="492" height="228" rx="12"/>
+      <text class="ladder-label" x="48" y="54">全部语言</text>
+      <text class="ladder-ex" x="512" y="54" text-anchor="end">连 TM 也可能做不到</text>
+
+      <rect class="ladder-band b4" x="64" y="68" width="432" height="170" rx="10"/>
+      <text class="ladder-label" x="78" y="88">图灵可识别</text>
+      <text class="ladder-ex" x="482" y="88" text-anchor="end">识别器可能 loop</text>
+
+      <rect class="ladder-band b3" x="94" y="102" width="372" height="114" rx="9"/>
+      <text class="ladder-label" x="108" y="122">可判定</text>
+      <text class="ladder-ex" x="452" y="122" text-anchor="end">decider 对所有输入停机</text>
+
+      <rect class="ladder-band b2" x="124" y="136" width="312" height="58" rx="8"/>
+      <text class="ladder-label" x="138" y="156">上下文无关</text>
+      <text class="ladder-ex" x="422" y="156" text-anchor="end">0ⁿ1ⁿ</text>
+
+      <rect class="ladder-band b1" x="154" y="170" width="252" height="20" rx="6"/>
+      <text class="ladder-label" x="168" y="185">正则</text>
+      <text class="ladder-ex" x="392" y="185" text-anchor="end">0*1*</text>
+
+      <text class="svg-sub" x="280" y="244" text-anchor="middle">正则 ⊆ 上下文无关 ⊆ 可判定 ⊆ 可识别 ⊆ 全部语言</text>
+    </svg>
+    <figcaption>本章把两条新边界接在旧阶梯上：CFL 全都可判定；可判定语言全都可识别；最外层还有连图灵机也解决不了的语言。<sup class="cite" data-cite="cflDec"></sup></figcaption>
+  </figure>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>每个可判定语言都一定是图灵可识别的吗？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="correct">一定，可判定 ⊆ 可识别</button>
+      <button class="chip" data-ans="wrong">不一定，可判定只保证能拒绝</button>
+      <button class="chip" data-ans="wrong">只在语言有限时成立</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="gdec" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="gdec" hidden>正解：<strong>一定</strong>。decider 在所有输入上都停机并给出 accept/reject，它当然也识别这个语言；所以 decidable ⊆ recognizable。<sup class="cite" data-cite="decSubset"></sup></p>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">三结局演示 · 你能等到答案吗</span></div>
+    <div class="lab-body">
+      <div class="chiprow" id="tmMode">
+        <button class="chip on" data-mode="rec">识别器 · 可能 loop</button>
+        <button class="chip" data-mode="dec">裁决器 decider</button>
+        <button class="chip" data-mode="loop">坏机器 · 总 loop</button>
+      </div>
+      <div class="chiprow" id="tmCase">
+        <button class="chip on" data-case="in">w ∈ L</button>
+        <button class="chip" data-case="out">w ∉ L</button>
+      </div>
+      <div class="lab-actions">
+        <button class="btn btn-sm btn-primary" id="tmRun">运行</button>
+        <button class="btn btn-sm" id="tmStop">停止</button>
+      </div>
+      <div class="tm-clock" id="tmClock">
+        <span class="big">待机</span>
+        <span class="small muted">选一种机器和一个输入，再点运行。</span>
+      </div>
+      <div class="readout" id="tmVerdict" style="margin-top:10px"></div>
+      <p class="small muted" style="margin-top:8px">这是演示：所谓「一直跑」只跑了很短时间；真实图灵机可能永远不停。看到它没停，你无法仅凭等待判断它是死循环还是只是慢。<sup class="cite" data-cite="loop"></sup></p>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：可识别、可判定、decider 的定义与包含关系</summary>
+    <div class="source-body">
+      <p>Turing-recognizable：若某台图灵机识别这个语言，就叫图灵可识别；别名递归可枚举语言。启动图灵机，结局有三种：accept、reject、loop；loop 就是单纯不停机。<sup class="cite" data-cite="recognizable"></sup></p>
+      <p>Turing-decidable：若某台图灵机决定这个语言，就叫图灵可判定（简称可判定）；别名递归语言。机器不接受输入，可能是进 $q_{reject}$ 拒绝，也可能是 loop；因为在 loop 与「只是算得慢」之间很难区分，我们更偏好<strong>在所有输入上都停机</strong>的机器——它们从不 loop，叫 decider，因为它们总能做出接受或拒绝的决定。<sup class="cite" data-cite="decider"></sup><sup class="cite" data-cite="decidableDef"></sup></p>
+      <p>每个可判定语言都是图灵可识别的。<sup class="cite" data-cite="decSubset"></sup> 每个上下文无关语言都是可判定的。<sup class="cite" data-cite="cflDec"></sup></p>
+      <div class="callout warn"><b>易错：</b>「可识别」不要求对语言外的串停机；「可判定」要求<strong>所有</strong>输入都停机，包含那些不在语言里的串。差这一句就丢分。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="5" id="scene5">
+  <div class="scene-head">
+    <span class="num">05</span>
+    <div>
+      <h2>加装备，不加能力</h2>
+      <p class="point">多带、非确定、枚举器看起来更强，但每一种都能被单带确定型图灵机模拟。等价定理把「图灵机」这个能力档次钉死，也为邱奇-图灵论题铺路。<sup class="cite" data-cite="multitape"></sup></p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>多带图灵机比单带图灵机更强吗？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">更强，多几条带就能多记东西</button>
+      <button class="chip" data-ans="correct">不强，每台多带机都有等价单带机</button>
+      <button class="chip" data-ans="wrong">只在输入很短时等价</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="gvar" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="gvar" hidden>正解：<strong>不强</strong>。把多条带分区塞进一条带，用带点的符号记住每个虚拟头的位置，单带机来回扫就能模拟。加装备只改变速度，不改变能算什么。<sup class="cite" data-cite="multitape"></sup></p>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">变形实验室 · 三种等价</span></div>
+    <div class="lab-body">
+      <div class="v-tabs" id="vTabs">
+        <button class="chip on" data-vtab="multi">多带</button>
+        <button class="chip" data-vtab="ntm">非确定</button>
+        <button class="chip" data-vtab="enum">枚举器</button>
+      </div>
+
+      <div class="v-panel" data-vpanel="multi">
+        <div class="multi-tapes" id="multiTapes">
+          <div class="mt-row"><span class="mt-label">带 1</span><span class="mt-cells">0 1 1 · <b class="mt-dot">0</b> · 0</span></div>
+          <div class="mt-row"><span class="mt-label">带 2</span><span class="mt-cells"># <b class="mt-dot">0</b> 1</span></div>
+          <div class="mt-row"><span class="mt-label">带 3</span><span class="mt-cells"><b class="mt-dot">1</b> · 0</span></div>
+        </div>
+        <div class="single-tape" id="singleTape" hidden>
+          <span class="st-seg">0 1 1 <b>0̇</b> 0</span>
+          <span class="st-sep">|</span>
+          <span class="st-seg"># <b>0̇</b> 1</span>
+          <span class="st-sep">|</span>
+          <span class="st-seg"><b>1̇</b> 0</span>
+        </div>
+        <div class="lab-actions">
+          <button class="btn btn-sm" id="mergeTapes">合并成一条带</button>
+        </div>
+        <p class="small muted" id="multiNote">每条虚拟带各有一个头（带点的格子）。单带机用一个新分隔符 | 分区，再用带点符号记住每个虚拟头的位置。</p>
+      </div>
+
+      <div class="v-panel" data-vpanel="ntm" hidden>
+        <svg class="ntree" viewBox="0 0 560 210" role="img" aria-label="非确定图灵机的计算树">
+          <path class="tree-edge" d="M280 40 L160 88 M280 40 L280 88 M280 40 L400 88"/>
+          <path class="tree-edge n2" d="M160 112 L100 160 M160 112 L190 160 M280 112 L250 160 M280 112 L310 160 M400 112 L370 160 M400 112 L430 160"/>
+          <circle class="tree-node" cx="280" cy="28" r="15"/><text class="tree-label" x="280" y="28">C₀</text>
+          <circle class="tree-node" cx="160" cy="100" r="15"/><text class="tree-label" x="160" y="100">C₁</text>
+          <circle class="tree-node hot" cx="280" cy="100" r="15"/><text class="tree-label" x="280" y="100">C₂</text>
+          <circle class="tree-node" cx="400" cy="100" r="15"/><text class="tree-label" x="400" y="100">C₃</text>
+          <circle class="tree-node lit n2" cx="100" cy="172" r="13"/><text class="tree-label n2" x="100" y="172">·</text>
+          <circle class="tree-node lit n2" cx="190" cy="172" r="13"/><text class="tree-label n2" x="190" y="172">·</text>
+          <circle class="tree-node lit n2" cx="250" cy="172" r="13"/><text class="tree-label n2" x="250" y="172">·</text>
+          <circle class="tree-node lit n2" cx="310" cy="172" r="13"/><text class="tree-label n2" x="310" y="172">·</text>
+          <circle class="tree-node lit n2" cx="370" cy="172" r="13"/><text class="tree-label n2" x="370" y="172">·</text>
+          <circle class="tree-node lit n2" cx="430" cy="172" r="13"/><text class="tree-label n2" x="430" y="172">·</text>
+          <text class="svg-sub" x="280" y="202" text-anchor="middle">按层访问：先 C₁ C₂ C₃，再下一层；不会卡在一条无穷分支上</text>
+        </svg>
+        <div class="lab-actions">
+          <button class="btn btn-sm" id="ntmExpand">展开下一层</button>
+        </div>
+        <p class="small muted" id="ntmNote">非确定型 TM 的计算是一棵树；确定型 TM 用广度优先搜索逐层找接受配置。</p>
+      </div>
+
+      <div class="v-panel" data-vpanel="enum" hidden>
+        <div class="enum-box">
+          <div class="enum-head">打印机</div>
+          <div class="enum-out" id="enumOut" aria-live="polite"><span class="muted">还没有输出</span></div>
+        </div>
+        <div class="lab-actions">
+          <button class="btn btn-sm" id="enumNext">打印下一串</button>
+          <button class="btn btn-sm" id="enumReset">清空</button>
+        </div>
+        <p class="small muted" id="enumNote">枚举器不读输入，只不断打印；它允许重复、允许永远运行。一个语言可识别 ⇔ 某台枚举器把它枚举出来。</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：三种变形的等价定理与构造思路</summary>
+    <div class="source-body">
+      <p><strong>多带：</strong>每台多带图灵机都有等价的单带图灵机。把单带切成 $k$ 段，段间用分隔符隔开；每段里把虚拟头所在格写成带点符号；模拟一步时扫一遍找点、再扫一遍改写并移动点；某段变长就整体右推一格。<sup class="cite" data-cite="multitape"></sup></p>
+      <p><strong>非确定：</strong>每台非确定图灵机都有等价的确定型图灵机。把计算看成一棵树，根是起始配置，儿子是一步能到的配置；确定型机用广度优先搜索逐层找接受配置。广度优先保证不会因为一条无穷分支错过另一条路上的接受配置。<sup class="cite" data-cite="ntm"></sup></p>
+      <p><strong>枚举器：</strong>一个语言可识别，当且仅当某台枚举器能枚举它。枚举器是一台带打印机的图灵机，没有输入纸带，不断打印串；允许重复、允许永远运行。识别器转枚举器时，用「前 $i$ 个串各跑 $i$ 步、逐轮加长」避免被一个 loop 的串卡死。<sup class="cite" data-cite="enum"></sup></p>
+      <p>课件提纲还列了 Equivalence With Other Models（与其他模型等价），但正文只给结论：这些变形都与单带确定型图灵机等价。<sup class="cite" data-cite="variantsOutline"></sup></p>
+      <div class="callout good"><b>记住：</b>加装备不增加计算能力，只增加描述上的方便。这正是下一幕「图灵机算法 = 直观算法」的技术基础。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="6" id="scene6">
+  <div class="scene-head">
+    <span class="num">06</span>
+    <div>
+      <h2>邱奇-图灵论题，然后自测</h2>
+      <p class="point">全章用一个等号收束：<strong>直观的算法概念 = 图灵机算法</strong>。它不是定理，因为左边没有形式定义；但它是本课程的立论基础。<sup class="cite" data-cite="church"></sup></p>
+    </div>
+  </div>
+
+  <div class="thesis-card">
+    <div class="thesis-kicker">CHURCH–TURING THESIS · 补充示意</div>
+    <div class="thesis-eq">$$\text{直观的算法}\ =\ \text{图灵机算法}$$</div>
+    <p>以后说「存在算法」，就等于说「存在一台图灵机」；证明了「图灵机做不到」，就等于说「任何计算机都做不到」。</p>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="callout"><b>为什么叫论题：</b>左边的「直观算法」没有形式定义，无法拿来证明。它是关于「算法」这个词如何对应到形式模型的立论。<sup class="cite" data-cite="church"></sup></div>
+    <div class="callout good"><b>为什么可信：</b>多带、非确定、枚举器都与单带确定型图灵机等价；换模型不换能力，说明这个档次很稳。<sup class="cite" data-cite="multitape"></sup></div>
+  </div>
+
+  <div data-quiz style="margin-top:18px">
+    <div class="q" data-q>
+      <div class="qh">1. 图灵机的 $\delta(q,b)$ 返回哪三件东西？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">新状态、写什么、左/右</button>
+        <button class="opt" data-correct="false">新状态、左/右</button>
+        <button class="opt" data-correct="false">新状态、纸带长度、左/右</button>
+      </div>
+      <div class="fb" hidden>$\delta:Q\times\Gamma\to Q\times\Gamma\times\{\mathrm L,\mathrm R\}$：状态、写入符号、方向，三件都不能少。<sup class="cite" data-cite="tmDelta"></sup></div>
+    </div>
+    <div class="q" data-q>
+      <div class="qh">2. 可判定语言与可识别语言是什么关系？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">可判定 ⊆ 可识别</button>
+        <button class="opt" data-correct="false">可识别 ⊆ 可判定</button>
+        <button class="opt" data-correct="false">两者没有包含关系</button>
+      </div>
+      <div class="fb" hidden>decider 在所有输入上都停机并给出 accept/reject，它当然也识别这个语言；所以每个可判定语言都可识别，反过来不一定。<sup class="cite" data-cite="decSubset"></sup></div>
+    </div>
+    <div class="q" data-q>
+      <div class="qh">3. 多带图灵机与单带图灵机相比如何？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">计算能力等价，只是模拟更慢</button>
+        <button class="opt" data-correct="false">多带机严格更强</button>
+        <button class="opt" data-correct="false">只有非确定型多带机更强</button>
+      </div>
+      <div class="fb" hidden>每台多带图灵机都有等价的单带图灵机：分区存放、带点记头位、来回扫着模拟。加装备不增加能算的语言。<sup class="cite" data-cite="multitape"></sup></div>
+    </div>
+    <div class="score" id="quizScore" aria-live="polite"></div>
+  </div>
+
+  <details class="source">
+    <summary>展开：论题的上下文、希尔伯特问题与常见误解</summary>
+    <div class="source-body">
+      <p>课件在论题前放了 Hilbert's Problems（希尔伯特问题）一页，但只给了标题，没有展开；最后一页也只给了 Church–Turing Thesis 的标题，没有写出等式。<sup class="cite" data-cite="hilbert"></sup></p>
+      <p>页面中间的等式 <b>直观的算法 = 图灵机算法</b> 是按教材与课堂讲法补出的示意，不是课件原句。左边是「按明确规则一步步机械地做，能做完」，右边是 7 元组定义的图灵机。<sup class="cite" data-cite="church"></sup></p>
+      <p>为什么不是定理？因为「直观算法」没有形式定义，无法证明。论题是等号，不是「图灵机比其他模型强」；多带、非确定、枚举器全都被证明与单带确定型图灵机等价，恰恰说明这个档次很稳。<sup class="cite" data-cite="multitape"></sup></p>
+      <div class="callout warn"><b>易错：</b>不要写成「图灵机比所有模型都强」。论题说的是「图灵机算法」与「直观算法」重合；变形等价是在为这个等号提供技术支撑。</div>
+    </div>
+  </details>
+</section>

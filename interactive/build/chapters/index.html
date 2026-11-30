@@ -1,0 +1,314 @@
+<section class="hero" data-hero>
+  <div class="hero-copy">
+    <div class="kicker">COURSE MAP · 5 章 · 4 类语言</div>
+    <h1>机器记住多少，<br>就能认出什么</h1>
+    <p class="lede">同一道题贯穿五章：给一台机器一段输入，它要多少<strong>记忆</strong>，才认得出？从有限状态、一个栈、有界纸带，到无限纸带——每加一级记忆，能认的语言就宽一类；越往后，连「它会不会停」都成了问题。<sup class="cite" data-cite="courseMap"></sup></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="ch1.html">从第 1 章开始</a>
+      <a class="btn" href="#map">看五章地图</a>
+    </div>
+    <div class="quickfacts">
+      <span class="qf"><b>5</b> 章</span>
+      <span class="qf"><b>4</b> 类语言</span>
+      <span class="qf"><b>4</b> 种自动机</span>
+      <span class="qf"><b>8</b> 份课件</span>
+    </div>
+  </div>
+
+  <figure data-figure class="hero-fig ladder-fig">
+    <svg viewBox="0 0 560 340" role="img" aria-labelledby="idxLadT idxLadD">
+      <title id="idxLadT">语言与机器记忆的四级台阶</title>
+      <desc id="idxLadD">从下到上：3 型正则语言对应有限自动机，记忆是有限状态；2 型上下文无关语言对应下推自动机，记忆是一个栈；1 型上下文有关语言对应线性有界自动机，记忆是有界纸带；0 型递归可枚举语言对应图灵机，记忆是无限纸带。</desc>
+      <rect class="frame" x="1" y="1" width="558" height="338" rx="10"/>
+      <text class="svg-micro" x="16" y="18">MEMORY LADDER · 记忆台阶</text>
+      <text class="svg-micro" x="544" y="18" text-anchor="end">编号越小，管得越宽 →</text>
+      <text class="svg-sub" x="16" y="38">同一件事：机器手里有多少记忆，就能认出多宽的语言</text>
+
+      <rect class="lstep s1" x="26" y="246" width="126" height="56" rx="8"/>
+      <text class="ladder-t" x="38" y="266">正则语言</text>
+      <text class="ladder-m" x="38" y="282">3 型 · DFA / NFA</text>
+      <text class="ladder-s" x="38" y="296">第 3 章 · 有限状态</text>
+
+      <rect class="lstep s2" x="158" y="194" width="126" height="56" rx="8"/>
+      <text class="ladder-t" x="170" y="214">上下文无关</text>
+      <text class="ladder-m" x="170" y="230">2 型 · PDA</text>
+      <text class="ladder-s" x="170" y="244">第 4 章 · 一个栈</text>
+
+      <rect class="lstep s3" x="290" y="142" width="126" height="56" rx="8"/>
+      <text class="ladder-t" x="302" y="162">上下文有关</text>
+      <text class="ladder-m" x="302" y="178">1 型 · LBA</text>
+      <text class="ladder-s" x="302" y="192">第 2 章 · 有界纸带</text>
+
+      <rect class="lstep s4" x="422" y="90" width="116" height="56" rx="8"/>
+      <text class="ladder-t" x="434" y="110">递归可枚举</text>
+      <text class="ladder-m" x="434" y="126">0 型 · 图灵机</text>
+      <text class="ladder-s" x="434" y="140">第 5 章 · 无限纸带</text>
+
+      <path class="arrow-line muted" d="M28 314 H530" marker-end="url(#idxArrow)"/>
+      <text class="svg-sub" x="280" y="332" text-anchor="middle">记忆与语言一起变宽</text>
+      <defs>
+        <marker id="idxArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+      </defs>
+    </svg>
+    <div class="ladder-mobile" aria-label="四级台阶：记忆越多，语言越宽">
+      <p class="lm-head">四级台阶 · 记忆越多，语言越宽</p>
+      <div class="lm-row s1"><span class="lm-lang">正则语言</span><span class="lm-mach">3 型 · DFA/NFA</span><span class="lm-mem">有限状态</span></div>
+      <div class="lm-row s2"><span class="lm-lang">上下文无关</span><span class="lm-mach">2 型 · PDA</span><span class="lm-mem">一个栈</span></div>
+      <div class="lm-row s3"><span class="lm-lang">上下文有关</span><span class="lm-mach">1 型 · LBA</span><span class="lm-mem">有界纸带</span></div>
+      <div class="lm-row s4"><span class="lm-lang">递归可枚举</span><span class="lm-mach">0 型 · 图灵机</span><span class="lm-mem">无限纸带</span></div>
+    </div>
+    <figcaption>四级台阶：编号 3→0，记忆从有限状态到无限纸带。<sup class="cite" data-cite="courseMap"></sup> 第 1 型只在第 2 章的分类里出现，本课程没有单独展开。</figcaption>
+  </figure>
+</section>
+
+<nav class="scene-nav" aria-label="本页导航">
+  <a href="#map"><b>01</b>课程地图</a>
+  <a href="#start"><b>02</b>从哪开始</a>
+  <a href="#guess"><b>03</b>先猜再看</a>
+  <a href="#how"><b>04</b>怎么读</a>
+  <a href="#quiz"><b>05</b>热身自测</a>
+</nav>
+
+<section id="map" class="scene" data-scene="map">
+  <div class="scene-head">
+    <span class="num">MAP</span>
+    <div>
+      <h2>五章，一条线</h2>
+      <p class="point">第 1 章发地图和工具，第 2 章把文法分成 4 档；第 3–5 章各展开一类语言，最后落到「什么算得出来」。</p>
+    </div>
+  </div>
+
+  <figure data-figure class="route-fig">
+    <div class="route-scroll">
+    <svg viewBox="0 0 560 190" role="img" aria-labelledby="idxRouteT idxRouteD">
+      <title id="idxRouteT">五章建议阅读顺序</title>
+      <desc id="idxRouteD">第 1 章概述，第 2 章形式语言，第 3 章正则语言，第 4 章上下文无关语言，第 5 章图灵机。前两章是地基，后三章各展开一类语言。每个方框都可以点击。</desc>
+      <text class="svg-micro" x="16" y="18">CHAPTER PATH · 建议顺序</text>
+      <text class="svg-micro" x="544" y="18" text-anchor="end">点方框进入</text>
+      <path class="flow-line" d="M28 95 H532" marker-end="url(#idxArrow2)"/>
+      <a href="ch1.html" aria-label="第 1 章 概述">
+        <rect class="route-node" x="24" y="72" width="88" height="46" rx="8"/>
+        <text class="rn-num" x="68" y="87" text-anchor="middle">01</text>
+        <text class="rn-name" x="68" y="106" text-anchor="middle">概述</text>
+        <text class="rn-ch" x="68" y="132" text-anchor="middle">地图 + 工具</text>
+      </a>
+      <a href="ch2.html" aria-label="第 2 章 形式语言">
+        <rect class="route-node" x="136" y="72" width="88" height="46" rx="8"/>
+        <text class="rn-num" x="180" y="87" text-anchor="middle">02</text>
+        <text class="rn-name" x="180" y="106" text-anchor="middle">形式语言</text>
+        <text class="rn-ch" x="180" y="132" text-anchor="middle">4 类文法</text>
+      </a>
+      <a href="ch3.html" aria-label="第 3 章 正则语言">
+        <rect class="route-node" x="248" y="72" width="88" height="46" rx="8"/>
+        <text class="rn-num" x="292" y="87" text-anchor="middle">03</text>
+        <text class="rn-name" x="292" y="106" text-anchor="middle">正则语言</text>
+        <text class="rn-ch" x="292" y="132" text-anchor="middle">有限自动机</text>
+      </a>
+      <a href="ch4.html" aria-label="第 4 章 上下文无关语言">
+        <rect class="route-node" x="360" y="72" width="88" height="46" rx="8"/>
+        <text class="rn-num" x="404" y="87" text-anchor="middle">04</text>
+        <text class="rn-name" x="404" y="106" text-anchor="middle">上下文无关</text>
+        <text class="rn-ch" x="404" y="132" text-anchor="middle">下推自动机</text>
+      </a>
+      <a href="ch5.html" aria-label="第 5 章 图灵机">
+        <rect class="route-node" x="472" y="72" width="88" height="46" rx="8"/>
+        <text class="rn-num" x="516" y="87" text-anchor="middle">05</text>
+        <text class="rn-name" x="516" y="106" text-anchor="middle">图灵机</text>
+        <text class="rn-ch" x="516" y="132" text-anchor="middle">无限纸带</text>
+      </a>
+      <path class="dim" d="M68 146 V154 H180 V146"/>
+      <text class="svg-sub" x="124" y="172" text-anchor="middle">地基</text>
+      <path class="dim" d="M292 146 V154 H516 V146"/>
+      <text class="svg-sub" x="404" y="172" text-anchor="middle">三类语言，各一章</text>
+      <defs>
+        <marker id="idxArrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+      </defs>
+    </svg>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">← 左右滑动看完整 5 章 →</p>
+    <figcaption>前两章打地基；第 3–5 章分别展开正则、上下文无关、递归可枚举。顺序不是硬规定，但第 2 章是后面文法的共同工具。</figcaption>
+  </figure>
+
+  <div class="cards">
+    <a class="card" href="ch1.html">
+      <div class="ct"><span class="cnum">01</span><h3>概述</h3></div>
+      <p>计算理论的地图：4 类语言、4 种自动机，以及串、语言与四种证明方法。</p>
+      <div class="cmeta"><span>全课总览</span><span>预备知识</span></div>
+    </a>
+    <a class="card" href="ch2.html">
+      <div class="ct"><span class="cnum">02</span><h3>形式语言</h3></div>
+      <p>把语法写成产生式；按产生式的限制，分出 0–3 型，这就是乔姆斯基谱系。</p>
+      <div class="cmeta"><span>文法</span><span>4 类</span></div>
+    </a>
+    <a class="card" href="ch3.html">
+      <div class="ct"><span class="cnum">03</span><h3>正则语言</h3></div>
+      <p>只有有限状态记忆：DFA / NFA、正则表达式、正则文法，还有证明「做不到」的泵引理。</p>
+      <div class="cmeta"><span>有限自动机</span><span>第 3 章</span></div>
+    </a>
+    <a class="card" href="ch4.html">
+      <div class="ct"><span class="cnum">04</span><h3>上下文无关语言</h3></div>
+      <p>多一个栈：CFG、语法树、二义性、乔姆斯基范式、PDA 与 CFL 泵引理。</p>
+      <div class="cmeta"><span>下推自动机</span><span>第 4 章</span></div>
+    </a>
+    <a class="card" href="ch5.html">
+      <div class="ct"><span class="cnum">05</span><h3>图灵机</h3></div>
+      <p>摊开无限纸带：格局、识别器与判定器、邱奇-图灵论题。</p>
+      <div class="cmeta"><span>图灵机</span><span>第 5 章</span></div>
+    </a>
+  </div>
+
+  <div class="callout"><b>编号的陷阱：</b>乔姆斯基谱系里，3 型管得最窄，0 型管得最宽。看到「3 型」不要以为它比「0 型」强——编号是分类顺序，不是能力顺序。</div>
+</section>
+
+<section id="start" class="scene" data-scene="start">
+  <div class="scene-head">
+    <span class="num">→</span>
+    <div>
+      <h2>从哪开始？</h2>
+      <p class="point">先认一下自己的位置。三条路线都从第 1 章的地图出发，只是停靠的站点不同。</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="ch1.html">
+      <div class="ct"><span class="cnum">A</span><h3>第一次学</h3></div>
+      <p>按 1→5 顺序读。每章先看首屏 30 秒，再玩一个实验台，最后做 3 道自测。</p>
+      <div class="cmeta"><span>从第 1 章进入 →</span></div>
+    </a>
+    <a class="card" href="ch2.html">
+      <div class="ct"><span class="cnum">B</span><h3>学过 DFA / NFA</h3></div>
+      <p>第 1 章快扫，重点读第 2 章（文法）和第 4 章（语法树、CNF、PDA）。</p>
+      <div class="cmeta"><span>从第 2 章进入 →</span></div>
+    </a>
+    <a class="card" href="ch5.html">
+      <div class="ct"><span class="cnum">C</span><h3>只关心可计算性</h3></div>
+      <p>先看第 1 章的地图，再直接跳第 5 章：纸带、可识别与可判定、邱奇-图灵论题。</p>
+      <div class="cmeta"><span>从第 5 章进入 →</span></div>
+    </a>
+  </div>
+
+  <p class="small muted">第 1 型（上下文有关）只在第 2 章的分类里出现；本课程没有单独一章展开它。</p>
+</section>
+
+<section id="guess" class="scene" data-scene="guess">
+  <div class="scene-head">
+    <span class="num">?</span>
+    <div>
+      <h2>两个问题，先猜再看</h2>
+      <p class="point">都来自后面章节。先选一个，再点「揭晓」；猜错也有解释。</p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>DFA 能认出 $\{0^n1^n \mid n \ge 0\}$ 吗？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">能，多设几个状态就行</button>
+      <button class="chip" data-ans="correct">不能，n 没有上限</button>
+      <button class="chip" data-ans="wrong">只有 n 很小时能</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="idxG1" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="idxG1" hidden>不能。DFA 的状态数在造机器时就固定了，而 n 可以任意大；它没法把「已经看了几个 0」一直存着。第 3 章用<strong>泵引理</strong>把这件事写成证明。<sup class="cite" data-cite="dfaPump"></sup></p>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>PDA 比 DFA 多了什么？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">更快的状态转移</button>
+      <button class="chip" data-ans="correct">一个后进先出的栈</button>
+      <button class="chip" data-ans="wrong">一条无限长的纸带</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="idxG2" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="idxG2" hidden>一个栈。栈可以无限长，但只能在顶端读写；所以 PDA 能认出 $0^n1^n$、配平括号，却仍做不了需要两个独立计数器的事。第 4 章。<sup class="cite" data-cite="pdaStack"></sup></p>
+  </div>
+</section>
+
+<section id="how" class="scene" data-scene="how">
+  <div class="scene-head">
+    <span class="num">↘</span>
+    <div>
+      <h2>每页怎么读</h2>
+      <p class="point">五章用同一套版式。知道这四件事，就不会在页面里迷路。</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="ct"><span class="cnum">30s</span><h3>先看首屏</h3></div>
+      <p>一句话结论加一张全局图。看完首屏，就知道这一章在回答什么。</p>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="cnum">▶</span><h3>动手实验台</h3></div>
+      <p>单步运行、改输入、看状态、栈和纸带怎么变。每个实验都能重置。</p>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="cnum">?</span><h3>先猜再看</h3></div>
+      <p>每章至少两处。先选一个答案，再揭晓；比直接读结论记得牢。</p>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="cnum">◈</span><h3>角标回原文</h3></div>
+      <p>关键数字和定义旁的 ◈ 点开，就是课件原句和页码，核对完点「回到刚才的位置」。</p>
+    </div>
+  </div>
+
+  <p class="small muted">页面会记住阅读进度；右上角可切明暗和字号；公式离线渲染，手机竖屏也能用。</p>
+</section>
+
+<section id="quiz" class="scene" data-scene="quiz">
+  <div class="scene-head">
+    <span class="num">Q</span>
+    <div>
+      <h2>三分钟热身</h2>
+      <p class="point">三题分别对应第 2、5、3 章。答完会显示对错和出处，正好检验刚才的地图有没有看懂。</p>
+    </div>
+  </div>
+
+  <div data-quiz>
+    <div class="q" data-q>
+      <div class="qh">1. 按「机器记忆」从少到多，乔姆斯基谱系的顺序是？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">3 型正则 → 2 型上下文无关 → 1 型上下文有关 → 0 型递归可枚举</button>
+        <button class="opt" data-correct="false">0 型 → 1 型 → 2 型 → 3 型</button>
+        <button class="opt" data-correct="false">2 型 → 3 型 → 0 型 → 1 型</button>
+      </div>
+      <div class="fb" hidden>编号从 3 到 0，记忆从少到多：有限状态 → 一个栈 → 有界纸带 → 无限纸带。<sup class="cite" data-cite="chomsky"></sup></div>
+    </div>
+
+    <div class="q" data-q>
+      <div class="qh">2. 哪种机器能识别一个语言，但不保证对每个输入都停机？</div>
+      <div class="opts">
+        <button class="opt" data-correct="false">判定器（decider）</button>
+        <button class="opt" data-correct="true">识别器（recognizer）</button>
+        <button class="opt" data-correct="false">有限自动机</button>
+      </div>
+      <div class="fb" hidden>识别器只保证「属于语言就接受」；不属于时可能一直循环。判定器才保证所有输入都停机并给出 accept / reject。<sup class="cite" data-cite="recognizer"></sup></div>
+    </div>
+
+    <div class="q" data-q>
+      <div class="qh">3. 正则表达式、DFA、NFA、正则文法描述的是同一类语言吗？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">是，四种写法等价</button>
+        <button class="opt" data-correct="false">不是，正则表达式更强</button>
+        <button class="opt" data-correct="false">不是，DFA 更强</button>
+      </div>
+      <div class="fb" hidden>是。第 3 章给出两个方向的转换：正则表达式 → NFA，DFA → 正则表达式；所以它们描述同一类语言。<sup class="cite" data-cite="regexToNfa"></sup><sup class="cite" data-cite="dfaToRegex"></sup></div>
+    </div>
+
+    <div class="score" id="quizScore" aria-live="polite"></div>
+  </div>
+
+  <details class="source">
+    <summary>展开：制作说明、覆盖范围与取舍</summary>
+    <div class="source-body">
+      <p><b>原料：</b>8 份 PDF（共 865 页）先用 MinerU 解析出分页文本与图片，再按 5 章重组成 5 个独立页面。每页仍标注原文页码，方便回到 PDF 核对。</p>
+      <p><b>公式：</b>全部用 KaTeX 重排，字体以 data URI 内嵌；页面不请求 CDN，断网也能显示。</p>
+      <p><b>图片：</b>自动机、语法树、纸带、阶梯等关键图按原意重画成 SVG，才能单步、改输入；校徽、封面、重复截图和纯版式装饰没有逐张收录。课件里有实质信息的图，都在正文或折叠层里重述；教材与参考书清单、课程行政信息没有收录。</p>
+      <p><b>文字：</b>讲解用中文重写；英文原句只出现在角标对照里。每页默认可见正文控制在约 2500 汉字以内，证明细节和补充例子放进「展开」。关键数字和引语可用角标回原文核对。</p>
+      <p><b>补充：</b>个别课件只给标题、没有展开的地方（如第 5 章的论题等式），页面会明确标成补充说明，不混进原文引语。</p>
+    </div>
+  </details>
+</section>
+
+<footer class="site-foot">
+  <p><b>形式语言与自动机 · 交互课程</b></p>
+  <p class="small muted">基于课程课件整理 · 图表为教学示意 · 关键结论请点角标核对原文</p>
+</footer>

@@ -1,0 +1,549 @@
+<section class="hero" data-hero>
+  <div class="hero-copy">
+    <div class="kicker">SHEET 01 / 05 · 计算理论入口</div>
+    <h1>把「计算」拆成一台机器</h1>
+    <p class="lede">这门课不教你写更快的代码，而是问：计算机到底能做什么、不能做什么。答案藏在四级阶梯里——语言越宽，机器越强。先看懂这张地图，再备好两种记号、四种证法。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#scene1">从三块版图开始</a>
+      <a class="btn" href="#scene2">直接看四级阶梯</a>
+    </div>
+    <div class="quickfacts">
+      <span class="qf"><b>5</b> 章</span>
+      <span class="qf"><b>4</b> 类语言</span>
+      <span class="qf"><b>4</b> 种自动机</span>
+      <span class="qf"><b>2</b> 个泵引理</span>
+    </div>
+  </div>
+  <figure data-figure class="hero-fig">
+    <svg viewBox="0 0 560 420" role="img" aria-labelledby="mapT mapD">
+      <title id="mapT">课程地图：四类形式语言与四种自动机</title>
+      <desc id="mapD">从上到下语言越来越宽，自动机越来越强。本课详讲正则、上下文无关、递归可枚举三级。</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <rect class="frame" x="1" y="1" width="558" height="418" rx="10"/>
+      <text class="svg-micro" x="14" y="18">PLATE 01 · 4 LEVELS</text>
+      <text class="svg-micro" x="546" y="18" text-anchor="end">LANGUAGE → MACHINE</text>
+      <text class="svg-cap" x="106" y="42" text-anchor="middle">语言（越来越宽）</text>
+      <text class="svg-cap" x="362" y="42" text-anchor="middle">自动机（越来越强）</text>
+      <text class="svg-cap" x="502" y="42" text-anchor="middle">记忆</text>
+
+      <a href="ch3.html">
+        <rect class="lang-box hot" x="12" y="56" width="188" height="56" rx="8"/>
+        <text class="svg-label" x="106" y="80" text-anchor="middle">正则语言</text>
+        <text class="svg-sub" x="106" y="98" text-anchor="middle">正则文法 · RE</text>
+        <path class="arrow-line" d="M204 84 H258" marker-end="url(#ah)"/>
+        <rect class="mach-box hot" x="264" y="56" width="196" height="56" rx="8"/>
+        <text class="svg-label" x="362" y="80" text-anchor="middle">有限自动机</text>
+        <text class="svg-sub" x="362" y="98" text-anchor="middle">DFA / NFA</text>
+        <text class="svg-sub" x="502" y="88" text-anchor="middle">无</text>
+      </a>
+
+      <a href="ch4.html">
+        <rect class="lang-box hot" x="12" y="136" width="188" height="56" rx="8"/>
+        <text class="svg-label" x="106" y="160" text-anchor="middle">上下文无关语言</text>
+        <text class="svg-sub" x="106" y="178" text-anchor="middle">上下文无关文法</text>
+        <path class="arrow-line" d="M204 164 H258" marker-end="url(#ah)"/>
+        <rect class="mach-box hot" x="264" y="136" width="196" height="56" rx="8"/>
+        <text class="svg-label" x="362" y="160" text-anchor="middle">下推自动机</text>
+        <text class="svg-sub" x="362" y="178" text-anchor="middle">PDA</text>
+        <text class="svg-sub" x="502" y="168" text-anchor="middle">一个栈</text>
+      </a>
+
+      <g opacity=".78">
+        <rect class="lang-box muted" x="12" y="216" width="188" height="56" rx="8"/>
+        <text class="svg-label" x="106" y="240" text-anchor="middle">上下文有关语言</text>
+        <text class="svg-sub" x="106" y="258" text-anchor="middle">上下文有关文法</text>
+        <path class="arrow-line muted" d="M204 244 H258" marker-end="url(#ahm)"/>
+        <rect class="mach-box" x="264" y="216" width="196" height="56" rx="8" style="stroke-dasharray:4 3"/>
+        <text class="svg-label" x="362" y="240" text-anchor="middle">线性有界自动机</text>
+        <text class="svg-sub" x="362" y="258" text-anchor="middle">LBA（本课不展开）</text>
+        <text class="svg-sub" x="502" y="248" text-anchor="middle">有界纸带</text>
+      </g>
+
+      <a href="ch5.html">
+        <rect class="lang-box hot" x="12" y="296" width="188" height="56" rx="8"/>
+        <text class="svg-label" x="106" y="320" text-anchor="middle">递归可枚举语言</text>
+        <text class="svg-sub" x="106" y="338" text-anchor="middle">短语结构文法</text>
+        <path class="arrow-line" d="M204 324 H258" marker-end="url(#ah)"/>
+        <rect class="mach-box hot" x="264" y="296" width="196" height="56" rx="8"/>
+        <text class="svg-label" x="362" y="320" text-anchor="middle">图灵机</text>
+        <text class="svg-sub" x="362" y="338" text-anchor="middle">TM</text>
+        <text class="svg-sub" x="502" y="328" text-anchor="middle">无限纸带</text>
+      </a>
+
+      <text class="svg-micro" x="14" y="400">向下读：语言变宽 · 向上读：机器变强</text>
+      <text class="svg-micro" x="546" y="400" text-anchor="end">本课主线：1 · 2 · 4</text>
+    </svg>
+    <figcaption>课程地图（示意）。第 1、2、4 行是本课主线；第 3 行上下文有关只作对照。点一行可跳到对应章节。</figcaption>
+  </figure>
+</section>
+
+<nav class="scene-nav" aria-label="本章场景">
+  <a href="#scene1"><b>01</b> 三块版图</a>
+  <a href="#scene2"><b>02</b> 四级阶梯</a>
+  <a href="#scene3"><b>03</b> 串</a>
+  <a href="#scene4"><b>04</b> 语言与运算</a>
+  <a href="#scene5"><b>05</b> 排序与前缀</a>
+  <a href="#scene6"><b>06</b> 四种证法</a>
+  <a href="#scene7"><b>07</b> 自测</a>
+</nav>
+
+<section class="scene" data-scene="1" id="scene1">
+  <div class="scene-head">
+    <span class="num">01</span>
+    <div>
+      <h2>这门课只问一个问题</h2>
+      <p class="point">计算理论先给「计算机」下定义，再问它能力的边界。三块版图各管一段：<strong>自动机</strong>给模型，<strong>可计算性</strong>分可解与不可解，<strong>复杂度</strong>分容易与难。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">三问三答 · 点一块看一块</span></div>
+    <div class="lab-body">
+      <div class="branch-tabs" role="tablist" aria-label="计算理论的三块版图">
+        <button class="branch-btn on" role="tab" aria-selected="true" data-tab="0">自动机</button>
+        <button class="branch-btn" role="tab" aria-selected="false" data-tab="1">可计算性</button>
+        <button class="branch-btn" role="tab" aria-selected="false" data-tab="2">复杂度</button>
+      </div>
+      <div class="branch-panels">
+        <div class="branch-panel" data-panel="0" role="tabpanel">
+          <h3>先定义「计算机」</h3>
+          <p>与其争论什么样的机器才算计算机，不如抽象出一个<strong>极简模型</strong>：有限个状态、一条规则、一点点记忆。模型定下来，「能算」才有精确含义。</p>
+          <p class="small muted">本课主角：有限自动机、下推自动机、图灵机。<sup class="cite" data-cite="automataModels" title="查看原文出处"></sup></p>
+        </div>
+        <div class="branch-panel" data-panel="1" role="tabpanel" hidden>
+          <h3>有些问题根本没有算法</h3>
+          <p>不是「算得慢」，而是<strong>不存在</strong>任何算法。课件举的例子：判断一个数学命题是真还是假。</p>
+          <p class="small muted">它把问题分成「可解」与「不可解」两档。<sup class="cite" data-cite="computability" title="查看原文出处"></sup></p>
+        </div>
+        <div class="branch-panel" data-panel="2" role="tabpanel" hidden>
+          <h3>容易与难，至今没有答案</h3>
+          <p>排序容易，调度难。为什么？这是复杂度理论的中心问题，研究了 40 多年仍不知道答案。已知的是一张按难度分类的「周期表」。</p>
+          <p class="small muted">面对难问题，课件给了四条现实出路。<sup class="cite" data-cite="fourWays" title="查看原文出处"></sup></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：三块版图的原文与「四条出路」</summary>
+    <div class="source-body">
+      <p><strong>核心问题</strong><sup class="cite" data-cite="core"></sup>：What are the fundamental capabilities and limitations of computers?</p>
+      <p><strong>三支</strong><sup class="cite" data-cite="branches"></sup>：Automata（自动机）· Computability（可计算性）· Complexity（复杂度）。</p>
+      <p><strong>面对难问题的四条出路</strong><sup class="cite" data-cite="fourWays"></sup>：</p>
+      <ol>
+        <li>找出问题里造成困难的那个方面，改造它；</li>
+        <li>退一步，求一个容易算的近似解；</li>
+        <li>问题只在最坏情形难，就接受「偶尔慢、通常快」；</li>
+        <li>换一种计算方式，例如随机化计算。</li>
+      </ol>
+      <p class="small muted">再提醒一句：可计算性问「有没有算法」，复杂度问「算法贵不贵」。前者更硬。<sup class="cite" data-cite="computability"></sup><sup class="cite" data-cite="complexityCentral"></sup></p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="2" id="scene2">
+  <div class="scene-head">
+    <span class="num">02</span>
+    <div>
+      <h2>四级阶梯：语言变宽，机器变强</h2>
+      <p class="point">每往下一级，机器就多一份<strong>记忆</strong>：无 → 一个栈 → 有界纸带 → 无限纸带。记忆越多，能识别的语言越宽。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">阶梯实验台 · 点一级换一台机器</span></div>
+    <div class="lab-body">
+      <div class="rung-tabs" role="tablist" aria-label="四级阶梯">
+        <button class="rung-btn on" role="tab" aria-selected="true" data-rung="0"><b>01</b> 正则</button>
+        <button class="rung-btn" role="tab" aria-selected="false" data-rung="1"><b>02</b> 上下文无关</button>
+        <button class="rung-btn" role="tab" aria-selected="false" data-rung="2"><b>03</b> 上下文有关</button>
+        <button class="rung-btn" role="tab" aria-selected="false" data-rung="3"><b>04</b> 递归可枚举</button>
+      </div>
+      <div class="memviz" id="memViz" aria-hidden="true">
+        <div class="mem-step" data-mem="0"><i></i><span>无记忆</span></div>
+        <div class="mem-step" data-mem="1"><i></i><span>一个栈</span></div>
+        <div class="mem-step" data-mem="2"><i></i><span>有界纸带</span></div>
+        <div class="mem-step" data-mem="3"><i></i><span>无限纸带</span></div>
+      </div>
+      <div class="rung-panels">
+        <div class="rung-panel" data-panel="0" role="tabpanel">
+          <table class="mini"><tbody>
+            <tr><th>语言</th><td>正则语言</td></tr>
+            <tr><th>文法</th><td>正则文法</td></tr>
+            <tr><th>自动机</th><td>有限自动机（DFA / NFA）</td></tr>
+            <tr><th>记忆</th><td>只有「当前状态」，读完就忘</td></tr>
+            <tr><th>典型</th><td>「以 01 结尾的全部串」</td></tr>
+            <tr><th>工具</th><td>正则表达式、泵引理</td></tr>
+          </tbody></table>
+        </div>
+        <div class="rung-panel" data-panel="1" role="tabpanel" hidden>
+          <table class="mini"><tbody>
+            <tr><th>语言</th><td>上下文无关语言（CFL）</td></tr>
+            <tr><th>文法</th><td>上下文无关文法（CFG）</td></tr>
+            <tr><th>自动机</th><td>下推自动机（PDA）</td></tr>
+            <tr><th>记忆</th><td>一个后进先出的栈</td></tr>
+            <tr><th>典型</th><td>「n 个 0 后面跟 n 个 1」</td></tr>
+            <tr><th>工具</th><td>语法分析树、CFL 泵引理</td></tr>
+          </tbody></table>
+        </div>
+        <div class="rung-panel" data-panel="2" role="tabpanel" hidden>
+          <table class="mini"><tbody>
+            <tr><th>语言</th><td>上下文有关语言</td></tr>
+            <tr><th>文法</th><td>上下文有关文法</td></tr>
+            <tr><th>自动机</th><td>线性有界自动机（LBA）</td></tr>
+            <tr><th>记忆</th><td>长度受限的纸带</td></tr>
+            <tr><th>典型</th><td>「n 个 0、n 个 1、n 个 2」</td></tr>
+            <tr><th>说明</th><td>本课只作对照，不展开</td></tr>
+          </tbody></table>
+        </div>
+        <div class="rung-panel" data-panel="3" role="tabpanel" hidden>
+          <table class="mini"><tbody>
+            <tr><th>语言</th><td>递归可枚举语言</td></tr>
+            <tr><th>文法</th><td>短语结构文法</td></tr>
+            <tr><th>自动机</th><td>图灵机（TM）</td></tr>
+            <tr><th>记忆</th><td>无限长、可读可写、能左右走的纸带</td></tr>
+            <tr><th>典型</th><td>能由算法枚举的全部串</td></tr>
+            <tr><th>工具</th><td>邱奇-图灵论题</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guess" data-guess id="guessStack">
+    <h3>先猜一猜</h3>
+    <p>从正则语言走到上下文无关语言，机器多出了什么？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">更多状态</button>
+      <button class="chip" data-ans="correct">一个栈</button>
+      <button class="chip" data-ans="wrong">无限纸带</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="guessStackReveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="guessStackReveal" hidden>正解：<strong>一个栈</strong>。状态仍然有限，但栈可以无限往上堆，于是能「数」$0^n1^n$ 这种需要配对的串。无限纸带要等到图灵机。<sup class="cite" data-cite="ladder"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：课程主线的原文</summary>
+    <div class="source-body">
+      <p class="orig">主线：4 类形式语言 和 4 种自动机
+正则语言 / 正则文法 / 有限自动机 / 正则表达式 / 泵引理
+上下文无关语言 / 上下文无关文法 / 下推自动机 / 泵引理
+上下文有关语言 / 上下文有关文法 / 线性有界自动机
+递归可枚举语言 / 短语结构文法 / 图灵机 / 邱奇-图灵论题</p>
+      <p class="small muted">原文见 PDF 第 11–15 页（逐页展开这张表）。<sup class="cite" data-cite="ladder"></sup></p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="3" id="scene3">
+  <div class="scene-head">
+    <span class="num">03</span>
+    <div>
+      <h2>串：给符号排个队</h2>
+      <p class="point">串是字母表符号的<strong>有限序列</strong>。长度、逆串、子串、连接，全都只看符号怎么排——顺序和重复都算数。</p>
+    </div>
+  </div>
+
+  <figure data-figure class="anatomy-fig">
+    <svg id="anatomy" viewBox="0 0 560 150" role="img" aria-label="串的结构示意：长度、逆串、前缀与后缀">
+      <rect class="frame" x="1" y="1" width="558" height="148" rx="10"/>
+      <text class="svg-micro" x="14" y="18">STRING ANATOMY</text>
+      <g id="anatomyTape"></g>
+      <text class="svg-micro" id="anatomyCap" x="14" y="138">在下面的实验台里换一个串，这里会跟着变。</text>
+    </svg>
+    <figcaption>串的结构（示意）：每一格一个符号，上方标下标；前缀从左端切，后缀从右端切。</figcaption>
+  </figure>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">串的手术台</span></div>
+    <div class="lab-body">
+      <label class="field">输入一个串
+        <input id="strInput" value="abracadabra" spellcheck="false" autocomplete="off" maxlength="24">
+      </label>
+      <div class="lab-actions">
+        <button class="btn btn-sm" data-op="reverse">逆串</button>
+        <button class="btn btn-sm" data-op="prefix">全部前缀</button>
+        <button class="btn btn-sm" data-op="suffix">全部后缀</button>
+        <button class="btn btn-sm" data-op="substr">全部子串</button>
+        <label class="inline">自连 <input id="powK" type="number" min="1" max="5" value="2"> 次</label>
+        <button class="btn btn-sm" data-op="power">连接</button>
+      </div>
+      <div class="readout" id="strOut" aria-live="polite">输入一个串，再点上面的按钮。</div>
+      <p class="lab-note">字母表 Σ = <span id="strAlpha" class="mono"></span>；空串记作 ε，它不是空格。</p>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：串的定义与几个易错点</summary>
+    <div class="source-body">
+      <p><strong>字母表</strong>：任意非空有限集合，成员叫符号。<sup class="cite" data-cite="alphabet"></sup></p>
+      <p><strong>串</strong>：字母表符号的有限序列；长度 $\lvert w\rvert$ 是符号个数；长度 0 的串是空串 $\varepsilon$；逆串 $w^{R}$ 把顺序倒过来。<sup class="cite" data-cite="string"></sup></p>
+      <p><strong>子串</strong>：$z$ 必须<strong>连续</strong>出现在 $w$ 里。`cad` 是 `abracadabra` 的子串，`cr` 不是。<sup class="cite" data-cite="substring"></sup></p>
+      <div class="callout warn"><b>易错：</b>「子串」不是「字都在里面」。另外 $\varepsilon$ 不是空格，它一个符号都没有。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="4" id="scene4">
+  <div class="scene-head">
+    <span class="num">04</span>
+    <div>
+      <h2>语言：把串装进集合</h2>
+      <p class="point">语言就是<strong>串的集合</strong>。连接是两个语言两两配对；闭包是把「接起来」这件事反复做。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">语言工厂 · 选 L，拉 n</span></div>
+    <div class="lab-body">
+      <div class="lab-actions">
+        <span class="small muted">预设：</span>
+        <button class="chip on" data-lang="10,01">L = {10, 01}</button>
+        <button class="chip" data-lang="a">L = {a}</button>
+        <button class="chip" data-lang="0,1">L = {0, 1}</button>
+        <label class="field">自定义 <input id="langInput" value="10,01" spellcheck="false"></label>
+      </div>
+      <div class="guess-row">
+        <label for="nSlider">n = <output id="nOut">2</output></label>
+        <input id="nSlider" type="range" min="0" max="4" value="2">
+      </div>
+      <div id="langOut" class="readout" aria-live="polite"></div>
+      <div class="lab-actions">
+        <button class="btn btn-sm" data-langmode="plus">枚举 L+</button>
+        <button class="btn btn-sm" data-langmode="star">枚举 L*</button>
+      </div>
+      <p class="lab-note">元素太多时只显示前 40 个；集合会自动去重。</p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess id="guessClosure">
+    <h3>先猜一猜</h3>
+    <p>$L^{*}$ 比 $L^{+}$ 多出哪一个串？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="correct">空串 ε</button>
+      <button class="chip" data-ans="wrong">空语言 ∅</button>
+      <button class="chip" data-ans="wrong">任意一个串</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="guessClosureReveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="guessClosureReveal" hidden>正解：<strong>空串 ε</strong>。$L^{*}$ 从 $L^{0}=\{\varepsilon\}$ 开始并；$L^{+}$ 从 $L^{1}$ 开始并，所以只差 $\varepsilon$。<sup class="cite" data-cite="closure"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：连接、闭包与 Σ* 的原文</summary>
+    <div class="source-body">
+      <p><strong>语言的连接</strong><sup class="cite" data-cite="concatLang"></sup>：$L_{1}L_{2}=\{xy\mid x\in L_{1},\ y\in L_{2}\}$。</p>
+      <p><strong>闭包</strong><sup class="cite" data-cite="closure"></sup>：$L^{0}=\{\varepsilon\}$，$L^{n}=LL^{n-1}$，$L^{*}=\bigcup_{n\geqslant0}L^{n}$，$L^{+}=\bigcup_{n\geqslant1}L^{n}$。</p>
+      <p><strong>课件例子</strong><sup class="cite" data-cite="closureExample"></sup>：$L=\{10,01\}$ 时，$L^{2}=\{1010,1001,0110,0101\}$。</p>
+      <p><strong>Σ*</strong><sup class="cite" data-cite="sigmaStar"></sup>：$\Sigma^{+}$ 是不含 $\varepsilon$ 的全体有限串；$\Sigma^{*}=\Sigma^{+}\cup\{\varepsilon\}$。</p>
+      <div class="callout"><b>一句话：</b>语言的运算就是把「串的运算」整批做一遍。左边任取一串、右边任取一串，全接起来。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="5" id="scene5">
+  <div class="scene-head">
+    <span class="num">05</span>
+    <div>
+      <h2>排序与前缀：给语言排队</h2>
+      <p class="point">字典序像查词典；<strong>短者优先</strong>保证每个串都能轮到。前缀无关则是编码里最常用的一条性质。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">排序与前缀实验台</span></div>
+    <div class="lab-body">
+      <div class="grid2">
+        <div>
+          <h3>短者优先序</h3>
+          <label class="field">字母表 <input id="ordAlpha" value="01" spellcheck="false"></label>
+          <div class="guess-row">
+            <label for="ordN">列出 <output id="ordNOut">12</output> 个</label>
+            <input id="ordN" type="range" min="4" max="24" value="12">
+          </div>
+          <div class="readout" id="ordOut" aria-live="polite"></div>
+        </div>
+        <div>
+          <h3>前缀检查</h3>
+          <label class="field">x <input id="prefixX" value="ab" spellcheck="false"></label>
+          <label class="field">y <input id="prefixY" value="abc" spellcheck="false"></label>
+          <button class="btn btn-sm" id="prefixCheck">检查</button>
+          <div class="readout" id="prefixOut"></div>
+          <h4>这个语言前缀无关吗？</h4>
+          <label class="field">用逗号分隔 <input id="pfLang" value="0,10,11" spellcheck="false"></label>
+          <button class="btn btn-sm" id="pfCheck">检查</button>
+          <div class="readout" id="pfOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guess" data-guess id="guessOrder">
+    <h3>先猜一猜</h3>
+    <p>只按纯字典序，能一个不漏地列出 $\{0,1\}^{*}$ 吗？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">能，像查词典一样</button>
+      <button class="chip" data-ans="correct">不能，0 后面永远轮不到 1</button>
+      <button class="chip" data-ans="wrong">含空串时才能</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="guessOrderReveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="guessOrderReveal" hidden>正解：<strong>不能</strong>。纯字典序下，`0` 后面紧跟着 `00`、`000`……，`1` 永远轮不到。加上「短的在前」，才有 $\varepsilon,0,1,00,01,10,11,\dots$。<sup class="cite" data-cite="order"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：排序、前缀与语言的定义</summary>
+    <div class="source-body">
+      <p><strong>字典序与短者优先</strong><sup class="cite" data-cite="order"></sup>：字典序与查词典相同；短者优先序在此基础上让短串一定排在长串前面。</p>
+      <p><strong>前缀</strong><sup class="cite" data-cite="prefix"></sup>：若存在 $z$ 使 $xz=y$，则 $x$ 是 $y$ 的前缀；再加 $x\neq y$，就是真前缀。</p>
+      <p><strong>语言</strong><sup class="cite" data-cite="language"></sup>：语言是串的集合；若没有任何成员是另一个成员的真前缀，就叫前缀无关。</p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="6" id="scene6">
+  <div class="scene-head">
+    <span class="num">06</span>
+    <div>
+      <h2>四种证法：把「凭什么」写出来</h2>
+      <p class="point">存在，就<strong>造出来</strong>；不可能，就<strong>反证</strong>；对全体自然数，用<strong>归纳</strong>；对递归定义的对象，用<strong>结构归纳</strong>。</p>
+    </div>
+  </div>
+
+  <figure data-figure class="flow-fig">
+    <svg viewBox="0 0 560 300" role="img" aria-labelledby="pfT pfD">
+      <title id="pfT">四种证明方法的选择</title>
+      <desc id="pfD">先看要证什么：存在某对象用构造性证明；命题不可能为真用反证法；对全体自然数成立用数学归纳法；对象是递归定义的用结构归纳法。</desc>
+      <rect class="frame" x="1" y="1" width="558" height="298" rx="10"/>
+      <text class="svg-micro" x="14" y="18">PROOF SELECTOR</text>
+      <rect class="q-node" x="18" y="112" width="120" height="66" rx="10"/>
+      <text class="q-node-t" x="78" y="140" text-anchor="middle">要证什么？</text>
+      <text class="q-node-t" x="78" y="160" text-anchor="middle" style="font-size:10px;opacity:.8">先看命题的形状</text>
+      <path class="flow-line" d="M138 145 H190 V44 H236"/>
+      <path class="flow-line" d="M138 145 H190 V116 H236"/>
+      <path class="flow-line" d="M138 145 H190 V188 H236"/>
+      <path class="flow-line" d="M138 145 H190 V260 H236"/>
+      <rect class="flow-node hot" x="236" y="22" width="306" height="46" rx="8"/>
+      <text class="svg-label" x="250" y="43">存在某对象</text>
+      <text class="svg-label" x="528" y="43" text-anchor="end" style="fill:var(--accent)">构造性证明</text>
+      <text class="svg-sub" x="250" y="59">把对象直接造出来，构造过程就是证明</text>
+      <rect class="flow-node" x="236" y="94" width="306" height="46" rx="8"/>
+      <text class="svg-label" x="250" y="115">命题不可能为真</text>
+      <text class="svg-label" x="528" y="115" text-anchor="end" style="fill:var(--accent)">反证法</text>
+      <text class="svg-sub" x="250" y="131">假设为假，推出矛盾</text>
+      <rect class="flow-node" x="236" y="166" width="306" height="46" rx="8"/>
+      <text class="svg-label" x="250" y="187">对全体自然数成立</text>
+      <text class="svg-label" x="528" y="187" text-anchor="end" style="fill:var(--accent)">数学归纳法</text>
+      <text class="svg-sub" x="250" y="203">基础 + 归纳步，像推多米诺</text>
+      <rect class="flow-node" x="236" y="238" width="306" height="46" rx="8"/>
+      <text class="svg-label" x="250" y="259">对象是递归定义的</text>
+      <text class="svg-label" x="528" y="259" text-anchor="end" style="fill:var(--accent)">结构归纳法</text>
+      <text class="svg-sub" x="250" y="275">按定义的构造方式逐种情形证</text>
+    </svg>
+    <figcaption>证法选择（示意）：先判断命题的形状，再挑工具。</figcaption>
+  </figure>
+
+  <div class="proof-cards" id="proofCards">
+    <button class="proof-card on" data-proof="construct">
+      <b>构造性</b><span>证存在：把东西造出来</span>
+    </button>
+    <button class="proof-card" data-proof="contradiction">
+      <b>反证法</b><span>假设为假，推出矛盾</span>
+    </button>
+    <button class="proof-card" data-proof="induction">
+      <b>归纳法</b><span>基础 + 归纳步</span>
+    </button>
+    <button class="proof-card" data-proof="structural">
+      <b>结构归纳</b><span>按递归定义逐种情形证</span>
+    </button>
+  </div>
+  <div class="proof-panel" id="proofPanel" aria-live="polite"></div>
+
+  <div class="guess" data-guess id="proofGuess">
+    <h3>对号入座</h3>
+    <p>下面四句话，各该用哪种证法？</p>
+    <div class="match-rows" id="proofMatch">
+      <div class="match-row" data-proof-q="construct"><span>对每个大于 2 的偶数 $n$，都存在含 $n$ 个节点的 3-正则图。</span>
+        <select aria-label="第一题选择证法"><option value="">选择</option><option value="construct">构造性</option><option value="contradiction">反证法</option><option value="induction">归纳法</option><option value="structural">结构归纳</option></select>
+      </div>
+      <div class="match-row" data-proof-q="contradiction"><span>$\sqrt{2}$ 是无理数。</span>
+        <select aria-label="第二题选择证法"><option value="">选择</option><option value="construct">构造性</option><option value="contradiction">反证法</option><option value="induction">归纳法</option><option value="structural">结构归纳</option></select>
+      </div>
+      <div class="match-row" data-proof-q="induction"><span>$1+2+\cdots+n=\dfrac{n(n+1)}{2}$ 对所有 $n\geqslant1$ 成立。</span>
+        <select aria-label="第三题选择证法"><option value="">选择</option><option value="construct">构造性</option><option value="contradiction">反证法</option><option value="induction">归纳法</option><option value="structural">结构归纳</option></select>
+      </div>
+      <div class="match-row" data-proof-q="structural"><span>每个表达式的左括号数等于右括号数。</span>
+        <select aria-label="第四题选择证法"><option value="">选择</option><option value="construct">构造性</option><option value="contradiction">反证法</option><option value="induction">归纳法</option><option value="structural">结构归纳</option></select>
+      </div>
+    </div>
+    <button class="btn btn-sm" id="proofCheck">检查</button>
+    <div class="reveal" id="proofReveal" hidden></div>
+  </div>
+
+  <details class="source">
+    <summary>展开：四种证法的课件原文</summary>
+    <div class="source-body">
+      <p><strong>构造性</strong><sup class="cite" data-cite="construction"></sup>：很多定理断言某类对象存在；把构造方法演示出来就是证明。课件定理：每个大于 2 的偶数 $n$，都有含 $n$ 个节点的 3-正则图。<sup class="cite" data-cite="constructionThm"></sup></p>
+      <p><strong>反证法</strong><sup class="cite" data-cite="contradiction"></sup>：假设定理为假，推出明显为假的后果（矛盾）。课件例子：$\sqrt{2}$ 是无理数。<sup class="cite" data-cite="sqrt2"></sup></p>
+      <p><strong>数学归纳法</strong><sup class="cite" data-cite="induction"></sup>：基础证 $P(1)$；归纳步假设 $P(i)$ 推出 $P(i+1)$。</p>
+      <p><strong>结构归纳法</strong><sup class="cite" data-cite="recursiveDef"></sup>：对象是递归定义的，就按定义里的构造方式分情形证。课件定理：每个表达式中左右括号个数相等。<sup class="cite" data-cite="structural"></sup><sup class="cite" data-cite="structuralProof"></sup></p>
+      <p class="small muted">写证明的标准：一串语句，每一句都由前面的语句经简单推理得到。<sup class="cite" data-cite="proofWrite"></sup></p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="7" id="scene7">
+  <div class="scene-head">
+    <span class="num">07</span>
+    <div>
+      <h2>你答得上来吗</h2>
+      <p class="point">三道小题，检查本页最容易被说混的三处。答案都附原文页码。</p>
+    </div>
+  </div>
+
+  <div data-quiz>
+    <div class="q" data-q>
+      <div class="qh">1. $L^{*}$ 与 $L^{+}$ 的差别是什么？</div>
+      <div class="opts">
+        <button class="opt" data-correct="false">$L^{+}$ 多一个空串</button>
+        <button class="opt" data-correct="true">$L^{*}$ 多一个空串</button>
+        <button class="opt" data-correct="false">两者完全一样</button>
+      </div>
+      <div class="fb" hidden>$L^{*}=\bigcup_{n\geqslant0}L^{n}$ 从 $L^{0}=\{\varepsilon\}$ 开始；$L^{+}$ 从 $L^{1}$ 开始，所以 $L^{*}$ 多出 $\varepsilon$。<sup class="cite" data-cite="closure"></sup></div>
+    </div>
+    <div class="q" data-q>
+      <div class="qh">2. 「$P$ 仅当 $Q$」的方向是？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">$P\Rightarrow Q$</button>
+        <button class="opt" data-correct="false">$Q\Rightarrow P$</button>
+        <button class="opt" data-correct="false">两个方向都要证</button>
+      </div>
+      <div class="fb" hidden>「仅当」是 $P\Rightarrow Q$；「如果」才是 $Q\Rightarrow P$。两个方向都要证的是「当且仅当」。<sup class="cite" data-cite="iff"></sup></div>
+    </div>
+    <div class="q" data-q>
+      <div class="qh">3. 上下文无关语言对应的自动机是？</div>
+      <div class="opts">
+        <button class="opt" data-correct="false">有限自动机</button>
+        <button class="opt" data-correct="true">下推自动机</button>
+        <button class="opt" data-correct="false">图灵机</button>
+      </div>
+      <div class="fb" hidden>上下文无关语言 ↔ 下推自动机（比有限自动机多一个栈）。<sup class="cite" data-cite="ladder"></sup></div>
+    </div>
+    <div class="score" id="quizScore" aria-live="polite"></div>
+  </div>
+
+  <div class="callout good" style="margin-top:26px">
+    <b>带走三句话：</b>① 三块版图：自动机给模型，可计算性分可解/不可解，复杂度分容易/难。② 四级阶梯：无记忆 → 一个栈 → 有界纸带 → 无限纸带。③ 数学工具：串与语言的运算，加上构造、反证、归纳、结构归纳四种证法。
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="ch2.html">下一章 · 形式语言 →</a>
+    <a class="btn" href="index.html">回到课程总览</a>
+  </div>
+</section>
+
+<footer style="padding:34px 0 60px;color:var(--muted);font-size:.78rem;border-top:1px dashed var(--line)">
+  依据王鑫老师《形式语言与自动机》第 1 章课件整理。点 <span class="cite" style="cursor:default">◈</span> 可看原文；例题、推导与定义以课件为准。
+</footer>

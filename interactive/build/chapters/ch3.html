@@ -1,0 +1,545 @@
+<section class="hero" data-hero>
+  <div class="hero-copy">
+    <div class="kicker">SHEET 03 / 05 · 正则语言</div>
+    <h1>一台只有「现在」的机器</h1>
+    <p class="lede">正则语言，就是一台<strong>只有有限个状态</strong>的机器能认出的全部串。DFA 每读一个符号只走一条箭头；NFA 允许同时猜多条路；子集构造证明两者一样强。泵引理则划出它们做不到的边界。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#scene2">开动 M1</a>
+      <a class="btn" href="#scene5">看泵引理</a>
+    </div>
+    <div class="quickfacts">
+      <span class="qf"><b>5</b> 元组</span>
+      <span class="qf"><b>2<sup>|Q|</sup></b> 子集上限</span>
+      <span class="qf"><b>3</b> 种等价说法</span>
+      <span class="qf"><b>1</b> 条泵引理</span>
+    </div>
+  </div>
+  <figure data-figure class="hero-fig">
+    <svg viewBox="0 0 560 250" role="img" aria-labelledby="ch3heroT ch3heroD">
+      <title id="ch3heroT">DFA M1 读 1101 的状态轨迹</title>
+      <desc id="ch3heroD">M1 有 q1、q2、q3 三个状态，q1 开始，q2 是双圈接受态。输入 1101 依次经过 q1、q2、q2、q3、q2，最后停在接受态 q2。</desc>
+      <defs>
+        <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <rect class="frame" x="1" y="1" width="558" height="248" rx="10"/>
+      <text class="svg-micro" x="14" y="18">ONE RUN · 一次运行</text>
+      <text class="svg-micro" x="546" y="18" text-anchor="end">M1 读 1101</text>
+
+      <path class="arrow-line" d="M18 105 H62" marker-end="url(#ah3)"/>
+      <text class="svg-sub" x="40" y="97" text-anchor="middle">start</text>
+
+      <circle class="node-circle" cx="90" cy="105" r="24"/>
+      <text class="node-label" x="90" y="105">q1</text>
+      <path class="edge" d="M78 83 C 66 38, 114 38, 102 83" marker-end="url(#ah3)"/>
+      <text class="edge-label" x="90" y="40">0</text>
+
+      <path class="edge" d="M114 105 H252" marker-end="url(#ah3)"/>
+      <text class="edge-label" x="183" y="97">1</text>
+
+      <circle class="node-circle cur" cx="280" cy="105" r="24"/>
+      <circle class="node-circle cur acc" cx="280" cy="105" r="19"/>
+      <text class="node-label" x="280" y="105">q2</text>
+      <path class="edge" d="M268 83 C 256 38, 304 38, 292 83" marker-end="url(#ah3)"/>
+      <text class="edge-label" x="280" y="40">1</text>
+
+      <path class="edge" d="M304 105 H442" marker-end="url(#ah3)"/>
+      <text class="edge-label" x="373" y="97">0</text>
+
+      <circle class="node-circle" cx="470" cy="105" r="24"/>
+      <text class="node-label" x="470" y="105">q3</text>
+      <path class="edge" d="M446 122 C 400 180, 340 180, 304 122" marker-end="url(#ah3)"/>
+      <text class="edge-label" x="375" y="172">0,1</text>
+
+      <text class="svg-sub" x="280" y="212" text-anchor="middle">1 → q2 · 1 → q2 · 0 → q3 · 1 → q2</text>
+      <text class="svg-label" x="280" y="234" text-anchor="middle" style="font-size:12px;fill:var(--accent)">停在双圈 q2 → 接受</text>
+    </svg>
+    <figcaption>M1 的一次运行（示意）。读过的串不保存，机器只带着「当前状态」往下走。<sup class="cite" data-cite="m1trace"></sup></figcaption>
+  </figure>
+</section>
+
+<nav class="scene-nav" aria-label="本章场景">
+  <a href="#scene1"><b>01</b> 状态即记忆</a>
+  <a href="#scene2"><b>02</b> DFA 运行</a>
+  <a href="#scene3"><b>03</b> NFA 与子集构造</a>
+  <a href="#scene4"><b>04</b> 正则表达式</a>
+  <a href="#scene5"><b>05</b> 泵引理</a>
+  <a href="#scene6"><b>06</b> 正则文法 ↔ FA</a>
+  <a href="#scene7"><b>07</b> 自测</a>
+</nav>
+
+<section class="scene" data-scene="1" id="scene1">
+  <div class="scene-head">
+    <span class="num">01</span>
+    <div>
+      <h2>状态就是全部记忆</h2>
+      <p class="point">DFA 不看历史，只看<strong>现在在哪个状态</strong>。状态有限，记忆就有限；但把「读到哪儿了」压成一个状态，已经能认很多语言。</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="callout"><b>它记得的：</b>当前状态。所有读过的输入被压缩成「我正站在哪个格子」这一件事。</div>
+    <div class="callout good"><b>它读完就停：</b>输入结束时只看脚下：双圈接受，单圈拒绝；中间过程不保留。</div>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>要判断一个 01 串「是不是以 1 结尾」，机器需要记住多少历史？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">0 位：什么都不用记</button>
+      <button class="chip" data-ans="correct">1 位：上一个符号</button>
+      <button class="chip" data-ans="wrong">无限位：整串历史</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="g1reveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="g1reveal" hidden>正解：<strong>1 位</strong>。只要记住「上一个读到的符号是不是 1」，两个状态就够；更早的历史与答案无关。<sup class="cite" data-cite="m2lang"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：DFA 的正式定义与 M1 的五元组</summary>
+    <div class="source-body">
+      <p>DFA 是五元组 $(Q,\Sigma,\delta,q_0,F)$：$Q$ 是状态集，$\Sigma$ 是字母表，$\delta:Q\times\Sigma\to Q$ 是转移函数，$q_0$ 是开始状态，$F\subseteq Q$ 是接受状态集。<sup class="cite" data-cite="dfaDef"></sup></p>
+      <p>$M_1=(\{q_1,q_2,q_3\},\{0,1\},\delta,q_1,\{q_2\})$，转移为 $\delta(q_1,0)=q_1$，$\delta(q_1,1)=q_2$，$\delta(q_2,0)=q_3$，$\delta(q_2,1)=q_2$，$\delta(q_3,0)=\delta(q_3,1)=q_2$。<sup class="cite" data-cite="m1def"></sup></p>
+      <p>读 $1101$：$q_1\xrightarrow{1}q_2\xrightarrow{1}q_2\xrightarrow{0}q_3\xrightarrow{1}q_2$，停在接受态 $q_2$，所以 $1101\in L(M_1)$。<sup class="cite" data-cite="m1trace"></sup></p>
+      <p>一台机器可以接受很多串，但只<strong>识别一个语言</strong>：$L(M)=\{w\mid M\text{ 接受 }w\}$。<sup class="cite" data-cite="dfaLang"></sup></p>
+      <div class="callout warn"><b>确定的意思：</b>每个状态、每个输入符号，恰好一条出边。没有「也许」，也没有「同时走两条」。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="2" id="scene2">
+  <div class="scene-head">
+    <span class="num">02</span>
+    <div>
+      <h2>DFA 跑起来：一步一条箭头</h2>
+      <p class="point">每读一个符号，沿<strong>唯一箭头</strong>走一步；读完停在双圈就接受。三个状态，就能判「最后一个 1 之后有偶数个 0」。<sup class="cite" data-cite="m1lang"></sup></p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>M1 读完 $1101$ 会停在哪个状态？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">q1</button>
+      <button class="chip" data-ans="correct">q2</button>
+      <button class="chip" data-ans="wrong">q3</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="g2reveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="g2reveal" hidden>正解：<strong>q2</strong>。轨迹是 $q_1\to q_2\to q_2\to q_3\to q_2$，q2 是接受态。<sup class="cite" data-cite="m1trace"></sup></p>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">DFA 运行台 · 单步 / 跑完 / 换输入</span></div>
+    <div class="lab-body">
+      <div class="chiprow" id="dfaPresets">
+        <button class="chip on" data-m="m1">M1 · 课件例</button>
+        <button class="chip" data-m="ends1">以 1 结尾</button>
+        <button class="chip" data-m="has001">含子串 001</button>
+        <button class="chip" data-m="odd1">1 的个数为奇数</button>
+      </div>
+      <div class="field">输入串 <input id="dfaInput" value="1101" spellcheck="false" maxlength="12" aria-label="DFA 输入串"> <span class="small muted">只含 0/1，最多 12 位</span></div>
+      <div class="mach-wrap"><svg id="dfaGraph" role="img" aria-label="DFA 状态图"></svg></div>
+      <div class="tape" id="dfaTape" aria-live="polite"></div>
+      <div class="lab-actions">
+        <button class="btn btn-sm btn-primary" id="dfaStep">单步</button>
+        <button class="btn btn-sm" id="dfaRun">跑完</button>
+        <button class="btn btn-sm" id="dfaReset">重置</button>
+        <span class="small muted" id="dfaHint"></span>
+      </div>
+      <div class="readout mach-status" id="dfaStatus"></div>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：M1 的转移表、语言，以及另外几台 DFA</summary>
+    <div class="source-body">
+      <table class="mini"><tbody>
+        <tr><th>Q</th><td>$\{q_1,q_2,q_3\}$</td></tr>
+        <tr><th>Σ</th><td>$\{0,1\}$</td></tr>
+        <tr><th>δ</th><td>$q_1\xrightarrow{0}q_1,\ q_1\xrightarrow{1}q_2,\ q_2\xrightarrow{0}q_3,\ q_2\xrightarrow{1}q_2,\ q_3\xrightarrow{0,1}q_2$</td></tr>
+        <tr><th>q0</th><td>$q_1$</td></tr>
+        <tr><th>F</th><td>$\{q_2\}$</td></tr>
+      </tbody></table>
+      <p style="margin-top:10px">$L(M_1)=\{w\mid w$ 至少含一个 1，且最后一个 1 之后的 0 的个数为偶数$\}$。<sup class="cite" data-cite="m1lang"></sup></p>
+      <p>只有两个状态的 M2：$L(M_2)=\{w\mid w$ 以 1 结尾$\}$；同一个转移骨架把接受态换成 q1，就变成「以 0 结尾」。<sup class="cite" data-cite="m2lang"></sup></p>
+      <div class="callout good"><b>读法：</b>状态名不重要，重要的是每个状态代表「哪一类历史」。先想清楚要区分哪几种情况，再画箭头。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="3" id="scene3">
+  <div class="scene-head">
+    <span class="num">03</span>
+    <div>
+      <h2>NFA：同时押注，再统一结算</h2>
+      <p class="point">NFA 遇到分叉时不做选择，而是把<strong>所有可能的状态一起带上</strong>。子集构造把这堆状态打包成一个新状态，得到的 DFA 认同一个语言。<sup class="cite" data-cite="subsetProof"></sup></p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>NFA 能同时走多条路，它比 DFA 更强吗？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">更强，能认更多语言</button>
+      <button class="chip" data-ans="correct">一样强，认同一类语言</button>
+      <button class="chip" data-ans="wrong">更弱，只能认更少语言</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="g3reveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="g3reveal" hidden>正解：<strong>一样强</strong>。每个 NFA 都能转成等价的 DFA；NFA 只是写起来更方便。<sup class="cite" data-cite="nfaEquiv"></sup></p>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">NFA 实验台 · 单步看「活动状态集合」</span></div>
+    <div class="lab-body">
+      <div class="seg" id="nfaSeg" role="tablist" aria-label="NFA 视图">
+        <button class="on" data-pane="nfaRun" role="tab" aria-selected="true">NFA 单步</button>
+        <button data-pane="nfaSub" role="tab" aria-selected="false">子集构造</button>
+      </div>
+
+      <div class="pane" id="nfaRun">
+        <p class="small muted">这台 NFA 认「倒数第 3 个符号是 1」：读到 1 时，它可以留在原地，也可以赌一把往前跳。<sup class="cite" data-cite="nfaN2"></sup></p>
+        <div class="field">输入串 <input id="nfaInput" value="0110" spellcheck="false" maxlength="12" aria-label="NFA 输入串"> <span class="small muted">只含 0/1，最多 12 位</span></div>
+        <div class="mach-wrap"><svg id="nfaGraph" role="img" aria-label="NFA 状态图"></svg></div>
+        <div class="tape" id="nfaTape" aria-live="polite"></div>
+        <div class="nfa-sets" id="nfaSets" aria-live="polite"></div>
+        <div class="lab-actions">
+          <button class="btn btn-sm btn-primary" id="nfaStep">单步</button>
+          <button class="btn btn-sm" id="nfaRunBtn">跑完</button>
+          <button class="btn btn-sm" id="nfaReset">重置</button>
+        </div>
+        <div class="readout mach-status" id="nfaStatus"></div>
+      </div>
+
+      <div class="pane" id="nfaSub" hidden>
+        <p class="small muted">把每个「活动状态集合」当成 DFA 的一个状态；对每个符号，把集合里所有状态的去向并起来。逐步展开，看它怎么把 NFA 装进 DFA。</p>
+        <div class="subset-wrap">
+          <table class="subset" id="subTable">
+            <thead><tr><th>子集 R</th><th>读 0 后</th><th>读 1 后</th><th>接受？</th></tr></thead>
+            <tbody id="subBody"></tbody>
+          </table>
+        </div>
+        <div class="lab-actions">
+          <button class="btn btn-sm btn-primary" id="subStep">下一行</button>
+          <button class="btn btn-sm" id="subAll">全部展开</button>
+          <button class="btn btn-sm" id="subReset">重置</button>
+        </div>
+        <div class="readout" id="subStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：NFA 五元组、ε 闭包与子集构造的证明</summary>
+    <div class="source-body">
+      <p>NFA 也是五元组 $(Q,\Sigma,\delta,q_0,F)$，但转移函数变成 $\delta:Q\times\Sigma_\varepsilon\to\mathcal P(Q)$，其中 $\Sigma_\varepsilon=\Sigma\cup\{\varepsilon\}$，$\mathcal P(Q)$ 是 $Q$ 的幂集。一个状态对某个符号可以<strong>零条、一条或多条</strong>出边，也可以有 $\varepsilon$ 边。<sup class="cite" data-cite="nfaDef"></sup></p>
+      <p>NFA 接受 $w$ 的意思是：存在一条从 $q_0$ 出发、读完 $w$ 后停在接受态的计算路径。它不要求所有分支都接受，只要<strong>有一条</strong>成功。<sup class="cite" data-cite="nfaCompute"></sup></p>
+      <p>课件例 N1 有 $\varepsilon$ 边 $q_2\xrightarrow{\varepsilon}q_3$，语言是「含 101 或 11 作为子串」。$\varepsilon$ 边让机器可以「不读符号就换状态」，写起来更省事。<sup class="cite" data-cite="nfaN1"></sup></p>
+      <p>子集构造：$Q'=\mathcal P(Q)$；对 $R\in Q'$、$a\in\Sigma$，$\delta'(R,a)=\bigcup_{r\in R}\delta(r,a)$；$q_0'=\{q_0\}$；$F'=\{R\in Q'\mid R\cap F\neq\varnothing\}$。有 $\varepsilon$ 边时，先用 $\varepsilon$ 闭包 $E(R)$ 把「不读符号就能到」的状态并进来：$\delta'(R,a)=\bigcup_{r\in R}E(\delta(r,a))$，$q_0'=E(\{q_0\})$。<sup class="cite" data-cite="subsetProof"></sup><sup class="cite" data-cite="subsetEps"></sup></p>
+      <div class="callout good"><b>上限：</b>NFA 有 $|Q|$ 个状态，子集最多 $2^{|Q|}$ 个；实际构造通常远少于这个数，而且允许只列从 $\{q_0\}$ 能到达的子集。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="4" id="scene4">
+  <div class="scene-head">
+    <span class="num">04</span>
+    <div>
+      <h2>正则表达式：语言的压缩包</h2>
+      <p class="point">$a$、$\varepsilon$、$\varnothing$ 打底，<strong>并</strong>、<strong>连接</strong>、<strong>星号</strong>往上搭。优先级：星号最紧，连接次之，并最松。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">正则表达式实验室 · 看它到底认哪些串</span></div>
+    <div class="lab-body">
+      <div class="chiprow" id="rePresets">
+        <button class="chip on" data-re="0*10*">0*10*</button>
+        <button class="chip" data-re="Σ*1Σ*">Σ*1Σ*</button>
+        <button class="chip" data-re="Σ*001Σ*">Σ*001Σ*</button>
+        <button class="chip" data-re="(ΣΣ)*">(ΣΣ)*</button>
+        <button class="chip" data-re="01∪10">01∪10</button>
+        <button class="chip" data-re="(0∪1)*">(0∪1)*</button>
+        <button class="chip" data-re="(0∪ε)(1∪ε)">(0∪ε)(1∪ε)</button>
+      </div>
+      <div class="field">正则表达式 <input id="reInput" value="0*10*" spellcheck="false" maxlength="40" aria-label="正则表达式"> <span class="small muted">可用 0 1 ∪ | Σ ε ∅ * ( )</span></div>
+      <div class="lab-actions"><button class="btn btn-sm btn-primary" id="reRun">枚举长度 ≤ 6 的串</button></div>
+      <div class="re-out" id="reOut"></div>
+    </div>
+  </div>
+
+  <figure data-figure class="thompson-fig">
+    <svg viewBox="0 0 560 220" role="img" aria-labelledby="th3T th3D">
+      <title id="th3T">正则表达式 (0∪1)*1 的结构</title>
+      <desc id="th3D">星号块包住一个并集块，并集块里是 0 和 1 两条分支；星号块后面连接一个字符 1。每个子表达式对应一台小机器，再用 ε 边拼起来。</desc>
+      <defs>
+        <marker id="th3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <rect class="frame" x="1" y="1" width="558" height="218" rx="10"/>
+      <text class="svg-micro" x="14" y="18">THOMPSON · 按语法树搭积木</text>
+      <text class="svg-micro" x="546" y="18" text-anchor="end" style="font-size:11px">(0 ∪ 1)* 1</text>
+
+      <circle class="node-circle" cx="38" cy="112" r="15"/>
+      <text class="node-label" x="38" y="112" style="font-size:10px">q0</text>
+      <path class="arrow-line" d="M54 112 H74" marker-end="url(#th3)"/>
+
+      <rect class="lang-box hot" x="78" y="58" width="220" height="108" rx="10"/>
+      <text class="svg-micro" x="188" y="76" text-anchor="middle">STAR · 星号块</text>
+      <rect class="lang-box" x="92" y="88" width="192" height="62" rx="8"/>
+      <text class="svg-micro" x="188" y="104" text-anchor="middle">UNION · 并</text>
+      <rect class="flow-node" x="104" y="112" width="52" height="28" rx="6"/>
+      <text class="svg-label" x="130" y="131" text-anchor="middle" style="font-family:var(--mono);font-size:12px">0</text>
+      <rect class="flow-node" x="220" y="112" width="52" height="28" rx="6"/>
+      <text class="svg-label" x="246" y="131" text-anchor="middle" style="font-family:var(--mono);font-size:12px">1</text>
+      <text class="svg-sub" x="188" y="156" text-anchor="middle">读 0 或读 1</text>
+
+      <text class="svg-big" x="314" y="118" text-anchor="middle" style="font-family:var(--mono)">·</text>
+      <path class="arrow-line" d="M300 112 H328" marker-end="url(#th3)"/>
+
+      <rect class="flow-node hot" x="332" y="92" width="62" height="40" rx="7"/>
+      <text class="svg-label" x="363" y="117" text-anchor="middle" style="font-family:var(--mono);font-size:15px">1</text>
+      <path class="arrow-line" d="M396 112 H446" marker-end="url(#th3)"/>
+
+      <circle class="node-circle acc" cx="466" cy="112" r="15"/>
+      <circle class="node-circle acc" cx="466" cy="112" r="11"/>
+      <text class="node-label" x="466" y="112" style="font-size:10px">qf</text>
+
+      <text class="svg-sub" x="280" y="192" text-anchor="middle">并：两条分支；星：绕回起点；连接：首尾相接。每个子表达式一台小机器。</text>
+    </svg>
+    <figcaption>Thompson 构造（示意）。把语法树自底向上拼成 NFA，最后用 $\varepsilon$ 边把各个小机器接起来。<sup class="cite" data-cite="reToNfa"></sup></figcaption>
+  </figure>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>$(0\cup1)^*$ 和 $(0^*1^*)^*$ 是同一个语言吗？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="correct">是，都是全部 01 串</button>
+      <button class="chip" data-ans="wrong">不是，后者更小</button>
+      <button class="chip" data-ans="wrong">不是，后者只含 0 和 1 交替的串</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="g4reveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="g4reveal" hidden>正解：<strong>是</strong>。每个 01 串都能切成若干段「先 0 后 1」，再整体重复；反过来每段也都是 01 串。写法不同，语言相同。<sup class="cite" data-cite="regexExamples"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：六条定义、常见例子、优先级与 GNFA</summary>
+    <div class="source-body">
+      <p><strong>定义（六个来源）：</strong>$R$ 是正则表达式，当它是 ① $a$（$a\in\Sigma$）；② $\varepsilon$；③ $\varnothing$；④ $(R_1\cup R_2)$；⑤ $(R_1\circ R_2)$；⑥ $(R_1^*)$，其中 $R_1,R_2$ 也是正则表达式。<sup class="cite" data-cite="regexDef"></sup></p>
+      <p><strong>常见例子：</strong>$0^*10^*$ 是「恰有一个 1」；$\Sigma^*1\Sigma^*$ 是「至少一个 1」；$\Sigma^*001\Sigma^*$ 是「含 001」；$(\Sigma\Sigma)^*$ 是「偶数长度」；$(\Sigma\Sigma\Sigma)^*$ 是「长度是 3 的倍数」；$01\cup10$ 是「恰好 01 或 10」；$0\Sigma^*0\cup1\Sigma^*1\cup0\cup1$ 是「首尾相同」；$(0\cup\varepsilon)(1\cup\varepsilon)$ 是 $\{\varepsilon,0,1,01\}$。<sup class="cite" data-cite="regexExamples"></sup></p>
+      <p><strong>两个易混：</strong>$1^*\varnothing=\varnothing$，但 $\varnothing^*=\{\varepsilon\}$；$\varepsilon$ 是「空串」，$\varnothing$ 是「不含任何串」。<sup class="cite" data-cite="regexEmpty"></sup></p>
+      <p><strong>优先级：</strong>星号最先，其次连接，最后并；括号可以改变顺序。$R^+=RR^*$，$R^+\cup\varepsilon=R^*$，$R^k$ 是 $k$ 个 $R$ 连接。<sup class="cite" data-cite="regexPrecedence"></sup><sup class="cite" data-cite="regexPlus"></sup></p>
+      <p><strong>RE → NFA：</strong>对六种情形做结构归纳：原子 $a$、$\varepsilon$、$\varnothing$ 各搭一台小机器；并、连接、星号分别用 $\varepsilon$ 边把子机器拼起来。<sup class="cite" data-cite="reToNfa"></sup></p>
+      <p><strong>DFA → RE：</strong>先把 DFA 改成 GNFA（边可以贴正则表达式），再反复消去中间状态：从 $q_i$ 到 $q_j$ 经过 $q_{\text{rip}}$ 的路径，合并成 $R_1R_2^*R_3\cup R_4$，直到只剩开始和接受两个状态。<sup class="cite" data-cite="gnfa"></sup><sup class="cite" data-cite="stateElim"></sup></p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="5" id="scene5">
+  <div class="scene-head">
+    <span class="num">05</span>
+    <div>
+      <h2>泵引理：有限状态的「撞车」</h2>
+      <p class="point">正则语言只有 $p$ 个状态，读 $p+1$ 个字符必有状态重复。两次经过同一状态之间那段就是 $y$：绕一圈、绕两圈，机器都照样接受。<sup class="cite" data-cite="pumping"></sup></p>
+    </div>
+  </div>
+
+  <figure data-figure class="pigeon-fig">
+    <svg viewBox="0 0 560 220" role="img" aria-labelledby="pg3T pg3D">
+      <title id="pg3T">泵引理的鸽巢原理</title>
+      <desc id="pg3D">从开始状态读 x 到达 qi，再读 y 绕回同一个 qi，最后读 z 到达接受状态。因为只有 p 个状态，读 p+1 个字符时必有状态重复，重复之间的那段就是 y。</desc>
+      <defs>
+        <marker id="pg3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <rect class="frame" x="1" y="1" width="558" height="218" rx="10"/>
+      <text class="svg-micro" x="14" y="18">PIGEONHOLE · 状态撞车</text>
+      <text class="svg-micro" x="546" y="18" text-anchor="end">s = x y z</text>
+
+      <circle class="node-circle" cx="60" cy="112" r="18"/>
+      <text class="node-label" x="60" y="112" style="font-size:11px">q0</text>
+      <path class="arrow-line" d="M18 112 H40" marker-end="url(#pg3)"/>
+
+      <path class="edge" d="M78 112 H226" marker-end="url(#pg3)"/>
+      <text class="edge-label" x="152" y="103">x（≤ p 步）</text>
+
+      <circle class="node-circle cur" cx="260" cy="112" r="20"/>
+      <text class="node-label" x="260" y="112">qi</text>
+      <path class="edge cur" d="M246 94 C 226 44, 294 44, 274 94" marker-end="url(#pg3)"/>
+      <text class="edge-label" x="260" y="48">y（绕一圈）</text>
+
+      <path class="edge" d="M280 112 H428" marker-end="url(#pg3)"/>
+      <text class="edge-label" x="354" y="103">z</text>
+
+      <circle class="node-circle acc" cx="460" cy="112" r="20"/>
+      <circle class="node-circle acc" cx="460" cy="112" r="15"/>
+      <text class="node-label" x="460" y="112" style="font-size:11px">qf</text>
+
+      <text class="svg-sub" x="280" y="162" text-anchor="middle">同一个 qi 出现了两次；两次之间读到的串就是 y</text>
+      <text class="svg-sub" x="280" y="182" text-anchor="middle">读 p+1 个字符，p 个状态装不下 → 必有一次重复</text>
+      <text class="svg-label" x="280" y="204" text-anchor="middle" style="font-size:11px;fill:var(--accent)">所以 x yᵏ z 仍然被接受（k ≥ 0）</text>
+    </svg>
+    <figcaption>泵引理的直觉（示意）：$|xy|\le p$ 保证绕圈发生在读完前 $p$ 个字符之前；$|y|>0$ 保证圈不是空的。<sup class="cite" data-cite="pumping"></sup></figcaption>
+  </figure>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">泵引理挑战 · 亲手把 0ⁿ1ⁿ 泵坏</span></div>
+    <div class="lab-body">
+      <p class="small muted">设 $B=\{0^n1^n\mid n\ge0\}$。取 $s=0^p1^p$，按泵引理必须有拆分 $s=xyz$，满足 $|y|>0$ 且 $|xy|\le p$。拖动滑块选一个合法拆分，再按 $i$ 泵一下，看结果还属不属于 $B$。<sup class="cite" data-cite="pumping"></sup></p>
+      <div class="pump-sliders">
+        <div><label>泵长度 p = <output id="pumpPOut">4</output></label><input type="range" id="pumpP" min="2" max="7" value="4" step="1" aria-label="泵长度 p"></div>
+        <div><label>y 的起点 = <output id="pumpSOut">0</output></label><input type="range" id="pumpS" min="0" max="3" value="0" step="1" aria-label="y 的起点"></div>
+        <div><label>|y| = <output id="pumpLOut">1</output></label><input type="range" id="pumpL" min="1" max="4" value="1" step="1" aria-label="y 的长度"></div>
+      </div>
+      <div class="pump-board" style="margin-top:12px">
+        <div class="pump-string" id="pumpString" aria-live="polite"></div>
+        <div class="pump-legend"><span><b class="lx">x</b> 前缀</span><span><b class="ly">y</b> 被重复的段</span><span><b class="lz">z</b> 后缀</span></div>
+        <div class="pump-checks" id="pumpChecks"></div>
+        <div class="lab-actions">
+          <span class="small muted">泵 i 次：</span>
+          <button class="btn btn-sm" data-i="0">i = 0</button>
+          <button class="btn btn-sm" data-i="1">i = 1</button>
+          <button class="btn btn-sm btn-primary" data-i="2">i = 2</button>
+          <button class="btn btn-sm" data-i="3">i = 3</button>
+        </div>
+        <div class="pump-result" id="pumpResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>一个语言满足泵引理，就能说明它是正则的吗？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">能，满足就是正则</button>
+      <button class="chip" data-ans="correct">不能，它只是必要条件</button>
+      <button class="chip" data-ans="wrong">要看字母表大小</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="g5reveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="g5reveal" hidden>正解：<strong>不能</strong>。泵引理是「正则 ⇒ 可泵」；反过来不成立。它只能用来证明<em>不正则</em>，不能用来证明正则。<sup class="cite" data-cite="pumpUse"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：泵引理原文、证明思路与五个反例</summary>
+    <div class="source-body">
+      <p><strong>定理：</strong>若 $A$ 是正则语言，则存在数 $p$（泵长度），使得对任意 $s\in A$ 且 $|s|\ge p$，都可写成 $s=xyz$，满足 ① 对每个 $i\ge0$，$xy^iz\in A$；② $|y|>0$；③ $|xy|\le p$。<sup class="cite" data-cite="pumping"></sup></p>
+      <p><strong>证明思路：</strong>取 $p$ 为 DFA 的状态数。读 $s$ 的前 $p+1$ 个字符会经过 $p+1$ 个状态，由鸽巢原理必有两个状态相同；把第一次重复之间的那段叫 $y$，它就是可以绕圈的回路。<sup class="cite" data-cite="pumpProof"></sup></p>
+      <p><strong>用法模板：</strong>先假设 $B$ 正则，拿到泵长度 $p$；挑一个足够长的 $s\in B$；对任意满足条件的拆分 $xyz$，找到一个 $i$ 使 $xy^iz\notin B$；矛盾，所以 $B$ 不正则。<sup class="cite" data-cite="pumpUse"></sup></p>
+      <p><strong>五个常见反例：</strong>$B=\{0^n1^n\}$；$C=\{w\mid w$ 中 0 和 1 个数相等$\}$；$F=\{ww\mid w\in\{0,1\}^*\}$；$D=\{1^{n^2}\mid n\ge0\}$；$E=\{0^i1^j\mid i>j\}$。<sup class="cite" data-cite="pumpExamples"></sup></p>
+      <p><strong>为什么 $B$ 一定会被泵坏：</strong>$s=0^p1^p$，因为 $|xy|\le p$，$y$ 只能落在前 $p$ 个 0 里，所以 $y=0^k$（$k>0$）。泵一次，0 的个数变成 $p+k$，1 的个数仍是 $p$；泵零次，0 的个数变成 $p-k$。两种都不再是 $0^n1^n$。<sup class="cite" data-cite="pumpB"></sup></p>
+      <div class="callout warn"><b>别用反：</b>泵引理不能证明「正则」。有些非正则语言也满足它的三条性质；要证明正则需要给出 DFA、NFA、正则表达式或正则文法。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="6" id="scene6">
+  <div class="scene-head">
+    <span class="num">06</span>
+    <div>
+      <h2>正则文法 ↔ 有限自动机</h2>
+      <p class="point">3 型文法的产生式只有两种形状：$A\to aB$ 是「读 $a$，从 $A$ 走到 $B$」，$A\to a$ 是「读 $a$，进接受态」。所以<strong>变元就是状态</strong>。<sup class="cite" data-cite="rgToNfa"></sup></p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess>
+    <p class="guess-q"><b>先猜：</b>产生式 $A\to aB$ 对应自动机里的什么？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="correct">一条从 A 读 a 到 B 的边</button>
+      <button class="chip" data-ans="wrong">一个接受状态</button>
+      <button class="chip" data-ans="wrong">一个开始状态</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="g6reveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="g6reveal" hidden>正解：<strong>一条边</strong>。$A\to aB$ 读一个 $a$ 后从 $A$ 转到 $B$；$A\to a$ 读完 $a$ 后进接受态；$A\to\varepsilon$ 直接把 $A$ 设为接受态。<sup class="cite" data-cite="rgToNfa"></sup></p>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">文法 ↔ 自动机转换台</span></div>
+    <div class="lab-body">
+      <div class="seg" id="rgSeg" role="tablist" aria-label="转换方向">
+        <button class="on" data-pane="rg2nfa" role="tab" aria-selected="true">RG → NFA</button>
+        <button data-pane="dfa2rg" role="tab" aria-selected="false">DFA → RG</button>
+      </div>
+
+      <div class="pane" id="rg2nfa">
+        <div class="chiprow" id="rgPresets">
+          <button class="chip on" data-g="g1">G1 · 课件的例</button>
+          <button class="chip" data-g="g2">G2 · 含 ε 与单产生式</button>
+        </div>
+        <div class="rg-grid">
+          <div class="rg-box">
+            <h4>正则文法</h4>
+            <div class="rg-grammar" id="rgText"></div>
+            <p class="rg-note">大写 $A$–$Z$ 是变元，小写字母与数字是终结符；$A\to aB$ 读 $a$ 后到 $B$。</p>
+          </div>
+          <div class="rg-box">
+            <h4>对应的 NFA</h4>
+            <div class="mach-wrap"><svg id="rgGraph" role="img" aria-label="正则文法对应的 NFA"></svg></div>
+          </div>
+        </div>
+        <div class="readout" id="rgStatus" style="margin-top:10px"></div>
+      </div>
+
+      <div class="pane" id="dfa2rg" hidden>
+        <p class="small muted">反过来：把每个状态 $q$ 当成变元；每条转移 $q\xrightarrow{a}r$ 写成 $q\to ar$；若 $r$ 是接受态，再补一条 $q\to a$。</p>
+        <div class="chiprow" id="dfaRgPresets">
+          <button class="chip on" data-m="m1">M1 · 课件例</button>
+          <button class="chip" data-m="ends1">以 1 结尾的 M2</button>
+        </div>
+        <div class="rg-box" style="margin-top:10px">
+          <h4>由 DFA 生成的正则文法</h4>
+          <div class="rg-out" id="rgFromDfa"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：正则文法定义、两个方向定理与 G1/G2</summary>
+    <div class="source-body">
+      <p><strong>3 型（正则）文法：</strong>产生式只有 $A\to a$ 与 $A\to aB$ 两种形状，其中 $a\in T\cup\{\varepsilon\}$，$A,B\in V$。<sup class="cite" data-cite="rgDef"></sup></p>
+      <p><strong>RG ⇒ NFA：</strong>设 $L$ 由正则文法 $G$ 产生，则 $L$ 可被某个 NFA 接受。构造：变元当状态；$A\to aB$ 画一条 $A\xrightarrow{a}B$；$A\to a$ 画一条 $A\xrightarrow{a}F$（$F$ 是新接受态）；$A\to\varepsilon$ 把 $A$ 设为接受态。<sup class="cite" data-cite="rgToNfa"></sup></p>
+      <p><strong>例 G1：</strong>$S\to0B$，$B\to0B\mid1S\mid0$。对应 NFA：$S\xrightarrow{0}B$；$B\xrightarrow{0}B$；$B\xrightarrow{1}S$；$B\xrightarrow{0}F$；接受 $F$。<sup class="cite" data-cite="rgG1"></sup></p>
+      <p><strong>例 G2：</strong>$S\to0A$，$A\to1A\mid B$，$B\to0\mid\varepsilon$。单产生式 $A\to B$ 可先消去，或在本页示意中当作一条 $\varepsilon$ 边；$B\to\varepsilon$ 使 $B$ 成为接受态。<sup class="cite" data-cite="rgG2"></sup></p>
+      <p><strong>DFA ⇒ RG：</strong>设 $L$ 被 DFA $M$ 接受，则 $L$ 可被某个正则文法产生。状态当变元；$q\xrightarrow{a}r$ 写成 $q\to ar$；若 $r$ 是接受态，再补 $q\to a$；若开始状态本身是接受态，补 $S\to\varepsilon$。<sup class="cite" data-cite="dfaToRg"></sup></p>
+      <div class="callout good"><b>三种等价说法：</b>正则语言 = 被 DFA 接受 = 被 NFA 接受 = 能用正则表达式描述 = 能被正则文法产生。它们说的是同一类语言。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="7" id="scene7">
+  <div class="scene-head">
+    <span class="num">07</span>
+    <div>
+      <h2>你答得上来吗</h2>
+      <p class="point">三道题，检查今天最容易被绕进去的地方。答完会显示出处。</p>
+    </div>
+  </div>
+
+  <div data-quiz>
+    <div class="q" data-q>
+      <div class="qh">1. DFA 与 NFA 谁更强？</div>
+      <div class="opts">
+        <button class="opt" data-correct="false">NFA 更强，能认更多语言</button>
+        <button class="opt" data-correct="true">一样强，认同一类语言</button>
+        <button class="opt" data-correct="false">DFA 更强，因为它是确定的</button>
+      </div>
+      <div class="fb" hidden>每个 NFA 都能通过子集构造转成等价 DFA；NFA 只是描述起来更方便。<sup class="cite" data-cite="nfaEquiv"></sup></div>
+    </div>
+    <div class="q" data-q>
+      <div class="qh">2. 下列哪个语言<strong>不是</strong>正则语言？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">$\{0^n1^n\mid n\ge0\}$</button>
+        <button class="opt" data-correct="false">以 1 结尾的全部串</button>
+        <button class="opt" data-correct="false">含子串 001 的全部串</button>
+        <button class="opt" data-correct="false">1 的个数为偶数的全部串</button>
+      </div>
+      <div class="fb" hidden>用泵引理：取 $s=0^p1^p$，$y$ 只能落在前 $p$ 个 0 里，泵一次就破坏了 0 与 1 的配对。<sup class="cite" data-cite="pumpB"></sup></div>
+    </div>
+    <div class="q" data-q>
+      <div class="qh">3. 正则文法产生式 $A\to aB$ 中，$B$ 在自动机里是什么？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">读完 $a$ 后到达的下一个状态</button>
+        <button class="opt" data-correct="false">输入符号</button>
+        <button class="opt" data-correct="false">接受状态</button>
+      </div>
+      <div class="fb" hidden>变元当状态：$A\to aB$ 就是从 $A$ 读 $a$ 到 $B$ 的一条边；$A\to a$ 才是读 $a$ 后进接受态。<sup class="cite" data-cite="rgToNfa"></sup></div>
+    </div>
+    <div class="score" id="quizScore" aria-live="polite"></div>
+  </div>
+</section>

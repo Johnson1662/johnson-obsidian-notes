@@ -1,0 +1,487 @@
+<section class="hero" data-hero>
+  <div class="hero-copy">
+    <div class="kicker">SHEET 02 / 05 · 形式语言</div>
+    <h1>把语法写成一台替换机器</h1>
+    <p class="lede">BNF 是给人看的菜谱；文法把它抽成四元组 $G=(V,T,P,S)$。从开始符号出发，反复把左部换成右部——能推出来的全部终结符串，就是这门语言。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#scene2">直接看四元组</a>
+      <a class="btn" href="#scene3">玩一次推导</a>
+    </div>
+    <div class="quickfacts">
+      <span class="qf"><b>4</b> 元组</span>
+      <span class="qf"><b>4</b> 型文法</span>
+      <span class="qf"><b>⇒</b> 一步替换</span>
+      <span class="qf"><b>L(G)</b> 全部句子</span>
+    </div>
+  </div>
+  <figure data-figure class="hero-fig">
+    <svg viewBox="0 0 560 230" role="img" aria-labelledby="ch2mapT ch2mapD">
+      <title id="ch2mapT">一次推导：S 推出 000111</title>
+      <desc id="ch2mapD">S 替换成 0A1，0A 两次替换成 00A1，最后 A 换成空串，得到 000111。中间含变元的是句型，最后全是终结符的是句子。</desc>
+      <defs>
+        <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <rect class="frame" x="1" y="1" width="558" height="228" rx="10"/>
+      <text class="svg-micro" x="14" y="18">ONE DERIVATION · 一次推导</text>
+      <text class="svg-micro" x="546" y="18" text-anchor="end">S ⇒* 000111</text>
+
+      <rect class="flow-node" x="25" y="78" width="86" height="40" rx="7"/>
+      <text class="svg-label" x="68" y="103" text-anchor="middle" style="font-family:var(--mono)">S</text>
+      <path class="arrow-line" d="M113 98 H127" marker-end="url(#ah2)"/>
+      <text class="svg-micro" x="120" y="68" text-anchor="middle">S→0A1</text>
+
+      <rect class="flow-node" x="131" y="78" width="86" height="40" rx="7"/>
+      <text class="svg-label" x="174" y="103" text-anchor="middle" style="font-family:var(--mono)">0A1</text>
+      <path class="arrow-line" d="M219 98 H233" marker-end="url(#ah2)"/>
+      <text class="svg-micro" x="226" y="68" text-anchor="middle">0A→00A1</text>
+
+      <rect class="flow-node" x="237" y="78" width="86" height="40" rx="7"/>
+      <text class="svg-label" x="280" y="103" text-anchor="middle" style="font-family:var(--mono)">00A11</text>
+      <path class="arrow-line" d="M325 98 H339" marker-end="url(#ah2)"/>
+      <text class="svg-micro" x="332" y="68" text-anchor="middle">0A→00A1</text>
+
+      <rect class="flow-node" x="343" y="78" width="86" height="40" rx="7"/>
+      <text class="svg-label" x="386" y="103" text-anchor="middle" style="font-family:var(--mono);font-size:12px">000A111</text>
+      <path class="arrow-line" d="M431 98 H445" marker-end="url(#ah2)"/>
+      <text class="svg-micro" x="438" y="68" text-anchor="middle">A→ε</text>
+
+      <rect class="flow-node hot" x="449" y="78" width="86" height="40" rx="7"/>
+      <text class="svg-label" x="492" y="103" text-anchor="middle" style="font-family:var(--mono);color:var(--accent)">000111</text>
+
+      <path class="flow-line" d="M137 138 V150 H423 V138"/>
+      <text class="svg-micro" x="280" y="168" text-anchor="middle">句型：还含变元 A</text>
+      <path class="flow-line" d="M455 138 V150 H529 V138"/>
+      <text class="svg-micro" x="492" y="168" text-anchor="middle">句子：全是终结符</text>
+      <text class="svg-micro" x="14" y="208">每一步只改一小段，前后原样不动。</text>
+    </svg>
+    <figcaption>一次推导（示意）。从 $S$ 能推出来的都叫句型；最后全是终结符的才是句子。</figcaption>
+  </figure>
+</section>
+
+<nav class="scene-nav" aria-label="本章场景">
+  <a href="#scene1"><b>01</b> BNF 与递归</a>
+  <a href="#scene2"><b>02</b> 四元组</a>
+  <a href="#scene3"><b>03</b> 推导</a>
+  <a href="#scene4"><b>04</b> 由语言到文法</a>
+  <a href="#scene5"><b>05</b> 乔姆斯基谱系</a>
+  <a href="#scene6"><b>06</b> 上下文</a>
+  <a href="#scene7"><b>07</b> 自测</a>
+</nav>
+
+<section class="scene" data-scene="1" id="scene1">
+  <div class="scene-head">
+    <span class="num">01</span>
+    <div>
+      <h2>BNF：两行规则，无穷句子</h2>
+      <p class="point">BNF 只有三个记号：尖括号写<strong>还没定义</strong>的成分，<code>::=</code> 读「就是」，<code>|</code> 读「或者」。右边又出现左边叫<strong>递归</strong>，正是它让规则能无限展开。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">BNF 展开器 · 点尖括号就展开</span></div>
+    <div class="lab-body">
+      <div class="lab-actions">
+        <button class="btn btn-sm" id="bnfRandom">随机造句</button>
+        <button class="btn btn-sm" id="bnfReset">重置</button>
+        <span class="deriv-status" id="bnfStatus">起点</span>
+      </div>
+      <div class="bnf-form" id="bnfForm" aria-live="polite"></div>
+      <p class="lab-note">点一个尖括号成分，它就按规则展开；展开到底、没有尖括号时，就是一个句子。语法对，语义不管。</p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess id="guessRec">
+    <h3>先猜一猜</h3>
+    <p>递归定义的三件套——基础、归纳、排他——最容易被漏掉的是哪一条？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">基础</button>
+      <button class="chip" data-ans="wrong">归纳</button>
+      <button class="chip" data-ans="correct">排他</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="guessRecReveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="guessRecReveal" hidden>正解：<strong>排他</strong>。没有「除此之外没有别的形式」，定义就是松的，你无法证明某个串<em>不是</em>这个成分。<sup class="cite" data-cite="bnf"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：BNF、英语句法例子与递归定义</summary>
+    <div class="source-body">
+      <p><strong>BNF</strong>：<code>&lt;语句&gt;</code> 是一种语法成分，需要定义；<code>::=</code> 读「就是」，<code>|</code> 读「或者」。<sup class="cite" data-cite="bnf"></sup></p>
+      <p><strong>简单英语句法</strong>：<code>&lt;Sentence&gt; ::= &lt;Noun phrase&gt;&lt;Verb phrase&gt;</code>，<code>&lt;Article&gt; ::= the | a</code>，<code>&lt;Verb&gt; ::= eats | sings | runs</code>……<sup class="cite" data-cite="englishGrammar"></sup></p>
+      <p><strong>递归定义三件套</strong>：<code>&lt;语句&gt;</code> 是 <code>&lt;语句表&gt;</code>（基础）；在 <code>&lt;语句表&gt;</code> 前加上 <code>&lt;语句&gt;;</code> 仍是 <code>&lt;语句表&gt;</code>（归纳）；除此之外不再包含其他形式（排他）。<sup class="cite" data-cite="bnf"></sup></p>
+      <div class="callout warn"><b>易错：</b>三条里最容易漏的是「排他」。没有它，定义是「松」的，证不出某个串<em>不是</em>这个成分。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="2" id="scene2">
+  <div class="scene-head">
+    <span class="num">02</span>
+    <div>
+      <h2>四元组：把 BNF 抽成数学对象</h2>
+      <p class="point">$G=(V,T,P,S)$：<strong>V</strong> 是还能被替换的变元，<strong>T</strong> 是最终留下的终结符，<strong>P</strong> 是替换规则，<strong>S</strong> 是起点。每条产生式 $\alpha\to\beta$ 的左部<strong>至少要有一个变元</strong>。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">文法解剖台 · 顺便体检一条产生式</span></div>
+    <div class="lab-body">
+      <div class="grid2">
+        <div>
+          <h4>一个具体文法</h4>
+          <div class="grammar">
+            <span class="prod"><span class="var">S</span> → 0<span class="var">A</span>1 <span class="sep">|</span> 10</span>
+            <span class="prod">0<span class="var">A</span> → 00<span class="var">A</span>1</span>
+            <span class="prod"><span class="var">A</span> → ε</span>
+          </div>
+          <table class="mini" style="margin-top:10px"><tbody>
+            <tr><th>V</th><td>$\{S,A\}$（变元）</td></tr>
+            <tr><th>T</th><td>$\{0,1\}$（终结符）</td></tr>
+            <tr><th>P</th><td>4 条产生式（第一条算两个候选）</td></tr>
+            <tr><th>S</th><td>$S$（开始符号）</td></tr>
+          </tbody></table>
+        </div>
+        <div>
+          <h4>产生式体检</h4>
+          <div class="field">左部 α <input id="lhsIn" value="0A" spellcheck="false" maxlength="8"></div>
+          <div class="field">右部 β <input id="rhsIn" value="00A1" spellcheck="false" maxlength="12"></div>
+          <div class="lab-actions"><button class="btn btn-sm btn-primary" id="prodCheck">检查</button></div>
+          <div class="readout" id="prodOut"></div>
+          <div class="preset-prods">
+            <button class="chip" data-prod="0A|00A1">0A → 00A1</button>
+            <button class="chip" data-prod="ab|cd">ab → cd</button>
+            <button class="chip" data-prod="A|a">A → a</button>
+          </div>
+          <p class="lab-note">约定：大写 $A$–$Z$ 是变元，小写字母和数字是终结符。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：四元组的原文定义</summary>
+    <div class="source-body">
+      <p>一个文法 $G$ 是四元组 $G=(V,T,P,S)$：$V$ 是变元的有限集；$T$ 是终结符的有限集；$P$ 是产生式的有限集，每条形如 $\alpha\to\beta$，其中 $\alpha\in(V\cup T)^{+}$ 且<strong>至少有一个 $V$ 中的符号</strong>，$\beta\in(V\cup T)^{*}$；$S\in V$ 是开始符号。<sup class="cite" data-cite="grammarDef"></sup></p>
+      <p>写一个文法，只写出产生式集合就够了：$S\to0A1\mid10$，$0A\to00A1$，$A\to\varepsilon$。<sup class="cite" data-cite="grammarExample"></sup></p>
+      <div class="callout warn"><b>易错：</b>$ab\to cd$ 不是合法产生式——左部全是终结符，没有可以替换的占位符。</div>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="3" id="scene3">
+  <div class="scene-head">
+    <span class="num">03</span>
+    <div>
+      <h2>推导：找左部、换右部</h2>
+      <p class="point">一步推导只做三件事：在串里找到一条产生式的<strong>左部</strong>，把它换成<strong>右部</strong>，前后两段原样不动。从 $S$ 能推出来的都叫<strong>句型</strong>；其中全是终结符的叫<strong>句子</strong>。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">推导实验台 · 自己选下一步</span></div>
+    <div class="lab-body">
+      <div class="grammar">
+        <span class="prod"><span class="var">S</span> → 0<span class="var">A</span>1 <span class="sep">|</span> 10</span>
+        <span class="prod">0<span class="var">A</span> → 00<span class="var">A</span>1</span>
+        <span class="prod"><span class="var">A</span> → ε</span>
+      </div>
+      <div class="tape" id="dTape" style="margin-top:12px" aria-live="polite"></div>
+      <div class="lab-actions">
+        <button class="btn btn-sm" id="dAuto">自动完成</button>
+        <button class="btn btn-sm" id="dSlide">按课件走</button>
+        <button class="btn btn-sm" id="dReset">重置</button>
+        <span class="deriv-status" id="dStatus"></span>
+      </div>
+      <div class="move-list" id="dMoves"></div>
+      <div class="deriv-chain" id="dChain"></div>
+      <p class="lab-note">不同的选择会得到不同的句子——只要全是终结符，就算句子。$10$ 一步就到，也是句子。</p>
+    </div>
+  </div>
+
+  <details class="source">
+    <summary>展开：直接推导、句型与句子的定义</summary>
+    <div class="source-body">
+      <p><strong>直接推导</strong>：若 $\alpha=\alpha_{1}\alpha_{2}\alpha_{3}$，$\gamma=\alpha_{1}\beta\alpha_{3}$，且 $\alpha_{2}\to\beta$ 是 $P$ 中的产生式，则 $\alpha\Rightarrow\gamma$。<sup class="cite" data-cite="derivation"></sup></p>
+      <p><strong>推导</strong>：$\Rightarrow$ 是 $(V\cup T)^{*}$ 上的二元关系，把它的自反传递闭包记作 $\Rightarrow^{*}$。<sup class="cite" data-cite="derivationStar"></sup></p>
+      <p><strong>句型、句子</strong>：若有 $S\Rightarrow^{*}\gamma$，则 $\gamma$ 是句型；当 $\gamma\in T^{*}$ 时，$\gamma$ 是句子。<sup class="cite" data-cite="sentential"></sup></p>
+      <p><strong>课件例子</strong>：$S\Rightarrow0A1\Rightarrow00A11\Rightarrow000A111\Rightarrow000111$。<sup class="cite" data-cite="derivationExample"></sup></p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="4" id="scene4">
+  <div class="scene-head">
+    <span class="num">04</span>
+    <div>
+      <h2>由语言到文法：把「计数/对称」翻译成递归</h2>
+      <p class="point">看到「每个 $a$ 配一个 $b$」，就让左右同时长一层；看到「正读反读一样」，就套外壳；看到「三段都要相等」，就得请出<strong>带上下文的搬运工</strong>。</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">文法工坊 · 选一个目标语言</span></div>
+    <div class="lab-body">
+      <div class="lang-presets" id="langPresets">
+        <button class="chip on" data-preset="anbn">$a^{n}b^{n}$</button>
+        <button class="chip" data-preset="pal">回文 $ww^{R}$</button>
+        <button class="chip" data-preset="anbncn">$a^{n}b^{n}c^{n}$</button>
+        <button class="chip" data-preset="dec">十进制整数</button>
+        <button class="chip" data-preset="a2k">$a^{2^{k}}$</button>
+      </div>
+      <div class="lang-detail">
+        <div>
+          <h4 id="presetName"></h4>
+          <div class="grammar" id="presetGrammar"></div>
+          <p class="grammar-note" id="presetNote"></p>
+        </div>
+        <div class="test-box">
+          <h4>判定一个串</h4>
+          <div class="field">输入 <input id="memberInput" value="aabb" spellcheck="false"></div>
+          <div class="lab-actions">
+            <button class="btn btn-sm btn-primary" id="memberTest">判定</button>
+            <button class="btn btn-sm" id="sampleBtn">生成一个例子</button>
+          </div>
+          <div class="test-result" id="memberOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guess" data-guess id="guessABC">
+    <h3>先猜一猜</h3>
+    <p>$a^{n}b^{n}c^{n}$ 是哪一型文法产生的语言？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">3 型（正则）</button>
+      <button class="chip" data-ans="wrong">2 型（上下文无关）</button>
+      <button class="chip" data-ans="correct">1 型（上下文有关）</button>
+      <button class="chip" data-ans="wrong">0 型（无限制）</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="guessABCReveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="guessABCReveal" hidden>正解：<strong>1 型</strong>。关键产生式 $cB\to Bc$、$aB\to ab$ 的左部都<em>带着上下文</em>；它不是 2 型，因为上下文无关文法产生不了「三段都相等」。<sup class="cite" data-cite="anbncn"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：几个构造与等价</summary>
+    <div class="source-body">
+      <p><strong>$a^{n}b^{n}$</strong>：$S\to aSb\mid ab$，所以 $L(G)=\{a^{n}b^{n}\mid n\geqslant1\}$。<sup class="cite" data-cite="anbn"></sup></p>
+      <p><strong>$a^{n}b^{n}c^{n}$</strong>：$S\to aBc\mid aSBc$，$cB\to Bc$，$aB\to ab$，$bB\to bb$。直接加 $B\to b$ 不行——推导过程无法限制它什么时候用，会多产生 $aabcbc$ 这种串。<sup class="cite" data-cite="anbncn"></sup></p>
+      <p><strong>文法等价</strong>：若 $L(G_{1})=L(G_{2})$，则 $G_{1}$ 与 $G_{2}$ 等价；只看产生的语言，不看规则长什么样。<sup class="cite" data-cite="grammarEquiv"></sup></p>
+      <p><strong>$a^{2^{k}}$</strong>：这个语言不是 CFL；课件用 0 型文法（光标来回走、一趟翻倍）产生它。<sup class="cite" data-cite="a2k"></sup></p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="5" id="scene5">
+  <div class="scene-head">
+    <span class="num">05</span>
+    <div>
+      <h2>乔姆斯基谱系：四道越来越紧的箍</h2>
+      <p class="point">0 型不限制；1 型不许缩短；2 型左边只能一个变元；3 型再要求右边是 $a$ 或 $aB$。<strong>限制越多，语言越小，机器越简单。</strong></p>
+    </div>
+  </div>
+
+  <figure data-figure class="nested-fig">
+    <svg viewBox="0 0 560 330" role="img" aria-labelledby="nstT nstD">
+      <title id="nstT">乔姆斯基谱系：0 型包含 1 型包含 2 型包含 3 型</title>
+      <desc id="nstD">最外层是 0 型递归可枚举语言，往里依次是 1 型上下文有关、2 型上下文无关、3 型正则语言。限制越来越紧，语言越来越小。</desc>
+      <rect class="frame" x="1" y="1" width="558" height="328" rx="10"/>
+      <text class="svg-micro" x="14" y="18">CHOMSKY HIERARCHY · 0 ⊃ 1 ⊃ 2 ⊃ 3</text>
+      <rect x="18" y="30" width="524" height="250" rx="14" fill="var(--blue-soft)" stroke="var(--line)"/>
+      <text class="svg-label" x="32" y="52">0 型 · 无限制 · REL</text>
+      <text class="svg-sub" x="530" y="52" text-anchor="end">例：a^(2^k)</text>
+      <rect x="52" y="64" width="456" height="200" rx="12" fill="var(--card)" stroke="var(--line)"/>
+      <text class="svg-label" x="66" y="86">1 型 · 上下文有关 · CSL</text>
+      <text class="svg-sub" x="494" y="86" text-anchor="end">例：a^n b^n c^n</text>
+      <rect x="92" y="98" width="376" height="150" rx="10" fill="var(--paper)" stroke="var(--line)"/>
+      <text class="svg-label" x="106" y="120">2 型 · 上下文无关 · CFL</text>
+      <text class="svg-sub" x="454" y="120" text-anchor="end">例：a^n b^n</text>
+      <rect x="136" y="132" width="288" height="100" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text class="svg-label" x="150" y="154">3 型 · 正则 · RL</text>
+      <text class="svg-sub" x="410" y="154" text-anchor="end">例：以 01 结尾</text>
+      <text class="svg-micro" x="280" y="184" text-anchor="middle">最内层：限制最多，语言最小</text>
+      <text class="svg-micro" x="18" y="300">限制越紧 → 语言越小；机器越简单。</text>
+      <text class="svg-micro" x="18" y="316">机器对应：TM ⊃ LBA ⊃ PDA ⊃ FA。</text>
+    </svg>
+    <figcaption>乔姆斯基谱系（示意）：往外一层，限制更松、语言更大、机器更强。</figcaption>
+  </figure>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">分类器 · 输入 α → β，看是哪一型</span></div>
+    <div class="lab-body">
+      <div class="preset-prods" id="prodPresets">
+        <button class="chip on" data-class="A|aB">A → aB</button>
+        <button class="chip" data-class="A|Ba">A → Ba</button>
+        <button class="chip" data-class="A|">A → ε</button>
+        <button class="chip" data-class="S|aSb">S → aSb</button>
+        <button class="chip" data-class="aB|ab">aB → ab</button>
+        <button class="chip" data-class="cB|Bc">cB → Bc</button>
+        <button class="chip" data-class="ab|cd">ab → cd</button>
+      </div>
+      <div class="classifier">
+        <div class="field">α <input id="cLhs" value="A" spellcheck="false" maxlength="8"> → β <input id="cRhs" value="aB" spellcheck="false" maxlength="12"></div>
+        <button class="btn btn-primary" id="cCheck">分类</button>
+      </div>
+      <div class="classify-result" id="cOut" aria-live="polite"></div>
+      <p class="lab-note">3 型 = 左部单变元，且右边是 $a$ 或 $aB$；2 型 = 左部单变元；1 型 = 左部含变元且<strong>不缩短</strong>（课件也写作 $\alpha A\beta\to\alpha\gamma\beta$）；其余为 0 型。</p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess id="guessBig">
+    <h3>先猜一猜</h3>
+    <p>四型里，哪一个语言类<strong>最大</strong>？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="correct">0 型</button>
+      <button class="chip" data-ans="wrong">1 型</button>
+      <button class="chip" data-ans="wrong">2 型</button>
+      <button class="chip" data-ans="wrong">3 型</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="guessBigReveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="guessBigReveal" hidden>正解：<strong>0 型</strong>。限制最松，所以包住其他三型：0 ⊃ 1 ⊃ 2 ⊃ 3。<sup class="cite" data-cite="chomsky0"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：四型文法的原文定义</summary>
+    <div class="source-body">
+      <p><strong>0 型</strong>：产生式就是最一般形式 $\alpha\to\beta$，$\alpha$ 至少含一个变元，不加额外限制。<sup class="cite" data-cite="chomsky0"></sup></p>
+      <p><strong>1 型</strong>：每条形如 $\alpha A\beta\to\alpha\gamma\beta$，$A\in V$，$\gamma\in(V\cup T)^{+}$；允许 $S\to\varepsilon$，只要 $S$ 不出现在任何右部。<sup class="cite" data-cite="chomsky1"></sup></p>
+      <p><strong>2 型</strong>：每条形如 $A\to\beta$，$A\in V$，$\beta\in(V\cup T)^{*}$。<sup class="cite" data-cite="chomsky2"></sup></p>
+      <p><strong>3 型</strong>：每条形如 $A\to a$ 或 $A\to aB$，$a\in T\cup\{\varepsilon\}$，$A,B\in V$。<sup class="cite" data-cite="chomsky3"></sup></p>
+      <p><strong>语言分类</strong>：0→REL，1→CSL，2→CFL，3→RL。<sup class="cite" data-cite="langClasses"></sup></p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="6" id="scene6">
+  <div class="scene-head">
+    <span class="num">06</span>
+    <div>
+      <h2>上下文：同一个 $A$，能不能随便换？</h2>
+      <p class="point">两套文法只差在 $A$ 的换法：$G$ 要看左右邻居，$G'$ 不看。结果 $G'$ 多产生了两个串——这就是「上下文有关」与「上下文无关」的分界。</p>
+    </div>
+  </div>
+
+  <figure data-figure class="ctx-fig">
+    <svg viewBox="0 0 560 240" role="img" aria-labelledby="ctxT ctxD">
+      <title id="ctxT">上下文有关与上下文无关的对比</title>
+      <desc id="ctxD">G 中 A 的替换取决于左邻右舍：0A1 换成 0a1，1A0 换成 1b0。G′ 中 A 无论在哪都可以换成 a 或 b。</desc>
+      <rect class="frame" x="1" y="1" width="558" height="238" rx="10"/>
+      <text class="svg-micro" x="14" y="18">CONTEXT · 看邻居 vs 不看邻居</text>
+      <rect x="14" y="30" width="258" height="192" rx="10" fill="var(--card)" stroke="var(--line)"/>
+      <text class="svg-label" x="28" y="52">G · 1 型：要看邻居</text>
+      <text class="svg-sub" x="28" y="70">同样的 A，位置不同，换法不同</text>
+      <text class="svg-label" x="28" y="102" style="font-family:var(--mono)">0 <tspan style="fill:var(--accent)">A</tspan> 1  →  0 a 1</text>
+      <text class="svg-label" x="28" y="132" style="font-family:var(--mono)">1 <tspan style="fill:var(--accent)">A</tspan> 0  →  1 b 0</text>
+      <text class="svg-micro" x="28" y="168">左邻 0、右邻 1 → 才能换 a</text>
+      <text class="svg-micro" x="28" y="184">左邻 1、右邻 0 → 才能换 b</text>
+      <text class="svg-sub" x="28" y="208" style="fill:var(--accent)">L(G) = {0a1, 1b0}</text>
+
+      <rect x="288" y="30" width="258" height="192" rx="10" fill="var(--card)" stroke="var(--accent)"/>
+      <text class="svg-label" x="302" y="52">G′ · 2 型：不看邻居</text>
+      <text class="svg-sub" x="302" y="70">A 在哪儿都能换</text>
+      <text class="svg-label" x="302" y="102" style="font-family:var(--mono)"><tspan style="fill:var(--accent)">A</tspan> → a</text>
+      <text class="svg-label" x="302" y="132" style="font-family:var(--mono)"><tspan style="fill:var(--accent)">A</tspan> → b</text>
+      <text class="svg-micro" x="302" y="168">不管左右是谁，规则都一样用</text>
+      <text class="svg-sub" x="302" y="208" style="fill:var(--accent)">L(G′) = {0a1, 0b1, 1a0, 1b0}</text>
+    </svg>
+    <figcaption>上下文（示意）：$G$ 的 $A$ 要看左右邻居；$G'$ 的 $A$ 不看。多出来的两个串正是「乱换」的产物。</figcaption>
+  </figure>
+
+  <div class="lab">
+    <div class="lab-head"><span class="dot"></span><span class="lab-title">枚举实验 · 两边各能生成哪些串</span></div>
+    <div class="lab-body">
+      <div class="lab-actions">
+        <button class="btn btn-sm btn-primary" id="cmpRun">枚举长度 ≤ 3 的串</button>
+        <button class="btn btn-sm" id="cmpReset">清空</button>
+      </div>
+      <div class="cmp-grid" style="margin-top:12px">
+        <div class="cmp-card">
+          <h4>G · 1 型</h4>
+          <div class="grammar"><span class="prod"><span class="var">S</span> → 0<span class="var">A</span>1 | 1<span class="var">A</span>0</span><span class="prod">0<span class="var">A</span>1 → 0a1</span><span class="prod">1<span class="var">A</span>0 → 1b0</span></div>
+          <div class="cmp-set" id="cmpG" style="margin-top:10px"></div>
+        </div>
+        <div class="cmp-card hot">
+          <h4>G′ · 2 型</h4>
+          <div class="grammar"><span class="prod"><span class="var">S</span> → 0<span class="var">A</span>1 | 1<span class="var">A</span>0</span><span class="prod"><span class="var">A</span> → a | b</span></div>
+          <div class="cmp-set" id="cmpGp" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <p class="lab-note">先点「枚举」，再对比两边。每个串最多走 6 步、长度不超过 3。</p>
+    </div>
+  </div>
+
+  <div class="guess" data-guess id="guessG">
+    <h3>先猜一猜</h3>
+    <p>$G$ 与 $G'$ 哪个产生的串更多？</p>
+    <div class="guess-opts">
+      <button class="chip" data-ans="wrong">G 更多</button>
+      <button class="chip" data-ans="correct">G′ 更多</button>
+      <button class="chip" data-ans="wrong">一样多</button>
+    </div>
+    <button class="btn btn-sm" data-reveal="guessGReveal" aria-expanded="false">揭晓</button>
+    <p class="reveal" id="guessGReveal" hidden>正解：<strong>G′ 更多</strong>。$L(G)=\{0a1,1b0\}$，$L(G')=\{0a1,0b1,1a0,1b0\}$；多出的 $0b1$、$1a0$ 来自「$A$ 不看邻居」。<sup class="cite" data-cite="contextG"></sup><sup class="cite" data-cite="contextGprime"></sup></p>
+  </div>
+
+  <details class="source">
+    <summary>展开：为什么一个叫「有关」、一个叫「无关」</summary>
+    <div class="source-body">
+      <p>$G$：$S\to0A1\mid1A0$，$0A1\to0a1$，$1A0\to1b0$，$L(G)=\{0a1,1b0\}$。<sup class="cite" data-cite="contextG"></sup></p>
+      <p>$G'$：$S\to0A1\mid1A0$，$A\to a$，$A\to b$，$L(G')=\{0a1,0b1,1a0,1b0\}$。<sup class="cite" data-cite="contextGprime"></sup></p>
+      <p>在 $\alpha_{1}A\alpha_{2}\to\alpha_{1}\beta\alpha_{2}$ 中，$\alpha_{1},\alpha_{2}$ 就是变元 $A$ 的<strong>上下文</strong>；2 型文法的变元没有这个限制，随时可以替换。<sup class="cite" data-cite="contextWhy"></sup></p>
+    </div>
+  </details>
+</section>
+
+<section class="scene" data-scene="7" id="scene7">
+  <div class="scene-head">
+    <span class="num">07</span>
+    <div>
+      <h2>你答得上来吗</h2>
+      <p class="point">三道小题，检查四元组、句型/句子、乔姆斯基分型这三处最容易混的地方。</p>
+    </div>
+  </div>
+
+  <div data-quiz>
+    <div class="q" data-q>
+      <div class="qh">1. 产生式 $\alpha\to\beta$ 的左部 $\alpha$ 必须满足？</div>
+      <div class="opts">
+        <button class="opt" data-correct="true">至少含一个变元</button>
+        <button class="opt" data-correct="false">只能是一个变元</button>
+        <button class="opt" data-correct="false">可以全是终结符</button>
+      </div>
+      <div class="fb" hidden>左部 $\alpha\in(V\cup T)^{+}$，且至少有一个 $V$ 中的符号；所以 $ab\to cd$ 不合法。<sup class="cite" data-cite="grammarDef"></sup></div>
+    </div>
+    <div class="q" data-q>
+      <div class="qh">2. 句型与句子的区别是？</div>
+      <div class="opts">
+        <button class="opt" data-correct="false">推导步数不同</button>
+        <button class="opt" data-correct="true">是否全是终结符</button>
+        <button class="opt" data-correct="false">是否从 $S$ 出发</button>
+      </div>
+      <div class="fb" hidden>能从 $S$ 推出的都叫句型；其中 $\gamma\in T^{*}$（全是终结符）的才叫句子。<sup class="cite" data-cite="sentential"></sup></div>
+    </div>
+    <div class="q" data-q>
+      <div class="qh">3. $a^{n}b^{n}c^{n}$ 属于哪一型语言？</div>
+      <div class="opts">
+        <button class="opt" data-correct="false">3 型</button>
+        <button class="opt" data-correct="false">2 型</button>
+        <button class="opt" data-correct="true">1 型</button>
+      </div>
+      <div class="fb" hidden>它需要带上下文的搬运工（$cB\to Bc$ 等），是上下文有关语言；上下文无关文法产生不了它。<sup class="cite" data-cite="anbncn"></sup></div>
+    </div>
+    <div class="score" id="quizScore" aria-live="polite"></div>
+  </div>
+
+  <div class="callout good" style="margin-top:26px">
+    <b>带走三句话：</b>① 文法 = 四元组 $G=(V,T,P,S)$，产生式左部至少含一个变元。② 推导 = 找左部、换右部；从 $S$ 能推出的都叫句型，其中全是终结符的叫句子。③ 乔姆斯基谱系：0 ⊃ 1 ⊃ 2 ⊃ 3，限制越紧、语言越小。
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="ch3.html">下一章 · 正则语言 →</a>
+    <a class="btn" href="index.html">回到课程总览</a>
+  </div>
+</section>
+
+<footer style="padding:34px 0 60px;color:var(--muted);font-size:.78rem;border-top:1px dashed var(--line)">
+  依据王鑫老师《形式语言与自动机》第 2 章课件整理。点 <span class="cite" style="cursor:default">◈</span> 可看原文；例题、推导与定义以课件为准。
+</footer>
