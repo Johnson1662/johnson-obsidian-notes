@@ -44,7 +44,7 @@ def check(text):
             continue
         indent = len(ln) - len(ln.lstrip(" "))
         if BULLET.match(s):
-            depth = indent // 2
+            depth = indent // 4
             if depth > 2:
                 problems.append((i, f"嵌套 {depth} 层", s[:40] + "…"))
             body = BULLET.sub("", s)
