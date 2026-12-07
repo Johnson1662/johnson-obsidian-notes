@@ -4,11 +4,11 @@ filters:
 views:
   - type: table
     name: 全部提示词
-    order:
-      - note.分类
-      - note.目的
-      - note.提示词
-      - note.source
     groupBy:
-      property: note.分类
+      property: 分类
       direction: ASC
+    order:
+      - 分类
+      - 目的
+      - 提示词
+      - source
