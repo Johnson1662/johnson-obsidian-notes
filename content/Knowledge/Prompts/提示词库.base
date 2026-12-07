@@ -4,13 +4,16 @@ filters:
 views:
   - type: table
     name: 全部提示词
-    order:
-      - note.分类
-      - note.目的
-      - note.提示词
     groupBy:
-      property: note.分类
+      property: 分类
       direction: ASC
+    order:
+      - 分类
+      - 目的
+      - 提示词
+    sort:
+      - property: 分类
+        direction: ASC
   - type: table
     name: 待试用
     filters:
@@ -18,6 +21,6 @@ views:
         - file.hasProperty("提示词")
         - status.contains("to-try")
     order:
-      - note.分类
-      - note.目的
-      - note.提示词
+      - 分类
+      - 目的
+      - 提示词
