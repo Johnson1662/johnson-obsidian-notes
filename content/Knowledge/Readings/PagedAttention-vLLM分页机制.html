@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PagedAttention：vLLM 把分页机制搬进了大模型</title>
+<style>
+:root{
+  --bg:#fff;--fg:#181818;--fg2:#6a6a6a;--line:#e6e6e6;--card:#f6f7f9;
+  --accent:#0f62fe;--ok:#12a150;--warn:#d97706;--bad:#dc2626;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#111214;--fg:#e8e8e8;--fg2:#9a9aa0;--line:#2a2c30;--card:#1b1d21;--accent:#6ea8ff;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;}
+}
+body.dark{--bg:#111214;--fg:#e8e8e8;--fg2:#9a9aa0;--line:#2a2c30;--card:#1b1d21;--accent:#6ea8ff;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:calc(16px + var(--fs,0px))/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:780px;margin:0 auto;padding:40px 18px 90px}
+h1{font-size:1.6em;line-height:1.35;margin:.2em 0}
+h2{font-size:1.2em;margin:0 0 8px}
+section{margin:44px 0;padding-top:8px}
+p{margin:.7em 0}
+.meta{color:var(--fg2);font-size:.85em}
+.meta a{color:var(--accent);text-decoration:none}
+.kicker{color:var(--accent);font-weight:700;font-size:.85em;letter-spacing:.1em}
+sup.cite{cursor:pointer;color:var(--accent);font-weight:700;font-size:.72em;padding:0 2px}
+sup.cite::before{content:"["}sup.cite::after{content:"]"}
+code{background:var(--card);padding:1px 6px;border-radius:5px;font-size:.88em;font-family:"SF Mono",Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+pre code{background:none;padding:0}
+details{border:1px solid var(--line);border-radius:10px;margin:14px 0;background:var(--card)}
+details summary{cursor:pointer;padding:10px 16px;font-weight:600;color:var(--fg2);user-select:none}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .inner{padding:6px 18px 14px}
+button{font:inherit;cursor:pointer;background:var(--fg);color:var(--bg);border:none;border-radius:8px;padding:8px 16px;min-height:44px}
+button.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.blk{display:inline-block;padding:4px 10px;margin:3px;border-radius:6px;border:1.5px solid var(--accent);color:var(--accent);font-family:Menlo,monospace;font-size:.8em;background:transparent}
+.blk.free{border-style:dashed;border-color:var(--fg2);color:var(--fg2)}
+.blk.hit{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.blk.evict{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);text-decoration:line-through}
+.blk.new{border-color:var(--warn);color:var(--warn)}
+.guess{border:2px dashed var(--accent);border-radius:12px;padding:14px 18px;margin:18px 0}
+.guess .reveal{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.steps button{min-width:64px;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.steps button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:130px}
+.quiz label{display:block;margin:10px 0 4px;font-weight:600}
+.quiz .opt{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.quiz .opt.right{border-color:var(--ok);color:var(--ok)}
+.quiz .opt.wrong{border-color:var(--bad);color:var(--bad)}
+#pop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#pop .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;max-width:560px;padding:20px 24px;max-height:80vh;overflow:auto}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:8}
+#tools{position:fixed;top:10px;right:12px;display:flex;gap:6px;z-index:8}
+#tools button{min-height:36px;padding:4px 10px;font-size:.85em;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.hero-grid{grid-template-columns:1fr 1fr}}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.box h4{margin:0 0 8px;font-size:.9em;color:var(--fg2)}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="tools">
+  <button onclick="fs(-1)" title="字号-">A−</button>
+  <button onclick="fs(1)" title="字号+">A+</button>
+  <button onclick="toggleDark()" title="明暗切换">◐</button>
+</div>
+<main>
+<div class="kicker">READINGS · 推理优化</div>
+<h1>PagedAttention：vLLM 把分页机制搬进了大模型</h1>
+<div class="meta">整理自 B 站视频 <a href="https://www.bilibili.com/video/BV1go836fECf" target="_blank" rel="noopener">《PagedAttention帮vLLM把分页机制搬进大模型》</a> · 张司机在路上 · 2026-12-07 收录 · 角标 <sup class="cite" data-cite="intro"></sup> 可看原句</div>
+
+<section data-hero>
+  <div class="kicker">30 秒版</div>
+  <h2>vLLM 把显存当内存条来管理：KV cache 切成 16-token 的小块，哪里有空放哪里</h2>
+  <p>推理时显存有两大浪费：按最大长度预分配（<b>内部碎片</b>）和 freed 显存不连续（<b>外部碎片</b>）。PagedAttention 把操作系统几十年前发明的<b>分页</b>搬进显存——块固定大小、页表记账、链式哈希让相同前缀跨请求共享、refcount 防误删、空闲队列让退出请求的块"起死回生"。缓存命中以 512 递增的现象，根源就是它。</p>
+  <div class="hero-grid">
+    <div class="box"><h4>没有分页</h4>
+      <span class="blk free" style="min-width:180px">请求A 预分配 [██████░░░░░░] 大量浪费</span><br>
+      <span class="blk free" style="min-width:120px">空闲 0.6GB</span><span class="blk free" style="min-width:120px">空闲 0.4GB</span>
+      <p style="margin:6px 0 0;font-size:.85em;color:var(--fg2)">新请求需要连续 1GB → 放不进</p>
+    </div>
+    <div class="box"><h4>有分页</h4>
+      <span class="blk hit">块0</span><span class="blk hit">块1</span><span class="blk free">块2</span><span class="blk hit">块3</span><span class="blk free">块4</span>
+      <p style="margin:6px 0 0;font-size:.85em;color:var(--fg2)">逻辑连续 → 物理散落，页表记账；浪费最多一个块（16 token）</p>
+    </div>
+  </div>
+  <p style="font-size:.9em;color:var(--fg2)">往下 7 个场景：两个碎片 → 分页 → 管理结构 → 链式哈希 → 四时刻推演 → 两条铁律 → 自测。细节都在折叠层里，全部展开约等于视频完整信息量。</p>
+</section>
+
+<section data-scene="1">
+  <div class="kicker">场景 1 · 问题</div>
+  <h2>显存的两种浪费</h2>
+  <div data-guess>
+    <p>空闲显存加起来已经有 1GB，新请求需要连续 1GB——放得进去吗？</p>
+    <button class="ghost" onclick="reveal(this)">揭晓</button>
+    <p class="reveal" hidden>放不进。因为空闲区域<b>大小不一、彼此不连续</b>，找不到一块连续的 1GB——这就是<b>外部碎片</b><sup class="cite" data-cite="extfrag"></sup>。</p>
+  </div>
+  <p><b>内部碎片</b>：推理开始时不知道请求会生成多长，只能按最大上下文长度预分配，用不满的部分全浪费<sup class="cite" data-cite="intfrag"></sup>。</p>
+  <p><b>外部碎片</b>：按需分配后，释放的显存大小不一、不连续，总量够却放不下<sup class="cite" data-cite="extfrag"></sup>。</p>
+  <p>PagedAttention 的目标：<span class="hl">同时消灭这两类碎片</span>。而这个问题，操作系统几十年前就用<b>分页</b>解决了。</p>
+  <details><summary>背景补充：分页是怎么回事</summary><div class="inner">
+    <p>分页不要求程序整块塞进连续内存：① 地址空间切成固定大小的页；② 物理内存哪里有空位放哪里；③ 用一张页表把连续的虚拟地址映射到分散的物理页。PagedAttention 就是把这一整套搬到显存：一个 block 就是一页。</p>
+  </div></details>
+</section>
+
+<section data-scene="2">
+  <div class="kicker">场景 2 · 核心思想</div>
+  <h2>block 就是页，block table 就是页表</h2>
+  <p>视频例子里 block size = 4（vLLM 实际是 16 token）。点击逻辑块，看它落在哪个物理块：</p>
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+    <div><p style="margin:0 0 4px;color:var(--fg2);font-size:.85em">逻辑块（请求视角，连续）</p>
+      <span class="blk" onclick="mapTo(5,this)">逻辑0: ABCD</span>
+      <span class="blk" onclick="mapTo(0,this)">逻辑1: EFGH</span></div>
+    <div><p style="margin:0 0 4px;color:var(--fg2);font-size:.85em">物理块（显存视角，散落）</p>
+      <span id="m5" class="blk">物理块5</span><span id="m0" class="blk">物理块0</span><span id="m2" class="blk free">物理块2</span><span id="m3" class="blk free">物理块3</span></div>
+  </div>
+  <p id="mapOut" style="color:var(--fg2);font-size:.9em">↑ 点击上面的逻辑块试试</p>
+  <p>逻辑上连着的块，物理上散落在任何地方——这就是分页的好处：<span class="hl">所有块一样大，任何空闲块都能给任何请求用</span>。唯一的浪费在一个块内部，任何提示词最多浪费一个 block（16 token），几乎可忽略<sup class="cite" data-cite="paging"></sup>。</p>
+</section>
+
+<section data-scene="3">
+  <div class="kicker">场景 3 · 数据结构</div>
+  <h2>vLLM 怎么记账</h2>
+  <p>vLLM 启动时一次性把显存切成物理 block，空闲块串成双向链表 <code>free block queue</code>：要用从队头取，用完还回去。链表节点是 <b>KVCacheBlock</b> 对象，四个字段<sup class="cite" data-cite="kvblock"></sup>：</p>
+  <div class="hero-grid">
+    <div class="box"><h4>block_id</h4>对应物理块的编号</div>
+    <div class="box"><h4>refcount</h4>有几个请求正在用它</div>
+    <div class="box"><h4>block_hash</h4>该块的前缀哈希（复用的钥匙）</div>
+    <div class="box"><h4>prev / next</h4>把空闲块串成双向链表</div>
+  </div>
+  <p>两个容易忽略的细节：空闲链表存在 <b>CPU 内存</b>里（只是记账），真实物理块在 <b>GPU 显存</b>里；一个物理块是贯穿 L 层 decoder 的"柱子"——每层都要独立一套 KV cache，同一 block_id 在每层都是同一位置的切片<sup class="cite" data-cite="layers"></sup>。</p>
+  <details><summary>展开：物理块的张量形状与显存公式</summary><div class="inner">
+    <p>每个物理 block 是一个张量，shape = <code>2 × block_size × num_kv_heads × head_dim</code>（2 = K 和 V 各一份）。</p>
+    <pre><code>KV cache 总显存
+= L × num_blocks × block_size × 2 × num_kv_heads × head_dim</code></pre>
+    <p>就是常规 KV cache 公式，只是"总 token 长度"被改写成 <code>num_blocks × block_size</code>，原理一样。</p>
+  </div></details>
+</section>
+
+<section data-scene="4">
+  <div class="kicker">场景 4 · 复用的钥匙</div>
+  <h2>链式哈希：前缀一致才能命中</h2>
+  <div data-guess>
+    <p>两个 block 的哈希值相同，能断定什么？</p>
+    <button class="ghost" onclick="reveal(this)">揭晓</button>
+    <p class="reveal" hidden>该块<b>以及它的整个前缀</b>都完全一致——因为哈希是链式的，block N 的哈希里已经揉进了第 1 到第 N 个块的全部 token<sup class="cite" data-cite="chainhash"></sup>。前缀一致 = 提示词缓存可复用。</p>
+  </div>
+  <pre><code>hash(N) = H( hash(N-1) + block_N 的所有 token )</code></pre>
+  <p>配合两个全局结构<sup class="cite" data-cite="maps"></sup>：</p>
+  <ul>
+    <li><b>block_hash_to_block_map</b>：哈希 → KVCacheBlock，全局唯一、所有请求共用。新请求算哈希查表，命中即知"这个前缀算过了、结果在哪个物理块"。</li>
+    <li><b>block table</b>（代码里 <code>request_to_blocks</code>）：每个请求一份，逻辑块 → 物理块的映射。</li>
+  </ul>
+</section>
+
+<section data-scene="5">
+  <div class="kicker">场景 5 · 实战推演</div>
+  <h2>四个时刻，看块的生命周期</h2>
+  <p>block size=4，哈希记号取"整个前缀的开头和结尾各两个 token"（如前缀 ABCD…L 记作 ABKL）。点时刻看状态：</p>
+  <div class="steps" id="tsteps">
+    <button class="on" onclick="t(0)">时刻0</button><button onclick="t(1)">时刻1</button><button onclick="t(2)">时刻2</button><button onclick="t(3)">时刻3</button><button onclick="t(4)">时刻4</button>
+  </div>
+  <div class="stage" id="tstage"></div>
+  <div data-guess>
+    <p>先猜：一个请求结束、块被放回空闲队列后，它的 KV cache 数据和哈希记录会怎么样？</p>
+    <button class="ghost" onclick="reveal(this)">揭晓</button>
+    <p class="reveal" hidden><b>都不动。</b>回到空闲队列 ≠ 作废：显存里的数据还在、哈希表记录还在，只是标记"没人用"。在块被真正重新分配之前，相同前缀来了照样命中<sup class="cite" data-cite="reuse"></sup>。</p>
+  </div>
+</section>
+
+<section data-scene="6">
+  <div class="kicker">场景 6 · 两条铁律</div>
+  <h2>容易漏掉的两个细节</h2>
+  <p><b>① 只对装满的块计算哈希。</b>当前提示词的最末尾块随时会被 decode 输出填满，所以它不算哈希、填满时再算<sup class="cite" data-cite="fullhash"></sup>。</p>
+  <div data-guess>
+    <p>哈希表的记录什么时候才会被删除（evict）？</p>
+    <button class="ghost" onclick="reveal(this)">揭晓</button>
+    <p class="reveal" hidden><b>只有当一块物理显存被重新分配出去、旧内容真的要被覆盖时</b>，对应哈希记录才失效。不是定时清理，也不是缓存过期<sup class="cite" data-cite="evict"></sup>。推演里 2 号块（ABKL）被拿去装四个 Q 的那一刻，ABKL 才被换成 ABQQ。</p>
+  </div>
+</section>
+
+<section data-scene="7">
+  <div class="kicker">自测</div>
+  <h2>你答得上来吗</h2>
+  <div data-quiz>
+    <div class="quiz">
+      <label>1. vLLM 里缓存命中以 512 为单位递增，根源是？</label>
+      <button class="opt" data-a="0">GPU 显存带宽按 512 对齐</button>
+      <button class="opt" data-a="1">提示词被切成固定长度的块，前缀判断和 KV cache 计算都以块为单位</button>
+      <button class="opt" data-a="2">512 是 vLLM 的默认 batch size</button>
+      <p class="explain" hidden>对。切块之后所有前缀判断与 KV cache 计算都按块进行<sup class="cite" data-cite="intro"></sup>。</p>
+    </div>
+    <div class="quiz">
+      <label>2. 请求二的前两块命中缓存后，vLLM 做了什么？</label>
+      <button class="opt" data-a="0">把命中块的 KV cache 复制一份给请求二</button>
+      <button class="opt" data-a="1">不复制不重算，refcount+1 后直接读结果</button>
+      <button class="opt" data-a="2">重新计算这两块，反正很快</button>
+      <p class="explain" hidden>对。计算结果已在物理块里，refcount 1→2 表示两个请求共用<sup class="cite" data-cite="t1"></sup>。</p>
+    </div>
+    <div class="quiz">
+      <label>3. 一块显存"回到空闲队列"之后，下列哪件事是<b>不会</b>立即发生的？</label>
+      <button class="opt" data-a="1">哈希表里它的记录被立刻删除</button>
+      <button class="opt" data-a="0">它可以被分配给未来的请求</button>
+      <button class="opt" data-a="2">它的 KV cache 数据仍留在显存里，相同前缀来了还能命中</button>
+      <p class="explain" hidden>对。删除（evict）只发生在块被重新分配、旧内容被覆盖的那一刻<sup class="cite" data-cite="evict"></sup>。</p>
+    </div>
+  </div>
+  <details open><summary>一段话总结</summary><div class="inner">
+    <p>PagedAttention 把 KV cache 切成能分页、能映射、能共享的固定小块：<b>物理块</b>是格子，<b>哈希表</b>让请求按内容找到同一块显存，<b>refcount</b> 保证共享不被误删，<b>空闲队列</b>让退出请求的块还能被捞回来复用。四件事合起来极大提高显存利用效率——这正是 vLLM 高并发服务的基础<sup class="cite" data-cite="summary"></sup>。</p>
+  </div></details>
+</section>
+
+<p class="meta">完整讲解以原视频为准：<a href="https://www.bilibili.com/video/BV1go836fECf" target="_blank" rel="noopener">bilibili.com/video/BV1go836fECf</a></p>
+</main>
+
+<div id="pop" onclick="if(event.target===this)popClose()">
+  <div class="card"><div id="popBody"></div><button onclick="popClose()" style="margin-top:14px">关闭</button></div>
+</div>
+
+<script>
+const SOURCES={
+  intro:{loc:"开头",q:"缓存命中都是以512为单位递增的…提示词在给到大模型之前，会被切分成固定长度个token为一块，然后所有的前缀判断和KV cache的计算，都是以一个块一个块为单位进行的",zh:"切块导致按块命中，这正是 PagedAttention"},
+  intfrag:{loc:"问题段",q:"给每个请求都按最大的上下文长度预分配显存…没用到的那部分显存就被浪费了，所以这样的浪费就叫内部碎片",zh:"按最大长度预分配造成内部碎片"},
+  extfrag:{loc:"问题段",q:"空闲的显存加起来已经有1GB了，但是因为找不到一块连续的1GB空间，新的请求进来以后，我们还是放不进去",zh:"不连续空闲区导致外部碎片"},
+  paging:{loc:"分页段",q:"block size等于四…中间这张block table就是页表…逻辑上连着的块，物理上可以散落在任何地方",zh:"block=页，block table=页表；vLLM 实际 16 token/块"},
+  kvblock:{loc:"数据结构段",q:"block id…refcount它记录了现在有几个请求正在使用它…block cache这个块对应的前缀哈希…prev和next两个指针把空闲块串成这个列表",zh:"KVCacheBlock 四字段"},
+  layers:{loc:"显存结构段",q:"一个物理块其实是贯穿于所有层的，一根柱子一样的…shape是2乘以block size再乘以number of k v heads再乘以head dim",zh:"物理块贯穿 L 层；2=K/V"},
+  chainhash:{loc:"链式哈希段",q:"第N个block的哈希值是等于第N减一个block的哈希值，再加上第N个block里面所有的token放在一起，最后再做一下哈希",zh:"链式哈希：前缀一致才可复用"},
+  maps:{loc:"数据结构段",q:"block hash to block map它是一个全局唯一的表，所有请求共用…block table代码里叫做request to blocks",zh:"两个全局/每请求结构"},
+  t1:{loc:"时刻一",q:"前两个块的哈希已经在这个表里面了…不用重新分配，也不用复制他们的kv cache…refcount从1加到2",zh:"命中=不复制不重算"},
+  reuse:{loc:"时刻二/三",q:"回到了空闲队列并不等于作废，这几块物理显存里的KV cache数据还在，哈希表里的记录也还在",zh:"空闲≠作废"},
+  fullhash:{loc:"时刻一",q:"有一个规则是我们只对装满的块计算哈希",zh:"末尾未满块不算哈希"},
+  evict:{loc:"时刻四",q:"旧的数据会被覆盖，所以哈希表里ABKL这条数据就无效了，所以才在这一刻要被evict驱逐…驱逐不是定时清理，也不是缓存过期",zh:"evict 只发生在覆盖时"},
+  summary:{loc:"总结段",q:"把KV cache切成能分页、能映射、能共享的块…极大的提高大模型推理时的显存利用效率",zh:"四组件总结"}
+};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const motionOK=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches;
+// 明暗
+function toggleDark(){document.body.classList.toggle("dark");store.set("pa-dark",document.body.classList.contains("dark")?"1":"")}
+if(store.get("pa-dark")==="1")document.body.classList.add("dark");
+// 字号
+let fsi=+(store.get("pa-fs")||0);
+function applyFs(){document.documentElement.style.setProperty("--fs",fsi+"px");store.set("pa-fs",fsi)}
+function fs(d){fsi=Math.max(-2,Math.min(4,fsi+d));applyFs()}
+applyFs();
+// 出处弹窗
+function popShow(id){const s=SOURCES[id];if(!s)return;
+  $("#popBody").innerHTML=`<div class="kicker">视频原句 · ${s.loc}</div><blockquote style="border-left:3px solid var(--accent);margin:10px 0;padding:4px 14px;color:var(--fg2)">${s.q}</blockquote><p style="margin:6px 0"><b>转述：</b>${s.zh}</p><p style="font-size:.85em;color:var(--fg2)">出处：<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1go836fECf">原视频</a>（${s.loc}）</p>`;
+  $("#pop").style.display="flex"}
+function popClose(){$("#pop").style.display="none"}
+$$("sup.cite").forEach(el=>el.onclick=()=>popShow(el.dataset.cite));
+addEventListener("keydown",e=>{if(e.key==="Escape")popClose()});
+// 猜再看
+function reveal(btn){btn.nextElementSibling.hidden=false;btn.hidden=true}
+// 场景2 映射
+function mapTo(phys,el){["m5","m0","m2","m3"].forEach(id=>{const n=document.getElementById(id);n.classList.remove("hit")});
+  const n=document.getElementById("m"+phys);n.classList.add("hit");
+  $("#mapOut").innerHTML=`逻辑块落在 <b>物理块${phys}</b>——逻辑连续，物理散落，block table 负责记账。`;}
+// 场景5 推演
+const T=[
+ {h:"时刻 0 · 请求一（12 token A…L）",b:`<span class="blk">块0 ABCD</span><span class="blk">块1 ABGH</span><span class="blk">块2 ABKL</span><br><span class="blk free">块3 空闲</span><span class="blk free">块4 空闲</span>
+  <p>map 为空，三块全 miss → 分配 0/1/2，refcount=1，全部 prefill。request_to_blocks=[0,1,2]。</p>`},
+ {h:"时刻 1 · 请求二（前缀相同 + XYZ）",b:`<span class="blk hit">块0 ABCD ✓</span><span class="blk hit">块1 ABGH ✓</span><span class="blk new">块2 (3token,未满,无哈希)</span><span class="blk free">块3 空闲</span>
+  <p>前两块命中：不复制不重算，refcount 1→2；只分配块3 并重算它。<b>只对装满的块算哈希</b>。</p>`},
+ {h:"时刻 2 · 请求一结束",b:`<span class="blk hit">块0 ref=1(请求二用)</span><span class="blk hit">块1 ref=1</span><span class="blk free">块2 ref=0 → 回队列</span><span class="blk">块3 ref=1</span>
+  <p>块2 回到空闲队列，但哈希表里 ABKL→块2 <b>原样保留</b>：数据还在显存里，相同前缀还能命中。</p>`},
+ {h:"时刻 3 · 请求二结束",b:`<span class="blk free">块0 ref=0</span><span class="blk free">块1 ref=0</span><span class="blk free">块2 ref=0</span><span class="blk free">块3 ref=0</span>
+  <p>全部回队列，哈希表一条没删——回到空闲队列 ≠ 作废。</p>`},
+ {h:"时刻 4 · 请求三（A–H + PPPP QQQQ）",b:`<span class="blk hit">块0 ABCD ✓ 从队列摘出</span><span class="blk hit">块1 ABGH ✓ 从队列摘出</span><span class="blk evict">块2 ABKL 被覆盖 → evict</span><span class="blk new">块3 ABPP 重算</span><span class="blk new">块2→ABQQ 重算</span>
+  <p>命中的 0/1 从空闲队列直接摘出复用（结果还在显存）；miss 的两块重新分配。2 号块旧内容被覆盖的瞬间，ABKL 记录才被 evict 换成 ABQQ。request_to_blocks=[0,1,3,2]，只重算后两块。</p>`}
+];
+let ti=0;
+function t(i){ti=i;$$(".steps button").forEach((b,j)=>b.classList.toggle("on",j===i));
+  $("#tstage").innerHTML=`<h4 style="margin:4px 0 10px">${T[i].h}</h4>${T[i].b}`;}
+t(0);
+// 自测
+$$(".quiz").forEach(q=>{q.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  q.querySelectorAll(".opt").forEach(x=>{x.disabled=true;x.classList.remove("right","wrong")});
+  const right=b.dataset.a==="1";
+  b.classList.add(right?"right":"wrong");
+  if(!right)q.querySelector(`.opt[data-a="1"]`).classList.add("right");
+  q.querySelector(".explain").hidden=false;});});
+// 进度
+addEventListener("scroll",()=>{const h=document.documentElement;$("#bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";store.set("pa-y",h.scrollTop)},{passive:true});
+const sy=+(store.get("pa-y")||0);if(sy>400)setTimeout(()=>scrollTo({top:sy,behavior:motionOK()?"smooth":"auto"}),300);
+</script>
+</body>
+</html>
