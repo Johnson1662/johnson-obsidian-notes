@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PagedAttention：vLLM 是怎么把分页机制搬进大模型的</title>
+<style>
+  :root { --fg:#181818; --fg2:#6a6a6a; --bg:#ffffff; --accent:#0f62fe; --code-bg:#f6f7f9; --border:#e6e6e6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:26px; line-height:1.4; margin:8px 0 4px; }
+  .meta { color:var(--fg2); font-size:14px; margin-bottom:36px; }
+  .meta a { color:var(--accent); text-decoration:none; }
+  h2 { font-size:20px; margin-top:48px; padding-top:20px; border-top:1px solid var(--border); }
+  p { margin:14px 0; }
+  b, strong { font-weight:650; }
+  .hl { background:linear-gradient(transparent 60%, #ffe58f 60%); font-weight:600; }
+  code { background:var(--code-bg); padding:2px 6px; border-radius:4px; font-size:14px; font-family:"SF Mono",Menlo,Consolas,monospace; }
+  pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:16px; overflow-x:auto; }
+  pre code { background:none; padding:0; }
+  .diagram { background:var(--code-bg); border:1px solid var(--border); border-radius:10px; padding:20px; margin:20px 0; font-size:13px; }
+  .diagram h4 { margin:0 0 12px; font-size:14px; color:var(--fg2); font-weight:600; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  .blk { padding:6px 12px; border-radius:6px; border:1.5px solid var(--accent); color:var(--accent); font-family:monospace; font-size:12px; background:#fff; }
+  .blk.free { border-color:#bbb; color:#888; border-style:dashed; }
+  .blk.hit { border-color:#12a150; color:#12a150; background:#f0fbf4; }
+  .arrow { color:var(--fg2); }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:14px; }
+  th, td { border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--code-bg); font-weight:600; }
+  .t0 { color:var(--fg2); font-size:13px; letter-spacing:.06em; font-weight:700; margin-top:28px; }
+  ul { padding-left:22px; } li { margin:6px 0; }
+  .sum { background:#f0f7ff; border:1px solid #d5e5fb; border-radius:10px; padding:20px 24px; margin-top:24px; }
+  .sum ul { margin:8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>PagedAttention：vLLM 是怎么把分页机制搬进大模型的</h1>
+<div class="meta">整理自 B 站视频 · <a href="https://www.bilibili.com/video/BV1go836fECf" target="_blank">《PagedAttention帮vLLM把分页机制搬进大模型》</a> · 张司机在路上 · 2026-12-07 收录</div>
+
+<p>之前在 Codex 的视频里发现过一个现象：缓存命中都是以 <b>512 为单位递增</b>的。原因在于，提示词在送进大模型之前，会被切分成固定长度、若干个 token 为一块的单元，所有的前缀判断和 KV cache 的计算，都是以一个块一个块为单位进行的。</p>
+<p>这个机制有一个更响亮的名字：<span class="hl">PagedAttention</span>。这期视频详细讲解它在 vLLM 里是如何工作的。</p>
+
+<h2>要解决的两个显存问题</h2>
+<p><b>内部碎片（Internal fragmentation）</b>：推理刚开始时，我们往往不知道一个请求最终会生成多长，所以最朴素的做法是给每个请求都按最大上下文长度预分配显存。但很多请求其实用不到这么多，没用到的那部分显存就被浪费了。</p>
+<p><b>外部碎片（External fragmentation）</b>：另一些做法按需分配不同大小的显存，但随着请求不断结束、显存不断释放，显存里会出现很多大小不一、彼此不连续的空闲区域。比如空闲显存加起来已经有 1GB，但因为找不到一块<b>连续</b>的 1GB 空间，新请求进来还是放不进去。</p>
+<p>PagedAttention 的核心目的，就是<span class="hl">同时解决这两类碎片问题</span>。</p>
+
+<h2>操作系统几十年前就解决了：分页</h2>
+<p>这个问题 OS 早就给出过答案——<b>paging（分页）</b>。分页并不要求程序整块塞进连续内存，而是：① 把地址空间切成固定大小的页；② 物理内存哪里有空位就放哪里；③ 用一张<b>页表</b>把程序看到的连续虚拟地址，映射到真实但分散的物理页上。</p>
+<p>PagedAttention 就是把这一整套搬到显存上：<b>一个 block 就是一页</b>。视频例子里 block size = 4（实际 vLLM 通常是 16 个 token）。中间那张 block table 就是页表，记录每个逻辑块落到哪个物理块上——比如 ABCD 落在 block 5，EFGH 落在 block 0，两边编号毫无关系：</p>
+
+<div class="diagram">
+  <h4>逻辑块 → 物理块（block table 就是页表）</h4>
+  <div class="row">
+    <span class="blk">逻辑块0: ABCD</span><span class="arrow">→</span><span class="blk">物理块5</span>
+    <span class="blk">逻辑块1: EFGH</span><span class="arrow">→</span><span class="blk">物理块0</span>
+  </div>
+  <p style="margin:10px 0 0;color:var(--fg2)">逻辑上连着的块，物理上可以散落在任何地方。所有块一样大，任何空闲块都能给任何请求用，"空闲太小塞不下"的碎片消失了。唯一的浪费在一个块内部：任何提示词最多浪费一个 block（16 token），几乎可忽略。</p>
+</div>
+
+<h2>vLLM 如何管理物理显存</h2>
+<p>vLLM 启动时一次性把物理显存切成一个一个物理 block，所有空闲块串成一条<b>双向链表</b>：<code>free block queue</code>。要用从链头取，用完还回去。链表每个节点是一个 <b>KVCacheBlock 对象</b>——物理块的元数据，四类信息：</p>
+<table>
+  <tr><th>字段</th><th>作用</th></tr>
+  <tr><td><code>block_id</code></td><td>对应的物理块编号</td></tr>
+  <tr><td><code>refcount</code></td><td>当前有几个请求正在使用它</td></tr>
+  <tr><td><code>block_hash</code></td><td>该块对应的前缀哈希（用于复用判断）</td></tr>
+  <tr><td><code>prev / next</code></td><td>两个指针，把空闲块串成链表</td></tr>
+</table>
+<p>注意：空闲块列表存在 <b>CPU 内存</b>里（管理用），真实物理块在 <b>GPU 显存</b>里。</p>
+<p>物理块在最顶层先分成 <b>L 层</b>——Transformer 有 L 层 decoder，每层都需要独立的一套 KV cache，所以一个物理块是贯穿所有层的、像一根柱子：block_id=2 在每一层里都是同一个位置的切片。横着看，每层有 <code>num_blocks</code> 个物理块。每个物理 block 是一个张量，shape：</p>
+<pre><code>2 × block_size × num_kv_heads × head_dim</code></pre>
+<p>整个 KV cache 显存占用 = L × num_blocks × block_size × 2 × num_kv_heads × head_dim——就是上一期那个公式，只是总 token 长度被改写成 <code>num_blocks × block_size</code>，原理一样。</p>
+
+<h2>链式哈希：前缀复用的钥匙</h2>
+<p>block_hash 怎么算？<b>链式哈希</b>，公式很简单：</p>
+<pre><code>hash(N) = H( hash(N-1) + block_N 的所有 token )</code></pre>
+<p>所以哈希是"链式"的：block N 的哈希里已经包含了从第 1 个到第 N 个 block 全部 token 的信息。于是<b>两个 block 哈希相同 → 该块及其整个前缀完全一致</b>——而前缀一致正是提示词缓存能复用的前提。</p>
+<p>运行还需要两个数据结构：</p>
+<ul>
+  <li><b>block_hash_to_block_map</b>：哈希 → KVCacheBlock 的 map，全局唯一、所有请求共用。新请求按内容算哈希查表，命中就知道这个前缀已被算过、结果在显存哪个位置。</li>
+  <li><b>block table</b>（代码里叫 <code>request_to_blocks</code>）：每个请求一份，记录它的逻辑块 → 物理块映射。</li>
+</ul>
+
+<h2>完整运行过程：四个时刻</h2>
+
+<div class="t0">时刻 0 · 第一个请求</div>
+<p>提示词 12 个 token（A…L），切成三个逻辑块，哈希为 ABCD / ABGH / ABKL（取整个前缀的开头和结尾各两个 token 表示）。map 为空，全部 miss → 从队列连取三个物理块（0、1、2），refcount 都为 1，三块 KV 都要跑 prefill。</p>
+
+<div class="t0">时刻 1 · 第二个请求（前缀命中）</div>
+<p>前 8 个 token 与请求一相同，后面接 XYZ。前两块哈希命中（ABCD / ABGH），这两块<b>不用重新分配、不用复制 KV cache</b>，直接用 0、1 号物理块；第三块只有 3 个 token——这里有个规则：<span class="hl">只对装满的块计算哈希</span>（末尾块随时会被 decode 填满，填满时再算）。新分配 block 3，request_to_blocks = [0, 1, 3]，前两块 refcount → 2。</p>
+<p>新请求的处理原则：<b>哈希命中的块不复制、不重算，refcount+1 直接读结果；只有重新分配物理块时才实际重算。</b></p>
+
+<div class="t0">时刻 2 · 请求结束，但结果不作废</div>
+<p>请求一跑完，0/1/2 号块 refcount 各减一。0、1 号还被请求二占着（仍是 1），不能动；2 号减到 0，回收、插回 free block queue。</p>
+<p><span class="hl">但 block_hash_to_block_map 里的数据一点没变</span>——ABKL → 2 号块的记录还在。含义：2 号块可以被重新分配，但它的计算结果还在显存里，未来谁的前缀哈希对得上，直接用，不重算。</p>
+
+<div class="t0">时刻 3 · 全部结束</div>
+<p>请求二结束，0/1/3 号 refcount 归零，一起回到空闲队列，哈希表三条记录一条没删。<b>回到空闲队列 ≠ 作废</b>：数据还在、记录还在，只是标记为"没人用、可被拿走"；在被覆盖之前，相同前缀照样命中。</p>
+
+<div class="t0">时刻 4 · 命中"起死回生" + 驱逐</div>
+<p>第三个请求：前 8 个 token 还是 A–H，后面接 4 个 P、4 个 Q，共 4 块。哈希：前两个命中（ABCD/ABGH），后两个新（ABPP/ABQQ）。</p>
+<p>命中的 0、1 号块此刻就在空闲队列里、refcount=0——但结果仍有效：vLLM 直接把它们<b>从队列里摘出来</b>，refcount 置回 1，这两块一个数都不用重算。后两块 miss，从队头取 3 号和 2 号。</p>
+<p>关键情况：2 号块原来存的是 ABKL，现在要被拿去装四个 Q，旧数据被覆盖，于是 <b>ABKL 这条哈希记录在这一刻被 evict</b>，换成 ABQQ。也就是说——<b>驱逐不是定时清理、不是缓存过期；只有当一块物理显存被重新分配、旧内容真的要被覆盖时，对应哈希记录才失效。</b></p>
+<p>最终 request_to_blocks = [0, 1, 3, 2]，只有后两块需要重算。</p>
+
+<div class="sum">
+  <h4 style="margin:0 0 8px">总结</h4>
+  <ul>
+    <li><b>物理块</b>：把 KV cache 切成能分页、能映射、能共享的固定小格子</li>
+    <li><b>哈希表</b>：让不同请求按内容找到同一块显存（链式哈希保证前缀一致）</li>
+    <li><b>refcount</b>：保证共享时不会被误删</li>
+    <li><b>空闲队列</b>：让已结束的块还能被下一个请求捞回来复用</li>
+  </ul>
+  <p style="margin:10px 0 0">四件事合起来，极大提高了大模型推理时的显存利用效率——这正是 vLLM 能高并发服务的基础。</p>
+</div>
+
+</main>
+</body>
+</html>
