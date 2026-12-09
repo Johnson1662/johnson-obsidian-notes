@@ -5,9 +5,6 @@ source: https://github.com/komako-workshop/stringers
 added: 2026-12-08
 platform: x
 ---
-
-# Stringers：海外独立 App 开发全流程开源 Skill + MCP
-
 > 整理自 X `@stringers_cn`（[原帖](https://x.com/stringers_cn/status/2129854717132247540)）与官方仓库 [komako-workshop/stringers](https://github.com/komako-workshop/stringers)（MIT 协议）。
 
 针对用 AI 做海外移动端 App（SwiftUI / Expo / Flutter）时容易出现的“拍脑袋找需求、AI 模板脸、付费墙乱定价、提审被拒”问题，Stringers 把 7 个环节的实测素材、扫描器与商业数据库打包进了同一个 Skill + MCP 工具栈：

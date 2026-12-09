@@ -6,9 +6,7 @@ platform: x / xiaohongshu
 author: Greg Isenberg（经小红书 W的产品历险记 推荐）
 status: to-try
 ---
-
-# AI 智能体实战指南：用 7 步把普通大模型搭成高产出工作系统
-
+AI 智能体实战指南：用 7 步把普通大模型搭成高产出工作系统。
 > 整理自 Greg Isenberg 长文《How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)》（[X 原文](https://x.com/gregisenberg/status/2128546860163879229)）及小红书「W的产品历险记」笔记。文中附带的英文提示词均完整保留，可直接复制使用。
 
 大多数人每天用 AI 只发挥了不到一成的能力——原因不在模型，而在于模型周围缺少一套固定基础设施：**清晰的派活简报、纯文本记忆、可复用技能、量化评测、审美标准、多代理分工与定时巡检**。把这七块用普通文件和 Markdown 搭起来，就算过几个月换了新模型或新客户端，整套工作流也能无缝迁移。

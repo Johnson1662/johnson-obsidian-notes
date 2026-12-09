@@ -4,9 +4,7 @@ added: 2026-12-07
 source: https://www.bilibili.com/video/BV1icfJB8EkK
 platform: bilibili
 ---
-
-# 一个可以自我进化的 AI 工具（开源项目盘点 第127期）
-
+一个可以自我进化的 AI 工具（开源项目盘点 第127期）。
 一款主打"自我进化"的开源 AI agent 工具（视频字幕未报工具名，仓库看视频简介/评论区）。
 
 - **演示视频**：https://www.bilibili.com/video/BV1icfJB8EkK

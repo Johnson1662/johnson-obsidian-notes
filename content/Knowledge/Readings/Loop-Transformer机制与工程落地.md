@@ -6,9 +6,6 @@ platform: bilibili
 author: RZ的AI收藏夹
 status: to-watch
 ---
-
-# Loop Transformer：不加参数、不写草稿，让同一套权重多跑几轮
-
 > 整理自 B 站视频《5分钟带你深入浅出 Loop Transformer》（RZ的AI收藏夹），[原视频](https://www.bilibili.com/video/BV1DYkozNEgY)。
 
 ## 从一个“暗想改错”的实测说起

@@ -6,9 +6,7 @@ platform: xiaohongshu
 author: 恶魔（经小红书 jrishpapi 分享）
 status: to-try
 ---
-
-# 用 Codex + Obsidian 在 1 小时内摸透一个陌生行业（5 步建库流）
-
+用 Codex + Obsidian 在 1 小时内摸透一个陌生行业（5 步建库流）。
 > 整理自小红书「jrishpapi」（原图署名「恶魔」），[原帖](https://www.xiaohongshu.com/explore/6b0ee129000000002c0392da)。整套流程的本质是**把零散搜索变成 Obsidian 可持久化的结构化行业操作系统（Industry OS）**。
 
 刚切入一个陌生赛道时，不要一上来就盯着单个产品或单篇文章看，而是用 Codex 按「搭骨架 → 拆同行变现 → 摸内容生态 → 画知识地图 → 设自动监控」五步，把行业地图直接在 Obsidian 里搭起来。

@@ -5,9 +5,6 @@ source: https://github.com/google/elephant-goldfish-model
 added: 2026-12-08
 platform: x / xiaohongshu
 ---
-
-# Elephant-Goldfish Model (EGM)：Google 开源的规格驱动设计与零上下文评审插件
-
 > 整理自 X `@huang18825`（[原帖](https://x.com/huang18825/status/2130115723750216147)）、小红书 `野生ai课代表` 与官方仓库 [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model)。
 
 在 Antigravity 里直接让模型顺着对话起草方案并开写，模型很容易顺从上下文里的预设假设一路猛夸「思路很稳」，写完几百行代码才发现底层架构有硬伤。**Elephant-Goldfish Model (EGM)** 把「有记忆的设计」和「失忆的审查」拆开，用来解决这个老毛病：

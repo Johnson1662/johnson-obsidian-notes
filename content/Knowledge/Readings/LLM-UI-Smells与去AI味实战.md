@@ -6,9 +6,6 @@ platform: x
 author: 海明Dev（整理自 HN #50783703）
 status: to-try
 ---
-
-# LLM UI Smells：为什么 AI 写的前端总有一股塑料味，以及 8 条改法
-
 > 整理自 X `@10xmylife` 对 Hacker News 热帖《LLM UI Smells & How to Avoid Them》（HN #50783703，741 分 / 283 评论，[源 Gist](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)）的拆解与图解，[原帖](https://x.com/10xmylife/status/2129897401385398582)。
 
 借用软件工程里「Code Smell」的概念，**LLM UI Smell** 指的是那种不需要看源码、扫一眼界面就能认出是 AI 自动驾驶生成的视觉套路。这不只是审美问题，而是三个训练与推理机制共同作用的结果。

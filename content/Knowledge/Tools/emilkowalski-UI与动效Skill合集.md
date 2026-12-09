@@ -8,9 +8,6 @@ status: to-try
 source: https://www.xiaohongshu.com/discovery/item/6b16626e000000002501fa6e
 added: 2026-12-08
 ---
-
-# emilkowalski UI 与苹果级动效 Skill 合集
-
 AI 写出的页面常常布局工整却透着廉价感，问题往往卡在交互细节和过渡动效上——比如点击毫无反馈、弹窗生硬跳出、或过渡阻尼与物理直觉不符。Sonner 与 Vaul 作者 Emil Kowalski 将大厂设计工程经验与苹果交互动效原则（曲线选择、手势阻尼、状态编排、布局抖动消除）系统化开源成了这组 Agent Skill（MIT 协议，GitHub 61.4k★）。
 
 - 开源仓库：[emilkowalski/skills](https://github.com/emilkowalski/skills)

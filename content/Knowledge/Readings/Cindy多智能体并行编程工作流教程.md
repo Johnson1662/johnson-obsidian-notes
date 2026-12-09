@@ -5,9 +5,6 @@ added: 2026-12-07
 platform: x
 author: ZacharyZhang
 ---
-
-# Cindy 全自动多智能体并行编程工作流
-
 > 整理自 ZacharyZhang 的教程（2026-12-06 更新版），[博客原文（中英双语 + prompt）](https://zacharyzhang.com/blog/multi-agent-workflow)、[X 帖](https://x.com/ZacharyZhang/status/2129756931795353737)。内容覆盖原文全部讲解。
 
 ## 为什么重做：Goal 模式的坑

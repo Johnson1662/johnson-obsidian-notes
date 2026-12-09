@@ -5,9 +5,6 @@ added: 2026-12-07
 platform: bilibili
 author: 浙大猫学长
 ---
-
-# 词元不应该只是一次性消费品：Motion Face 与动效 remix
-
 > 整理自 B 站视频《词元不应该只是一次性消费品》（浙大猫学长，2 分 21 秒），[原视频](https://www.bilibili.com/video/BV1mday6sEbi)。内容覆盖视频全部讲述。
 
 ## 起点：GPT-6 不适合干这个

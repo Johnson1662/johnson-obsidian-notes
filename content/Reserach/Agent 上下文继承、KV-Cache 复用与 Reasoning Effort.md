@@ -37,7 +37,7 @@ KVCOMM 把这种差异建模为 **context-induced KV offset（上下文引起的
 - 方法依赖可识别的重复共享片段，不覆盖完全无结构、持续变化且难以分段的 Context。
 
 ---
-
+4. Reasoning Effort 与 KV Cache。
 ## 3.2 DroidSpeak：同架构模型变体之间的选择性复用
 
 **DroidSpeak: KV Cache Sharing Across Fine-tuned Model Variants**  
@@ -307,7 +307,6 @@ CacheBridge 做了三项主要修改：
 
 ---
 
-# 4. Reasoning Effort 与 KV Cache
 
 ## 4.4 Beyond Speedup：用 KV 判断应该 Fast Thinking 还是 Slow Thinking
 
@@ -410,4 +409,3 @@ Attention
 - 作者还讨论了隐藏 guidance 被滥用的安全风险。
 
 ---
-

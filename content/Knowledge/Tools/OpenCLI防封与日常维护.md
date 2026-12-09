@@ -5,9 +5,6 @@ source: https://github.com/jackwener/opencli
 added: 2026-12-08
 platform: x
 ---
-
-# OpenCLI：高频采集防封与日常更新经验
-
 > 整理自 X `@dashiAIxz`（[原帖](https://x.com/dashiAIxz/status/2129859350198137013)）与官方仓库 [jackwener/opencli](https://github.com/jackwener/opencli)。
 
 OpenCLI 通过复用本地已登录 Chrome 浏览器会话，把 B 站、小红书、X、抖音等 170+ 站点变成结构化 JSON CLI（零导出 Cookie、零内置 LLM Token 开销），日常也被用于本机定时收藏整理与浏览器自动化。

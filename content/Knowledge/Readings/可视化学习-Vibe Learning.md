@@ -5,9 +5,6 @@ added: 2026-12-07
 platform: bilibili
 author: 塔斯海（浙大猫学长同款思路）
 ---
-
-# 可视化学习 Vibe Learning：把 AI 的回答变成一张张图
-
 > 整理自 B 站视频《我发现了自学的最佳方式：可视化学习【Vibe Learning】》（塔斯海），[原视频](https://www.bilibili.com/video/BV1yZyCztECN)。内容覆盖视频全部讲述。
 
 ## 痛点：AI 的讲解方式不适合人类学习
@@ -33,7 +30,7 @@ author: 塔斯海（浙大猫学长同款思路）
 ## 仓库与安装
 
 - **仓库**：https://github.com/Tasihi89/vibe-learning （742★）
-- **是什么**："问一句，AI 边讲边画一张图讲给你听"，在你自己的电脑上运行、用你自己的 Claude Code 登录和额度，学习记录全在本机
+- "问一句，AI 边讲边画一张图讲给你听"，在你自己的电脑上运行、用你自己的 Claude Code 登录和额度，学习记录全在本机
 - **安装（Mac + Claude Code，二选一）**：
   - 对 Claude Code 发：`帮我安装 Vibe Learning：https://github.com/Tasihi89/vibe-learning`
   - 或终端执行：`curl -fsSL https://raw.githubusercontent.com/Tasihi89/vibe-learning/main/install.sh | bash`

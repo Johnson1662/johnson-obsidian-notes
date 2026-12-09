@@ -8,13 +8,8 @@ status: to-eval
 source: https://www.xiaohongshu.com/discovery/item/6b16c7a3000000001100f47b
 added: 2026-12-08
 ---
-
-# GitHub 十大求职 Agent Skill 拆解与按场景选型
-
 只统计可直接装进 Coding Agent 的求职 Skill（剔除了 `AIHawk`、`Resume-Matcher`、`get_jobs` 等独立脚本/应用），10 个仓库合计 173.2k★。不建议全量盲装，而是按卡点（筛岗 / 改简历 / LaTeX 编译 / 面试复盘）按需取用。
-
 ## 榜单与安装速查
-
 1. **`career-ops`**（87.0k★）— [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops)
    - 定位：自动扫岗与匹配度打分，把最终投递确认保留给本人操作。
    - 安装命令（依据视频卡片整理标注，实际以仓库最新 README 为准）：`npx @santifer/career-ops init`
@@ -38,9 +33,7 @@ added: 2026-12-08
    - 定位：把「岗位职责描述」改写成「量化成果」。注：原视频第 6 页未截到该仓库的完整 owner/安装命令，GitHub 上存在多个同名仓库（如 `sumukhmg/resume-optimizer-claude-skill` 等），使用前需自行检索确认。
 10. **`ASu-resume-skills`**（486★）— 见原帖卡片提及，常见映射为 [Claycui828/ASu-resume-skills](https://github.com/Claycui828/ASu-resume-skills) / `Hisn00w/ASu-skills`
     - 定位：拆分成「适度拔高扩写」与「核查事实证据链」两个相互制衡的 Skill，防止简历写大后在深挖环节穿帮。
-
 ## 场景搭配建议
-
 - 走完**全流程**：`career-ops` 扫岗打分 + `ai-job-search` 逐岗改稿
 - **只改简历 / 交 PDF**：`ResumeSkills` 挑单项或 `resume-template` 编译 LaTeX，批量出稿用 `resume-tailoring-skill`
 - **国内实习 / 校招**：`get-job.skill` 打底，配合 `ASu-resume-skills` 防简历造假穿帮

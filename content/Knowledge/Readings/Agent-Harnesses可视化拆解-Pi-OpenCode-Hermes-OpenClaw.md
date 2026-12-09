@@ -6,9 +6,7 @@ platform: x
 author: Maarten Grootendorst（经 @xiaomovps 推荐）
 status: to-watch
 ---
-
-# 图解 Agent Harnesses：从 TinyAgent 到 Pi、OpenCode、Hermes、OpenClaw
-
+图解 Agent Harnesses：从 TinyAgent 到 Pi、OpenCode、Hermes、OpenClaw。
 > 原文：[A Visual Guide to Agent Harnesses](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses)（Maarten Grootendorst），配套极简 Python 练手库：[rasbt/mini-coding-agent](https://github.com/rasbt/mini-coding-agent)。全文基于作者锁定的版本快照对比源码：`TinyAgent v0.1.1`、`pi v1.2.0`、`OpenCode v2.0.29`、`Hermes 0e427d7`、`OpenClaw v2026.10.3`。
 
 ## 为什么同一个大模型换个外壳像换了个物种？

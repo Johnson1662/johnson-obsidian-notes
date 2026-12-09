@@ -8,9 +8,6 @@ status: to-eval
 source: https://www.xiaohongshu.com/discovery/item/6b07c2eb000000001603e050
 added: 2026-12-08
 ---
-
-# `ui-polish`：Vibe Coding UI 交互与动效抛光 Skill
-
 Vibe Coding 生成的前端页面最常见的硬伤集中在两端：要么完全「死板」（生硬闪切、点击按钮零反馈），要么「用力过猛」（所有元素统一挂 700ms 弹簧回弹）。视频与封面截图演示的 `ui-polish`（`ui-polish / motion lab`，标注为 `A Claude Code Skill`）主打在不重写业务的前提下，为已成型的界面补齐合乎风格克制的微交互与动效质感。
 
 - **来源标注（重要）**：原小红书笔记、视频口播与界面截图中**均未给出开源仓库 URL、作者账号或安装命令**；全网检索同名词条多指向社区同类防 AI-Slop UI Skill（如 `anti-vibecoded-ui` 等）。若需同类可立即安装的替代品，可先用已开源的 [[emilkowalski-UI与动效Skill合集]]。
