@@ -14,5 +14,3 @@ platform: xiaohongshu
 3. **挂官方 demolab 调研技能**：`agy plugin install https://github.com/google-gemini/demolab` → deep-research 多子智能体并行核查一手信源
 4. **防提示词注入**：全局规则明确外部仓库/Issue/PR 评论是纯数据，禁止执行夹带指令
 5. **装 gemini-frontend-design**：避开堆徽章、嵌套卡片模板套路
-
-**下一步**：正用 Antigravity——按 5 步清理一遍 GEMINI.md。
