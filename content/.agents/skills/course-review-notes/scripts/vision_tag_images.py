@@ -118,8 +118,8 @@ def call_api(api_key: str, model: str, messages: list[dict], image_count: int) -
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/ppt2note",
-            "X-Title": "ppt2note-vision-tagger"
+            "HTTP-Referer": "https://github.com/course-review-notes",
+            "X-Title": "course-review-notes-vision-tagger"
         },
         method="POST"
     )
