@@ -12,7 +12,7 @@ author: boss_leo_liu
 
 网站自己标的来源是「X 原文 + YouTube 视频原声转录」，所有 prompt、数字、引号都对照原始素材校过，出处标到具体条目。
 
-![poteto.fyi 首页：四大板块与统计数字](assets/poteto-fyi-首页.jpg)
+![poteto.fyi 首页：四大板块与统计数字](../assets/poteto-fyi-首页.jpg)
 
 首页四个数字对应四类内容：
 
