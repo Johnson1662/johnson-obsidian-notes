@@ -23,7 +23,7 @@ Johnson 的 Obsidian 笔记库：课程复习笔记、研究记录与知识整�
 ## 知识整理
 
 - [Knowledge 索引](Knowledge/README.md)
-- [Personal Agent 架构拆解（Grok Bot）](Knowledge/Personal%20Agent%20架构拆解（Grok%20Bot）.md)
+- [Personal Agent 架构拆解（Grok Bot）](Knowledge/Readings/Personal%20Agent%20架构拆解（Grok%20Bot）.md)
 
 ## 使用说明
 
