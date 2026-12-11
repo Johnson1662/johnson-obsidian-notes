@@ -1,4 +1,5 @@
 ---
+type: Prompt
 tags:
   - prompt
 分类: 前端设计

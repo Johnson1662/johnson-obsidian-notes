@@ -1,4 +1,5 @@
 ---
+type: Prompt
 tags:
   - prompt
 分类: 产品体验

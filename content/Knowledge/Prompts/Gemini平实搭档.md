@@ -1,4 +1,5 @@
 ---
+type: Prompt
 tags:
   - prompt
 分类: 沟通风格

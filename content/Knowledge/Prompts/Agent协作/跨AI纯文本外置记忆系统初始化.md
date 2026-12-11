@@ -1,4 +1,5 @@
 ---
+type: Prompt
 tags:
   - prompt
 分类: 工作流与记忆系统

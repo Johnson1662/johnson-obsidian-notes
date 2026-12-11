@@ -1,0 +1,4 @@
+# 系统工具
+
+- [AI项目地图工具](AI项目地图工具.md) — 用 AI 写完一整个应用之后，打开代码却完全懵——变量名不认识、模块之间怎么连的不知道、改了这里会不会弄坏那里也没底。
+- [RustWTM-Rust任务管理器](RustWTM-Rust任务管理器.md) — wtm.exe 接进 Antigravity、Claude Code、Codex 之后，风扇狂转、软件卡死、3000 端口被谁占了，都能直接问 AI 查进程签名和启动项，一行 wtm free-port 3000 释放端口。
