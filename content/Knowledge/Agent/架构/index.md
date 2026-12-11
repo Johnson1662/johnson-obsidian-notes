@@ -5,3 +5,4 @@
 - [ShiritaiBot-Watcher让Agent主动感知世界](ShiritaiBot-Watcher让Agent主动感知世界.md) — Watcher 的想法是给 agent 一个统一的「探针」抽象：Toolset 加 Skill 定义它能感知什么，Probe 负责实际观测。
 - [Anthropic的15篇Agent工程博客](Anthropic的15篇Agent工程博客.md) — 设计模式、上下文、记忆、验收、安全五个模块，共同点是把判断从模型身上挪到工程约束上。
 - [多Agent编排器的四个工程问题](多Agent编排器的四个工程问题.md) — 能力注入、通信、容错、上下文交接，用 T3 Code 和 Orca 对照两种路线。
+- [语言即harness-从土豆姐的分层图到AEL](语言即harness-从土豆姐的分层图到AEL.md) — 语言就是 harness，工程师往上移到框架、库、语言层；SDD 的规格必须变成可机械验证的约束。
