@@ -3,3 +3,5 @@
 - [Agent-Harnesses可视化拆解-Pi-OpenCode-Hermes-OpenClaw](Agent-Harnesses可视化拆解-Pi-OpenCode-Hermes-OpenClaw.md) — 把模型变成 Agent 的，是包在模型权重外面那层 Agent Harness：它负责拼装提示词、执行工具、管理上下文、持久化会话与执行安全边界。
 - [Personal Agent 架构拆解（Grok Bot）](Personal Agent 架构拆解（Grok Bot）.md) — Personal Agent 和 Coding Agent 的架构不一样：Grok Bot 分主 Agent、Worker、Harness 三层，两个关键设计都围绕异步。
 - [ShiritaiBot-Watcher让Agent主动感知世界](ShiritaiBot-Watcher让Agent主动感知世界.md) — Watcher 的想法是给 agent 一个统一的「探针」抽象：Toolset 加 Skill 定义它能感知什么，Probe 负责实际观测。
+- [Anthropic的15篇Agent工程博客](Anthropic的15篇Agent工程博客.md) — 设计模式、上下文、记忆、验收、安全五个模块，共同点是把判断从模型身上挪到工程约束上。
+- [多Agent编排器的四个工程问题](多Agent编排器的四个工程问题.md) — 能力注入、通信、容错、上下文交接，用 T3 Code 和 Orca 对照两种路线。

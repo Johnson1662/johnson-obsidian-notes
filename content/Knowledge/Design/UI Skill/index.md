@@ -5,3 +5,4 @@
 - [extract-taste设计语言提取Skill](extract-taste设计语言提取Skill.md) — npx skills add ibelick/skills --skill extract-taste。
 - [ui-polish交互动效抛光Skill](ui-polish交互动效抛光Skill.md) — 视频与封面截图演示的 ui-polish（ui-polish / motion lab，标注为 A Claude Code Skill）主打在不重写业务的前提下，为已成型的界面补齐合乎风格克制的微交互与动效质感。
 - [苹果HIG设计规范Skill](苹果HIG设计规范Skill.md) — 它把苹果的设计规范——黄金比例留白、字号层级、微交互动效——整理成 Agent 可直接读取的规则，让 AI 写出来的界面自带苹果那股克制感，而不是常见的廉价 AI 模板。
+- [图标设计与审美迁移两个skill](图标设计与审美迁移两个skill.md) — 一套图标风格统一，把 Claude 的审美规则套到其它模型。
