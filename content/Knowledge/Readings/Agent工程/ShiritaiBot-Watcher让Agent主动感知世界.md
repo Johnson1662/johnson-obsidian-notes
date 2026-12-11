@@ -14,7 +14,7 @@ ShiritaiBot 团队提出的 Watcher 模块，解决的是「主动型 agent 怎�
 
 Watcher 的想法是给 agent 一个统一的「探针」抽象：Toolset 加 Skill 定义它能感知什么，Probe 负责实际观测。agent 可以自己写一个 Probe 来拓展感知边界，而不是每次都要人给它接一个新的监控脚本。
 
-![三种路径在 45 分钟窗口内的 token 消耗与送达时效对比：Watch vs Plugin vs Routine](assets/shiritaibot-watch-实验.jpg)
+![三种路径在 45 分钟窗口内的 token 消耗与送达时效对比：Watch vs Plugin vs Routine](../assets/shiritaibot-watch-实验.jpg)
 
 团队做了个对比实验，让三种路径同时监控金价越线和 CPU 温度过高两类事件，跑 45 分钟。
 

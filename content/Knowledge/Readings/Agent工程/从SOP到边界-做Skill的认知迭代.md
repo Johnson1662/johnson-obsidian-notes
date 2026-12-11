@@ -7,7 +7,7 @@ author: 阿祖不看 TVC
 ---
 一个人两年里对「怎么和 AI 协作」的认知迭代，写了三段。
 
-![文章配图](assets/future-work-配图.jpg)
+![文章配图](../assets/future-work-配图.jpg)
 
 **第一段：设计一套 SOP，手动测试优化到能交付。**
 
