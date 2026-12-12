@@ -1,14 +1,17 @@
 ---
 type: Reading
 tags: [fav, agent, production, infrastructure, security]
-source: https://x.com/szw666888/status/2131308096458981624
+source: https://x.com/katelyn_lesse/status/2114542280535318557
+original: https://x.com/i/article/2114537761030230016
+see_also:
+  - https://x.com/szw666888/status/2131308096458981624
 added: 2026-12-11
+updated: 2026-12-12
 platform: x
-author: Katelyn Lesse（@katelyn_lesse），陈思远转述
-original: 180 万浏览、2.2 万收藏的长文
+author: Katelyn Lesse（@katelyn_lesse）
 ---
 
-Katelyn Lesse 写了一篇在 X 上 180 万浏览、2.2 万收藏的长文，Claude Code 的工程师 Addy Osmani 也在推。核心判断是：写代码变便宜了，但多 Agent 真要长期跑起来解决难题，反而冒出一大批全新的硬核工程坑，其中四个领域现在几乎还空着。
+Katelyn Lesse 写了一篇在 X 上 180 万浏览、2.2 万收藏的长文（原文 9937 赞、1342 转），Claude Code 的工程师 Addy Osmani 也在推。核心判断是：写代码变便宜了，但多 Agent 真要长期跑起来解决难题，反而冒出一大批全新的硬核工程坑，其中四个领域现在几乎还空着。
 
 ## 基础设施要重做
 
