@@ -5,7 +5,6 @@ source: https://www.xiaohongshu.com/user/profile/6945978e0000000032028f28/6b1aa7
 added: 2026-12-11
 platform: xiaohongshu
 author: Erwin（@ErwinWu000），RainPot 译
-original: https://x.com/erwinwu000/status/2127418399672463751
 ---
 
 Erwin 在 2026 年 11 月 30 日写了这篇，用 T3 Code 和 Orca 两个项目做对照，讲怎么让 Claude Code、Codex 这类 agent 保留各自的原生执行环境，同时跨会话协作。RainPot 做了完整中文翻译并镜像了全部架构图。

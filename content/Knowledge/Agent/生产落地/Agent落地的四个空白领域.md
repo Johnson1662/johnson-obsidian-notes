@@ -2,9 +2,6 @@
 type: Reading
 tags: [fav, agent, production, infrastructure, security]
 source: https://x.com/katelyn_lesse/status/2114542280535318557
-original: https://x.com/i/article/2114537761030230016
-see_also:
-  - https://x.com/szw666888/status/2131308096458981624
 added: 2026-12-11
 updated: 2026-12-12
 platform: x
