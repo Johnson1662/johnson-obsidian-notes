@@ -6,3 +6,4 @@
 - [Anthropic的15篇Agent工程博客](Anthropic的15篇Agent工程博客.md) — 设计模式、上下文、记忆、验收、安全五个模块，共同点是把判断从模型身上挪到工程约束上。
 - [多Agent编排器的四个工程问题](多Agent编排器的四个工程问题.md) — 能力注入、通信、容错、上下文交接，用 T3 Code 和 Orca 对照两种路线。
 - [语言即harness-从土豆姐的分层图到AEL](语言即harness-从土豆姐的分层图到AEL.md) — 语言就是 harness，工程师往上移到框架、库、语言层；SDD 的规格必须变成可机械验证的约束。
+- [Function-Calling怎么保证输出格式](Function-Calling怎么保证输出格式.md) — 训练、受限解码、harness 入参校验三层，格式对不等于参数对。
