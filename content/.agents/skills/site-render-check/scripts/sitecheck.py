@@ -58,7 +58,9 @@ def find_html(site_dir: str, page: str) -> str | None:
 
 def count_md(md: str) -> Counter:
     body = re.sub(r"```.*?```", "", md, flags=re.S)
-    tables = len(re.findall(r"(?m)^\|.+\|\s*$\n^\|[\s:\-|]+\|\s*$", body))
+    tables = len(
+        re.findall(r"(?m)^[>\s]*\|.+\|\s*$\n^[>\s]*\|[\s:\-|]+\|\s*$", body)
+    )
     callouts = len(re.findall(r"(?m)^>\s*\[!", body))
     folds = len(re.findall(r"(?m)^>\s*\[![\w-]+\]-", body))
     return Counter(table=tables, callout=callouts, fold=folds)
