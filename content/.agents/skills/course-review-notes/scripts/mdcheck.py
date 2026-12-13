@@ -8,12 +8,17 @@
 检查项（全部为 0 才算通过）：
     TABLE-NOBLANK   表格首行前面没有空行 → 会被上一条引用块/段落吞掉
     IMG-NOBLANK     图片行前面没有空行 → 同上
-    QUOTE-SWALLOW   引用块/callout（`> [!tip] 人话` 等）后面紧跟正文行 → 被当成引用续行
+    QUOTE-SWALLOW   引用块/callout 后面紧跟正文行 → 被当成引用续行
     DISPLAY-NOBLANK $$ 块的首行/末行外侧没有空行 → 公式被并进段落
     DISPLAY-INLINE  单行 `$$…$$` 紧贴正文 → 会退化成行内公式
+    HUMAN-TALK      出现 `> [!tip] 人话` 旁白块
+    SUMMARY-BLOCK   出现 `[!abstract]` / `[!summary]` 定义摘要块
+    PLAIN-YICUO     易错写成 `**易错**` 而不是 `> [!warning] 易错`
+    CHAPTER-H1      以 `# 第N章` 开头（文件名已显示章节名）
 """
 import glob
 import os
+import re
 import sys
 
 
@@ -27,6 +32,15 @@ def check_file(path):
         s = line.strip()
         prev = lines[i - 1].strip() if i > 0 else ""
         nxt = lines[i + 1].strip() if i + 1 < n else ""
+
+        if s.startswith("> [!tip] 人话") or s.startswith("> **人话**"):
+            bad.append((i + 1, "HUMAN-TALK", line[:60]))
+        if re.match(r"^>\s*\[!(abstract|summary)\]", s):
+            bad.append((i + 1, "SUMMARY-BLOCK", line[:60]))
+        if re.match(r"^\*\*易错\*\*", s):
+            bad.append((i + 1, "PLAIN-YICUO", line[:60]))
+        if i == 0 and re.match(r"^#\s*第.*章", s):
+            bad.append((i + 1, "CHAPTER-H1", line[:60]))
 
         if s.startswith("```"):
             fence = not fence

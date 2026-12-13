@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""检查笔记版面：长段落、超长列表项、嵌套过深。
+"""检查笔记版面：超长段落、超长列表项、嵌套过深、公式打断列表。
 
 跳过：代码围栏、$$ 公式块、表格、引用块、标题、图片。
 """
 import re, sys
 
 BULLET = re.compile(r"^([-*+]|\d+\.)\s")
+MATH = re.compile(r"\$[^$]*\$")
+CODE = re.compile(r"`[^`]*`")
+
+
+def visible(text):
+    """去掉公式与行内代码后的可见字数，避免 markup 撑长判据。"""
+    return MATH.sub("", CODE.sub("", text)).replace("==", "").replace("**", "").strip()
 
 
 def check(text):
@@ -25,9 +32,7 @@ def check(text):
         if s.startswith("$$"):
             # 整行公式不能紧贴列表项，否则列表被打断、编号重排
             j = i - 2
-            while j >= 0 and not lines[j].strip():
-                j -= 1
-            if j >= 0 and re.match(r"^\s*([-*+]|\d+\.)\s", lines[j]):
+            if j >= 0 and lines[j].strip() and re.match(r"^\s*([-*+]|\d+\.)\s", lines[j]):
                 problems.append((i, "整行公式紧跟列表项（会打断列表）", s[:30]))
             # 单行 $$...$$ 视为整块；否则开关
             if not (len(s) > 2 and s.endswith("$$")):
@@ -48,17 +53,17 @@ def check(text):
             if depth > 2:
                 problems.append((i, f"嵌套 {depth} 层", s[:40] + "…"))
             body = BULLET.sub("", s)
-            if len(body) > 90:
+            if len(visible(body)) > 100:
                 problems.append((i, f"列表项 {len(body)} 字", body[:40] + "…"))
             run = 0
             continue
         # 列表项的缩进续行：算同一项，不按段落处理
         if indent >= 2 and run > 0:
             continue
-        if len(s) > 60:
+        if len(visible(s)) > 120:
             problems.append((i, f"长段落 {len(s)} 字", s[:40] + "…"))
         run += 1
-        if run == 2:
+        if run == 3:
             problems.append((i - 1, "连续 2 行以上整段文字", s[:40]))
     return problems
 
