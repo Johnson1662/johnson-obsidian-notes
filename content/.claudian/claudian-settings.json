@@ -94,26 +94,31 @@
       "environmentHash": "",
       "environmentVariables": "",
       "modelAliases": {},
-      "preferredThinkingByModel": {},
+      "preferredThinkingByModel": {
+        "pi:magpie/workbuddy/deepseek-v4.1-flash": "high"
+      },
       "visibleModels": [
-        "pi:commandcode/deepseek/deepseek-v4.1-flash"
+        "pi:magpie/workbuddy/deepseek-v4.1-flash"
       ],
       "selectedModels": [
         {
           "api": "openai-completions",
           "contextWindow": 1000000,
-          "encodedId": "pi:commandcode/deepseek/deepseek-v4.1-flash",
-          "id": "deepseek/deepseek-v4.1-flash",
+          "encodedId": "pi:magpie/workbuddy/deepseek-v4.1-flash",
+          "id": "workbuddy/deepseek-v4.1-flash",
           "input": [
             "text",
             "image"
           ],
-          "label": "DeepSeek V4.1 Flash",
-          "maxTokens": 32768,
-          "provider": "commandcode",
-          "reasoning": false,
+          "label": "DeepSeek V4.1 Flash · WorkBuddy",
+          "maxTokens": 128000,
+          "provider": "magpie",
+          "reasoning": true,
           "thinkingLevels": [
-            "off"
+            "off",
+            "low",
+            "high",
+            "max"
           ]
         }
       ]
@@ -2845,21 +2850,19 @@
   "settingsProvider": "pi",
   "lastSelectedChatModel": {
     "providerId": "pi",
-    "model": "pi:commandcode/deepseek/deepseek-v4.1-flash"
+    "model": "pi:magpie/workbuddy/deepseek-v4.1-flash"
   },
   "inlineEditModel": null,
   "savedProviderModel": {
     "claude": "sonnet",
     "opencode": "opencode:opencode/big-pickle",
     "omp": "pi:commandcode/deepseek/deepseek-v4.1-flash",
-    "pi": "pi:commandcode/deepseek/deepseek-v4.1-flash",
     "antigravity": "antigravity/gemini-4-hydrogen"
   },
   "savedProviderEffort": {
     "claude": "high",
     "opencode": "default",
     "omp": "medium",
-    "pi": "high",
     "antigravity": "high"
   },
   "savedProviderServiceTier": {},
