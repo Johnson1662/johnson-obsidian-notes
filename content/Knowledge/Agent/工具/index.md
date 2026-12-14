@@ -6,3 +6,4 @@
 - [自我进化AI工具](自我进化AI工具.md) — 与 Johnson 的 agent 记忆/自演化方向直接相关，确认工具名后评估其记忆机制。
 - [Grok Bot生态-免费课程与15个开源团队](Grok Bot生态-免费课程与15个开源团队.md) — 让 Bot 自己上课再把学问沉淀成 skill，GitHub 上有现成的团队编排和交易项目。
 - [Antigravity-generative_ui把长文变交互界面](Antigravity-generative_ui把长文变交互界面.md) — 内置命令把对话里的长方案原地变成能点的界面，不用起前端。
+- [SourceWeft-开源自托管的AI工作站](SourceWeft-开源自托管的AI工作站.md) — 开源版 NotebookLM 加 Agent 工作站，接 Skill、MCP 和知识源，Docker 自托管或桌面端。

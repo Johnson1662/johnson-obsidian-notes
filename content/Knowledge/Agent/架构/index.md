@@ -7,3 +7,6 @@
 - [多Agent编排器的四个工程问题](多Agent编排器的四个工程问题.md) — 能力注入、通信、容错、上下文交接，用 T3 Code 和 Orca 对照两种路线。
 - [语言即harness-从土豆姐的分层图到AEL](语言即harness-从土豆姐的分层图到AEL.md) — 语言就是 harness，工程师往上移到框架、库、语言层；SDD 的规格必须变成可机械验证的约束。
 - [Function-Calling怎么保证输出格式](Function-Calling怎么保证输出格式.md) — 训练、受限解码、harness 入参校验三层，格式对不等于参数对。
+- [Proactive-Agent-Platform-目标与Super-Agent](Proactive-Agent-Platform-目标与Super-Agent.md) — 把公司当成 agent 的服务对象：Goal、Routine、Subscription、Finding、Task，以及一个替人做编排的 Super Agent。
+- [Harness-Loop-Graph三层定位](Harness-Loop-Graph三层定位.md) — agent 失败先分清是空间、时间还是结构坏了：harness 八项职责、循环六级阶梯、图的四种形态。
+- [数百Agent长时间协作-四层架构与验证器](数百Agent长时间协作-四层架构与验证器.md) — 最小循环套 swarm、三层记忆、外循环加验证器；能不能长时间跑取决于验证器够不够严。
