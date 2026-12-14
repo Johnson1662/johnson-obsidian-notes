@@ -6,3 +6,4 @@
 - [上下文工程的三层治理](上下文工程的三层治理.md) — 时间轴上清理、压缩、异步换血压低窗口，外部记忆守真值，子代理隔离高噪探索。
 - [跨agent共享记忆中心](跨agent共享记忆中心.md) — 本地 markdown 加 git 存个人记忆，所有 agent 通过一份目录或一层 MCP 读写，换工具不用重新调教。
 - [RAG八种架构选型](RAG八种架构选型.md) — 从 Naive 到 Agentic 的八种检索架构各解决什么问题，以及选型要回答的五个问题。
+- [Agent-Memory与离线做梦机制](Agent-Memory与离线做梦机制.md) — Anthropic Agent Memory 四层栈、宝可梦与 CL-Bench 实证发现，以及离线 Dreaming 五项核心能力与权衡。

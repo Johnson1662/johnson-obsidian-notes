@@ -6,8 +6,9 @@ tags:
 目的: 在项目被 AI 改乱之后，让它先读完历史、找真实意图、质疑方向、砍掉冗余，再动手改
 source: https://x.com/gabriel1/status/2130749150522114306
 added: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-14
 提示词: |-
+  # 全局诊断总纲
   before you do anything, read every single prompt i ever wrote about this project, the raw prompts and full transcripts, not summaries, with strong recency bias. then take 10 steps back and in an unbiased way think deeply about what my real intentions are, not what i literally typed. like 90% of the things i've said probably don't matter for the real goal, find the 10% that does. question every big picture decision we've made, and EXHAUSTIVELY consider options. then ruthlessly simplify, and prove everything works instead of assuming it.
 
   the way people work with ai is by adding more stuff all the time and never zooming out, so assume the important abstractions and core data objects are extremely overly complex or maladapted, with layers of slop and patching on top that no one has ever questioned. we want to ruthlessly get rid of all that.
@@ -15,6 +16,42 @@ updated: 2026-12-12
   intent is vast, instructions are only tiny pointers in space. this whole thing is more about the vibe and the way of thinking than exact rules. every time i give you a hard rule you lose like 10 iq, so don't treat anything here as a checklist. treat it as pointers to where i want to go, and then use reason.
 
   the end goal: when i look at what you made, i should feel in my stomach "holy fuck, i get it, this is so much simpler and so much closer to what i actually wanted".
+
+  # 对症 1：AI 越改越偏离最初意图
+  Review all available historical conversations and original requirements for this project, identify my underlying intent rather than blindly following my literal instructions, prioritize recent decisions, and distinguish essential requirements from outdated or unnecessary ones.
+
+  # 对症 2：项目越来越复杂，怀疑最初架构
+  Forget the current implementation and reconsider this project from first principles, explain how you would design it if starting from scratch today, and identify the architectural decisions that deserve to be challenged.
+
+  # 对症 3：简单需求被过度复杂实现
+  Explore ten fundamentally different approaches to achieving the same goal, ranging from conventional to unconventional, prioritize solutions that eliminate unnecessary work rather than merely optimizing existing work.
+
+  # 对症 4：库里充斥大量不知作用的模块与抽象
+  Audit every abstraction, cache, retry mechanism, queue, configuration option, dependency and extension layer, determine whether each is genuinely necessary, and verify through isolated experiments and tests what can safely be removed.
+
+  # 对症 5：同一个 Bug 拆东墙补西墙
+  Assume this project has accumulated layers of AI-generated patches and locally reasonable but globally flawed decisions, identify the underlying structural problems and fix their root causes instead of adding another layer of workarounds.
+
+  # 对症 6：代码膨胀到难以维护，直接瘦身 50%
+  Aim to reduce the codebase by 50% without sacrificing functionality, performance or reliability, prefer removing over modifying and modifying over adding, measure simplicity by how easily the system can be understood rather than lines of code alone.
+
+  # 对症 7：改一处逻辑要同步动好几个文件
+  Identify duplicated state, business logic, data structures and sources of truth across the project, consolidate them into a coherent design that eliminates unnecessary synchronization and consistency problems.
+
+  # 对症 8：功能越加多、产品反而越难用
+  Experience the product from scratch as a first-time user, inspect every major workflow across different screen sizes, identify unnecessary cognitive friction and simplify the interface until each primary action becomes immediately understandable.
+
+  # 对症 9：AI 说修好了但实际一跑仍报错
+  Do not assume anything works, execute realistic end-to-end tests, inspect raw outputs and execution traces, compare results before and after changes, explicitly distinguish verified facts from assumptions and untested behavior.
+
+  # 对症 10：接近完成却不敢上线
+  Identify what is missing, what we mistakenly believe already exists, what performs worse than expected, and what important questions have never been considered, rank these findings by their real-world impact.
+
+  # 对症 11：给 AI 加的规则越多、表现反而越笨
+  Audit all project instructions, including AGENTS.md and CLAUDE.md, eliminate redundant, contradictory, obsolete and unnecessarily restrictive rules, preserve only the objectives and constraints that demonstrably improve results.
+
+  # 对症 12：每次开新会话都要花大量时间重头解释
+  Have a fresh agent with no previous conversation context independently inspect the project, evaluate whether its architecture is understandable, its behavior reproducible and its decisions justified, then identify the most valuable opportunities for simplification.
 ---
 
 这份 prompt 一万九千字，最先要记住的是开头那句：**别把它当清单用**。
@@ -140,5 +177,7 @@ updated: 2026-12-12
 先让它交这七样，看完再回「直接全部修好」，或者逐条回答。
 
 作者自己补充：这份 prompt 里顺手带了他的 UI 修复清单，想保持外观不变要额外说一句「除了修 bug 不要改代码输出」。
+
+实战中不必每次都跑完整篇一万九千字流程：日常卡在单一症状时（比如总改偏、同一 bug 反复、规则越堆越厚），直接截取上面对应的单条 `# 对症 N` 指令切入即可；**若要做 `# 对症 6` 删减 50% 代码或大幅推倒重构，动手前务必先让 AI 列出哪些核心模块缺少测试覆盖**——没测试兜底的地方最容易一删炸一片。
 
 边界：这套东西适合「已经被 AI 改乱、复杂度失控」的项目。全新项目用不着这么重，直接写就行。

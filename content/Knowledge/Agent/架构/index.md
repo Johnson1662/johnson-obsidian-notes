@@ -10,3 +10,4 @@
 - [Proactive-Agent-Platform-目标与Super-Agent](Proactive-Agent-Platform-目标与Super-Agent.md) — 把公司当成 agent 的服务对象：Goal、Routine、Subscription、Finding、Task，以及一个替人做编排的 Super Agent。
 - [Harness-Loop-Graph三层定位](Harness-Loop-Graph三层定位.md) — agent 失败先分清是空间、时间还是结构坏了：harness 八项职责、循环六级阶梯、图的四种形态。
 - [数百Agent长时间协作-四层架构与验证器](数百Agent长时间协作-四层架构与验证器.md) — 最小循环套 swarm、三层记忆、外循环加验证器；能不能长时间跑取决于验证器够不够严。
+- [Token充足时的24种Agent控制机制](Token充足时的24种Agent控制机制.md) — 狗粮循环、盲测、双生、看门狗、事件锁与权力分离等 24 种控制机制词典与高频组合边界。
