@@ -7,3 +7,4 @@
 - [跨agent共享记忆中心](跨agent共享记忆中心.md) — 本地 markdown 加 git 存个人记忆，所有 agent 通过一份目录或一层 MCP 读写，换工具不用重新调教。
 - [RAG八种架构选型](RAG八种架构选型.md) — 从 Naive 到 Agentic 的八种检索架构各解决什么问题，以及选型要回答的五个问题。
 - [Agent-Memory与离线做梦机制](Agent-Memory与离线做梦机制.md) — Anthropic Agent Memory 四层栈、宝可梦与 CL-Bench 实证发现，以及离线 Dreaming 五项核心能力与权衡。
+- [SAG2-单文件BM25加轻量裁判的多跳检索](SAG2-单文件BM25加轻量裁判的多跳检索.md) — 不向量化不建图，25MB 单文件 SQLite 跑 BM25，配一个轻量裁判做「边拿证据边跳」的四步闭环，HotpotQA 前十召回 99%，千题模型账单 4.33 美元。
