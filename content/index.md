@@ -17,6 +17,7 @@ Johnson 的 Obsidian 笔记库：课程复习笔记、研究记录与知识整�
 
 ## 研究记录
 
+- [科研指南（读文献 / 选题 / 写论文 / 投稿 / AI 工具 / 学术训练 / 科研心态）](Reserach/科研指南/index.md)
 - [Agent 上下文继承、KV-Cache 复用与 Reasoning Effort](Reserach/Agent%20上下文继承、KV-Cache%20复用与%20Reasoning%20Effort.md)
 - [大模型隐空间通信](Reserach/大模型隐空间通信.md)
 
