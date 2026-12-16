@@ -5,4 +5,4 @@
 - [卡兹克多AI协同调度Skill](卡兹克多AI协同调度Skill.md) — 负责审方案的模型被定义成「顾问」角色：它看的是实际的代码、文件、配置和数据，回来要分别说清楚事实出入、潜在风险、有没有更好的做法、哪些事情没法核实。
 - [Personal-AI-OS-Vibe-Working](Personal-AI-OS-Vibe-Working.md) — 把已有设备、文档和模型重新组织成个人生产系统：按能力分工设备、按业务分工 agent，L0 程序、L1 Skill、L2 Agent 三层各管一类事。
 - [多Agent并行协作方案-四角色四阶段](多Agent并行协作方案-四角色四阶段.md) — 我、Gemini、Codex、DeepSeek 四个角色分工，P1 独立盲写、P2 双核审校、P3 人工拍板、P4 验收交付，靠文件所有权和 ≤2 轮上限把多模型协作压成流水线。
-- [信任agent的三支柱-验证技能评估与agent友好架构](信任agent的三支柱-验证技能评估与agent友好架构.md) — Cursor 的 Lauren Tan 讲怎么从紧盯每个 agent 到敢让它们自动合并 PR：验证（让 agent 真跑起来抓 trace）、pstack skill 与 eval 爬坡、Dune 五规则把架构改成 agent-friendly，最后按「本地→上云→自动合并」走。
+- [信任agent的三支柱-验证技能评估与agent友好架构](信任agent的三支柱-验证技能评估与agent友好架构.md) — Cursor 的 Lauren Tan 怎么从紧盯每个 agent 爬信任曲线到敢让它们自动合并 PR（一个月 2500 张）：验证三关与 swarm 独立验收、pstack 的 potato mode 三段流水线（how/why/sharpen → architect/arena/TDD → 验证）、Dune 五规则把架构改成 agent-friendly，外加平行派工、自动进单与和新手六步。
