@@ -17,3 +17,7 @@ Orange AI 整理的一批去 AI 味 Skill，覆盖文章、排版、UI、logo、
 6. **vane-cinematic-poster**（[链接](https://colaskill.com/zh/vane-cinematic-poster/)）— 36 种构图按影片情绪挑，中文字体按题材选宋体、黑体、手写或书法，不默认书法。
 
 我这边的 `avoid-ai-writing` 和 `ste` 技能跟这批是同类，可以对照看谁的规则更细。
+
+## 再加一条：DeepSeek 官方写作规范
+
+DeepSeek 在自家 `deepseek-harness` 仓库里放了一份写作 Skill（[dsh-prose-standard](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-prose-standard/SKILL.md)），专门处理废话、重复表达、过度修饰和无意义的推理过程。它不一定要直接抄，更好的用法是把这份规范丢给 agent，让它「认真阅读这份 DeepSeek 官方写作规范，提取其中适用于中文写作的原则，结合我过去的表达习惯，创建一份专属于我的去 AI 味写作 Skill，删除机械化句式、空洞的形容词、刻意的金句和强行升华，保留我的个人语气、情绪、观点和具体细节」——从官方规范里长出一份私人版，比套通用模板更贴自己的口吻。

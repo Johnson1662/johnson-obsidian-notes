@@ -68,3 +68,7 @@ author: 微软亚洲研究院（杨一帆）
 ## 边界
 
 这是 2026-12-04 的一场直播切片，讲者杨一帆（微软亚洲研究院）。AgentOpt 系列论文与代码都已开源：SkillOpt（arXiv 2605.23904）、EnvOpt（2611.41901）、EvalOpt（2612.02431）、Freehand（2612.02442），地址在 microsoft.github.io/<项目名>。结论的适用范围要说清：目标清晰、反馈可验证的任务上，这套「改 Skill → 改 Harness → 改训练环境 → 改评价」的循环今天就能带来实打实的提升；但一旦进入需要判断力、品味和「发现高价值问题」的开放式探索，系统仍然低效、经验难沉淀，离真正自主的决策者还差一截。至于 Freehand 的「强模型做减法」，也只在 frontier model 上成立，弱模型反而需要外部 Harness 的知识——别把它当成通用结论到处套。
+
+## 配套：一个现成的 RSI 论文合集
+
+想系统补 RSI 论文，可以先用 [Awesome RSI](https://prism-shadow.github.io/awesome-rsi/) 这个开源合集站，它把相关论文按 Benchmarks、Methods、Systems 三类做成了可筛选清单，省掉自己归类建库那一步。想让它变成自己的入门路线，可以把链接丢给 agent，让它「按 Benchmarks、Methods、Systems 三类归纳核心方向，挑出最适合入门精读的 5 篇，从浅到深每篇给一句话总结」。它和上面 AgentOpt 系列是互补关系——AgentOpt 是具体一条技术路线，这个合集是俯瞰整个领域的索引。

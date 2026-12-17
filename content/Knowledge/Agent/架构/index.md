@@ -13,3 +13,5 @@
 - [Token充足时的24种Agent控制机制](Token充足时的24种Agent控制机制.md) — 狗粮循环、盲测、双生、看门狗、事件锁与权力分离等 24 种控制机制词典与高频组合边界。
 - [MCP原理与传输协议-一次工具调用怎么走](MCP原理与传输协议-一次工具调用怎么走.md) — 工具名出现不代表请求已发出：Host/Client/Server 分层、tools/list 与 tools/call、stdio 与 Streamable HTTP、两个协议版本、进度/响应/去重三套标识以及断线与写操作重试。
 - [个人与家庭的小型本体论工程](个人与家庭的小型本体论工程.md) — 以应用为中心让用户成了软件间最贵的中间件；用本体论（Kind/Role/Relator/Commitment）建一套共享现实模型，给 AI 一个可对齐、可执行规则的地基。
+- [Agent开发规模化的四层Harness与验证分层](Agent开发规模化的四层Harness与验证分层.md) — 规模化 agent 开发的四层：Outer Loop / Inner Loop / Harness / 多 Agent 工厂；harness 四件套（代码即记忆的逆金字塔、权限护栏、技术栈护栏、验证门），以及 Claude Code 最佳实践把验证分层对上 pstack。
+- [Pi-1.8源码拆解-CodingAgent与AgentSession](Pi-1.8源码拆解-CodingAgent与AgentSession.md) — 对照 Pi 1.8 源码纵向精读：Coding Agent 三包（pi-ai/pi-agent-core/pi-coding-agent）、AgentSession 六件事（状态事件、只追加持久化、模型切换、压缩五步、Bash 归会话、追加式分支树）、五个配套包与 Durable/Evals。
